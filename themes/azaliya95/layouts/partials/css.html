@@ -1,0 +1,4 @@
+{{- /* Page stylesheets from the template: pass a slice of names, e.g. (slice "catalog" "faq") */ -}}
+{{- range . }}
+  <link rel="stylesheet" href="{{ printf "assets/css/%s.css" . | relURL }}">
+{{- end }}

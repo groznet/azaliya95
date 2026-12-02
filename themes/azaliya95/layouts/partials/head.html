@@ -1,0 +1,38 @@
+{{- $s := hugo.Data.settings -}}
+{{- $title := cond .IsHome site.Title (printf "%s — %s" .Title $s.name) -}}
+{{- $desc := .Params.description | default site.Params.description -}}
+{{- if and .IsPage (eq .Type "catalog") (not .Params.description) -}}
+  {{- $lat := "" }}{{ with .Params.latin_name }}{{ $lat = printf " (%s)" . }}{{ end -}}
+  {{- $pr := "" }}{{ with .Params.price_label }}{{ $pr = printf " %s." . }}{{ end -}}
+  {{- $desc = printf "%s%s — купить в питомнике %s, Чеченская Республика.%s Доставка по республике и самовывоз." .Title $lat $s.name $pr -}}
+{{- end }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  {{- if or .Params.noindex .Params.demo }}
+  <meta name="robots" content="noindex">
+  {{- end }}
+  <meta name="theme-color" content="{{ site.Params.theme_color }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="{{ cond (and .IsPage (eq .Section "blog")) "article" "website" }}">
+  <meta property="og:site_name" content="{{ $s.name }}">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- if and (eq .Section "catalog") .IsPage }}
+  <meta property="og:image" content="{{ (partial "product-media.html" .).featured | absURL }}">
+  {{- else if .Params.hero }}
+  <meta property="og:image" content="{{ partial "img-url.html" (dict "key" .Params.hero "w" 1200) }}">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="{{ "css/tailwind.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/site.css" | relURL }}">

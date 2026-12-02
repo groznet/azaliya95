@@ -1,0 +1,4 @@
+{{- /* schema.org BreadcrumbList. Param: slice of dict(title, url) after "Главная" (returns a dict) */ -}}
+{{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Главная" "item" site.BaseURL) -}}
+{{- range $i, $c := . }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add $i 2) "name" $c.title "item" ($c.url | absURL)) }}{{ end -}}
+{{- return (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}

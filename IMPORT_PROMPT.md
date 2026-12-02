@@ -25,7 +25,7 @@ PRODUCT DETAIL PAGE (/catalog/{cat}/{productNNNN}):
                     → .page-offer__title (size + container) + .page-offer__price
 
 ─── CATEGORY MAPPING ───
-rozovsad.ru slug            → Pitomnik95 slug
+rozovsad.ru slug            → Azaliya95 slug
 listevennie-rasteniya       → listvennye-derevya
 hvoinei-rasteniya           → khvoinye
 listevennie-kustarniki      → kustarniki
@@ -70,8 +70,8 @@ draft: false
 
 media.json format:
 {
-  "remote_base_url": "https://files.groznet.com/pitomnik95/catalog/{category}/{slug}/images/",
-  "featured_image": "https://files.groznet.com/pitomnik95/catalog/{category}/{slug}/images/image1.jpg",
+  "remote_base_url": "https://files.groznet.com/azaliya95/catalog/{category}/{slug}/images/",
+  "featured_image": "https://files.groznet.com/azaliya95/catalog/{category}/{slug}/images/image1.jpg",
   "images": ["image1.jpg", "image2.jpg"]
 }
 

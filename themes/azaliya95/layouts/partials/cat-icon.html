@@ -1,0 +1,2 @@
+{{- /* Font Awesome icon per catalog category */ -}}
+{{- return (index (dict "listvennye-derevya" "fa-tree" "khvoinye" "fa-tree" "kustarniki" "fa-leaf" "mnogoletniki" "fa-spa" "vyushchiesya" "fa-seedling" "ekzoticheskie" "fa-sun") . | default "fa-leaf") -}}

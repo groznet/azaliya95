@@ -1,0 +1,4 @@
+{{- /* schema.org GardenStore from data/settings.json (returns a dict) */ -}}
+{{- $s := hugo.Data.settings -}}
+{{- $addr := slice }}{{ range $s.addresses }}{{ $addr = $addr | append (dict "@type" "PostalAddress" "addressCountry" "RU" "addressRegion" "Чеченская Республика" "streetAddress" (.text | replaceRE `^Чеченская Республика,\s*` "")) }}{{ end -}}
+{{- return (dict "@type" "GardenStore" "name" $s.legal_name "url" site.BaseURL "telephone" $s.phone_href "email" $s.email "address" $addr "sameAs" (slice $s.telegram $s.instagram)) -}}

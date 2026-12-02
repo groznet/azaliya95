@@ -1,0 +1,8 @@
+{{- /* Returns the submenu of a data/nav.json "main" item: a list, or "catalog" = the catalog categories. */ -}}
+{{- $out := slice -}}
+{{- if eq (printf "%v" .children) "catalog" -}}
+  {{- range hugo.Data.nav.categories }}{{ $out = $out | append (dict "title" .title "url" (printf "/catalog/%s/" .slug)) }}{{ end -}}
+{{- else if .children -}}
+  {{- $out = .children -}}
+{{- end -}}
+{{- return $out -}}

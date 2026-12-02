@@ -1,0 +1,125 @@
+{{- /* Template page hero ("walking into the garden"), as in tools/build.py hero().
+       Params:
+         crumbs  slice of dict(title, url) after "Главная"; the last item is the current page
+         eyebrow string
+         h1a/h1b first plain line (optional) and serif italic line; or title (split automatically)
+         lead    string (optional)
+         buttons slice of dict(t, u, ext); the first is gold, the rest glass
+         chip    dict(i = Font Awesome icon, t = text) on the arched window
+         arch    dict(src, alt) for the arched window; noarch = true hides it
+         cue     anchor for the scroll cue (default #content)
+         minh    min height in svh (default 78); big (default true) = large heading */ -}}
+{{- $minh := .minh | default 78 -}}
+{{- $big := true }}{{ if eq .big false }}{{ $big = false }}{{ end -}}
+{{- $a := .h1a }}{{ $b := .h1b -}}
+{{- with .title }}{{ $sp := partial "split-title.html" . }}{{ $a = $sp.a }}{{ $b = $sp.b }}{{ end -}}
+{{- $l1 := "text-[2.6rem] sm:text-6xl lg:text-7xl" }}{{ $l2 := "text-[3.4rem] sm:text-7xl lg:text-[6rem]" -}}
+{{- if not $big }}{{ $l1 = "text-[1.6rem] sm:text-3xl lg:text-4xl" }}{{ $l2 = "text-[2.3rem] sm:text-5xl lg:text-[4rem] leading-[1.08]" }}{{ end -}}
+{{- $arch := .arch | default (dict "src" ("assets/images/hero/arch-window.jpg" | relURL) "alt" "Цветущие кустарники в питомнике") -}}
+{{- $cue := .cue | default "#content" -}}
+<section id="hero" class="relative isolate min-h-[{{ $minh }}svh] overflow-hidden text-linen" aria-labelledby="page-title">
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky absolute inset-0"></div>
+      <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+        <img src="{{ "assets/images/hero/garden-path.jpg" | relURL }}" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+      </div>
+      <div class="photo-shade absolute inset-0"></div>
+      <div class="shafts absolute -inset-[15%]"></div>
+      <div class="shafts s2 absolute -inset-[15%]"></div>
+      <div class="cursor-glow absolute inset-0"></div>
+    </div>
+
+    <!-- Foliage panes (approved, kept on every hero) -->
+    <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+      <img src="{{ "assets/images/hero/foliage-left.jpg" | relURL }}" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+      <img src="{{ "assets/images/hero/foliage-right.jpg" | relURL }}" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+{{- if not .noarch }}
+
+    <div class="walk absolute bottom-[14%] right-[6%] z-10 hidden w-[11rem] sm:block sm:right-[9%] sm:w-[14rem] lg:right-[16%] lg:w-[min(22vw,20rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+      <div class="floaty relative" style="animation-duration:14s">
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <figure class="arch aspect-[3/4.3]">
+          <img src="{{ $arch.src }}" alt="{{ $arch.alt }}" class="relative z-0 h-full w-full object-cover" onerror="this.remove()">
+        </figure>
+        {{- with .chip }}
+        <p class="chip floaty -left-24 top-[18%] hidden lg:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid {{ .i }}" aria-hidden="true"></i></b>{{ .t }}</p>
+        {{- end }}
+      </div>
+    </div>
+{{- end }}
+
+    <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <span class="butterfly fly-a"><i></i><i></i></span>
+    </div>
+
+    <div id="main" class="relative z-20 mx-auto flex min-h-[{{ $minh }}svh] w-full max-w-[90rem] items-center px-5 pb-40 pt-44 sm:px-8 lg:px-14">
+      <div class="walk max-w-3xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+        <nav aria-label="Хлебные крошки" class="reveal d1 mb-7">
+          <ol class="crumbs">
+            <li><a href="{{ "/" | relURL }}">Главная</a></li>
+            {{- $n := len .crumbs }}
+            {{- range $i, $c := .crumbs }}
+            {{- if lt (add $i 1) $n }}
+            <li><a href="{{ $c.url | relURL }}">{{ $c.title }}</a></li>
+            {{- else }}
+            <li aria-current="page">{{ $c.title }}</li>
+            {{- end }}
+            {{- end }}
+          </ol>
+        </nav>
+        {{- with .eyebrow }}
+        <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+          {{ . }}
+        </p>
+        {{- end }}
+        <h1 id="page-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+          {{- with $a }}
+          <span class="reveal d3 block {{ $l1 }}">{{ . }}</span>
+          {{- end }}
+          <span class="reveal d4 -mt-1 block text-left font-serif {{ $l2 }} font-semibold italic"><span class="shimmer">{{ $b }}</span></span>
+        </h1>
+        {{- with .lead }}
+        <p class="reveal d4 mt-7 max-w-lg text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">{{ . }}</p>
+        {{- end }}
+        {{- with .buttons }}
+        <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+          {{- range $i, $btn := . }}
+          {{- if eq $i 0 }}
+          <a href="{{ $btn.u }}" class="btn-gold"{{ if $btn.ext }} target="_blank" rel="noopener"{{ end }}>{{ with $btn.icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end }}{{ $btn.t }}{{ if not $btn.icon }} <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>{{ end }}</a>
+          {{- else }}
+          <a href="{{ $btn.u }}" class="btn-glass"{{ if $btn.ext }} target="_blank" rel="noopener"{{ end }}>{{ with $btn.icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end }}{{ $btn.t }}</a>
+          {{- end }}
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+        <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+        <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+        <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+        <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+        <span class="fg-leaf gold" style="--r:160deg;right:6%;top:8%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+      <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+        <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+        <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+        <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+        <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+      </div>
+    </div>
+    <a href="{{ $cue }}" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>

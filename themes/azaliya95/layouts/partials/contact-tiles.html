@@ -1,0 +1,20 @@
+{{- /* Contact channel tiles (template: home #contact uses dark .ct-tile, /contact uses light .cp-tile).
+       Params: tile, ico, label, value (CSS classes), sep (separator colour class), wrap (extra wrapper classes) */ -}}
+{{- $s := hugo.Data.settings -}}
+<div class="{{ .wrap | default "leaf-shadow mt-10" }} grid gap-4 sm:grid-cols-2">
+  <div class="rv sm:col-span-2" style="transition-delay:.25s">
+    <a href="tel:{{ $s.phone_href }}" class="{{ .tile }}"><span class="{{ .ico }}"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><span class="{{ .label }}">Телефон и WhatsApp</span><span class="{{ .value }} text-xl sm:text-2xl">{{ $s.phone }}</span></span></a>
+  </div>
+  <div class="rv" style="transition-delay:.3s">
+    <a href="{{ $s.telegram }}" target="_blank" rel="noopener" class="{{ .tile }}"><span class="{{ .ico }}"><i class="fa-brands fa-telegram" aria-hidden="true"></i></span><span><span class="{{ .label }}">Telegram</span><span class="{{ .value }}">{{ $s.telegram_handle }}</span></span></a>
+  </div>
+  <div class="rv sm:mt-6" style="transition-delay:.35s">
+    <a href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="{{ .tile }}"><span class="{{ .ico }}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><span class="{{ .label }}">WhatsApp</span><span class="{{ .value }}">Написать нам</span></span></a>
+  </div>
+  <div class="rv" style="transition-delay:.4s">
+    <a href="mailto:{{ $s.email }}" class="{{ .tile }}"><span class="{{ .ico }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><span class="{{ .label }}">Почта</span><span class="{{ .value }}">{{ $s.email }}</span></span></a>
+  </div>
+  <div class="rv sm:mt-6" style="transition-delay:.45s">
+    <a href="{{ $s.instagram }}" target="_blank" rel="noopener" class="{{ .tile }}"><span class="{{ .ico }}"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span><span class="{{ .label }}">Instagram</span><span class="{{ .value }}">{{ $s.instagram_handle }}</span></span></a>
+  </div>
+</div>

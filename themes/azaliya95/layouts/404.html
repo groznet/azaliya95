@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Страница не найдена")) "eyebrow" "Ошибка 404" "h1a" "Тропинка" "h1b" "заросла" "lead" "Такой страницы нет — возможно, её перенесли или адрес набран с ошибкой. Вернитесь на главную или загляните в каталог." "minh" 100 "noarch" true "cue" "#cta"
+  "buttons" (slice (dict "t" "На главную" "u" ("/" | relURL)) (dict "t" "Каталог растений" "u" ("/catalog/" | relURL)))) }}
+{{ end }}

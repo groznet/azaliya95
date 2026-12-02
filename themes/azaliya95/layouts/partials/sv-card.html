@@ -1,0 +1,12 @@
+{{- /* Template card (sv-card) used for categories, related plants, projects and articles.
+       Params: href, name, sub, img, i (index for shape/palette), eyebrow (optional), demo (bool), lazy (default true) */ -}}
+{{- $pal := slice (slice "#b4bf6b" "#4c6a3a" "#17382a") (slice "#d9c79b" "#6b7a3f" "#12301f") (slice "#f1cf7e" "#5b7a3f" "#0e2418") (slice "#9ab05f" "#3f5a37" "#17382a") -}}
+{{- $i := .i | default 0 -}}
+{{- $g := index $pal (mod $i 4) -}}
+{{- $r := index (slice "r1" "r2" "r1") (mod $i 3) -}}
+<a href="{{ .href }}" class="sv-card {{ $r }} aspect-[4/5]" style="background:radial-gradient(ellipse 70% 45% at 30% 25%,{{ index $g 0 | safeCSS }},transparent 70%),linear-gradient(160deg,{{ index $g 1 | safeCSS }},{{ index $g 2 | safeCSS }})">
+  {{- with .img }}<img src="{{ . }}" alt="{{ $.name }}" loading="lazy" onerror="this.remove()">{{ end }}
+  {{- if .demo }}<span class="demo-badge">Демо</span>{{ end }}
+  <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+  <span class="sv-body">{{ with .eyebrow }}<span class="font-head text-xs font-medium uppercase tracking-[.18em] text-amber">{{ . }}</span>{{ end }}<h3 class="{{ if .eyebrow }}mt-1 {{ end }}font-head text-xl font-semibold leading-snug">{{ .name }}</h3>{{ with .sub }}<p class="mt-2 text-sm font-light text-linen/85">{{ . }}</p>{{ end }}</span>
+</a>

@@ -1,0 +1,153 @@
+{{ define "css" }}{{ partial "css.html" (slice "gallery" "faq") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{- /* Items: photos and videos stored in this page bundle (content/gallery/...). In production, set params.media_base
+       to serve them from files.groznet.com/azaliya95/gallery/<filename> instead of publishing them with the site. */ -}}
+{{- $remote := and hugo.IsProduction site.Params.media_base -}}
+{{- $items := slice }}
+{{- $n := 0 }}
+{{- range sort (.Resources.Match "**.{mp4,mov,MP4,MOV,webm}") "Name" }}
+  {{- $n = add $n 1 }}
+  {{- $url := cond $remote (printf "%sgallery/%s" site.Params.media_base (path.Base .Name)) .RelPermalink }}
+  {{- $items = $items | append (dict "id" (printf "v%d" $n) "kind" "video" "file" $url "poster" "" "title" (printf "Видео из питомника №%d" $n) "tag" "Видео" "orientation" "portrait") }}
+{{- end }}
+{{- $n = 0 }}
+{{- range sort (.Resources.ByType "image") "Name" }}
+  {{- $n = add $n 1 }}
+  {{- $url := cond $remote (printf "%sgallery/%s" site.Params.media_base (path.Base .Name)) .RelPermalink }}
+  {{- $o := "square" }}{{ if gt .Width (mul .Height 1.15) }}{{ $o = "landscape" }}{{ else if gt .Height (mul .Width 1.15) }}{{ $o = "portrait" }}{{ end }}
+  {{- $items = $items | append (dict "id" (printf "p%d" $n) "kind" "photo" "file" $url "poster" $url "title" (printf "Фото из питомника №%d" $n) "tag" "Фото" "orientation" $o) }}
+{{- end }}
+
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Галерея")) "eyebrow" "Фото и видео" "h1a" "Галерея" "h1b" "питомника" "lead" .Params.lead "minh" 74 "cue" "#videos"
+  "buttons" (slice (dict "t" "Смотреть" "u" "#videos") (dict "t" "Наши проекты" "u" ("/projects/" | relURL)))
+  "chip" (dict "i" "fa-play" "t" (printf "%d фото и видео" (len $items)))) }}
+
+  <!-- =================== GALLERY =================== -->
+  <section id="videos" class="gl-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="videos-title" x-data="galleryPage({{ $items | jsonify }})" @keydown.escape.window="close()" @keydown.arrow-right.window="active && step(1)" @keydown.arrow-left.window="active && step(-1)">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Галерея" }}
+          <h2 id="videos-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Смотрите, как
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">растёт сад</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Растения, питомник и атмосфера нашей работы. Новые фото и видео добавляются по мере съёмки.
+        </p>
+      </div>
+
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Тип материалов" style="transition-delay:.2s" x-show="tags.length > 1" x-cloak>
+        <button type="button" class="fq-chip" :aria-pressed="(tag === 'all').toString()" @click="tag = 'all'; visible = step0"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все</button>
+        <template x-for="t in tags" :key="t">
+          <button type="button" class="fq-chip" :aria-pressed="(tag === t).toString()" @click="tag = t; visible = step0"><i class="fa-solid" :class="t === 'Видео' ? 'fa-play' : 'fa-camera'" aria-hidden="true"></i><span x-text="t"></span></button>
+        </template>
+      </div>
+
+      <p class="sr-only" aria-live="polite" x-text="'Найдено: ' + list.length"></p>
+
+      <!-- Masonry of cards -->
+      <div class="mt-12 columns-1 gap-8 sm:columns-2 lg:columns-3 xl:columns-4" x-show="list.length" x-cloak>
+        <template x-for="(p, i) in shown" :key="p.id">
+          <div class="mb-8 break-inside-avoid">
+            <button type="button" class="gl-card" :class="[(['r1','r2','r3'][i % 3]), (p.orientation === 'landscape' ? 'aspect-[4/3]' : (p.orientation === 'square' ? 'aspect-square' : 'aspect-[9/14]'))]" :style="fallback(i)" @click="open(p, $event)" :aria-label="(p.kind === 'video' ? 'Смотреть видео: ' : 'Открыть фото: ') + p.title">
+              <img :src="p.poster" :alt="p.title" loading="lazy" onerror="this.remove()" x-show="p.poster">
+              <template x-if="p.kind === 'video'"><video :src="p.file + '#t=0.5'" muted playsinline preload="metadata" class="pointer-events-none absolute inset-0 -z-[2] h-full w-full object-cover" aria-hidden="true"></video></template>
+              <span class="gl-play" aria-hidden="true"><i class="fa-solid" :class="p.kind === 'video' ? 'fa-play' : 'fa-expand'"></i></span>
+              <span class="gl-meta"><span class="gl-chip" x-text="p.tag"></span></span>
+            </button>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-4 flex justify-center" x-show="list.length > visible" x-cloak>
+        <button type="button" class="btn-forest" @click="visible += step0">Показать ещё <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i></button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="gl-soc mt-12 p-8 sm:p-12" x-show="!list.length" x-cloak>
+        <p class="font-serif text-2xl italic text-amber">Фото и видео скоро появятся</p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85">Мы готовим галерею. А пока посмотрите наши услуги или напишите нам.</p>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="{{ "/services/" | relURL }}" class="btn-gold">Наши услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <!-- More elsewhere -->
+      <div class="gl-soc rv mt-24 p-8 sm:p-12 lg:mt-32" style="transition-delay:.1s">
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber">Больше — в соцсетях</p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85">Новые поставки и работы мы показываем в Telegram и Instagram.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="{{ $s.telegram }}" target="_blank" rel="noopener" class="btn-gold"><i class="fa-brands fa-telegram text-lg" aria-hidden="true"></i> Telegram</a>
+          <a href="{{ $s.instagram }}" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox: the player exists only while an item is open, so nothing loads or plays in the background -->
+    <div x-cloak x-show="active" x-transition.opacity.duration.400ms class="gl-modal fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" :aria-label="active ? active.title : ''" @click.self="close()">
+      <button type="button" class="gl-nav absolute right-4 top-4 z-10 sm:right-8 sm:top-8" x-ref="closeBtn" @click="close()" aria-label="Закрыть"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 sm:grid sm:left-8" x-show="list.length > 1" @click="step(-1)" aria-label="Предыдущее"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 sm:grid sm:right-8" x-show="list.length > 1" @click="step(1)" aria-label="Следующее"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+
+      <div class="w-full max-w-5xl">
+        <template x-if="active && active.kind === 'video'">
+          <div class="gl-frame mx-auto aspect-[9/16] max-h-[78vh]" style="width:min(100%, calc(78vh * 9 / 16))">
+            <video :src="active.file" controls autoplay playsinline></video>
+          </div>
+        </template>
+        <template x-if="active && active.kind === 'photo'">
+          <div class="gl-frame mx-auto w-fit"><img :src="active.file" :alt="active.title" class="block max-h-[80vh] w-auto max-w-full object-contain"></div>
+        </template>
+        <p class="mt-5 text-center font-head text-lg font-semibold text-linen" x-text="active ? active.title : ''"></p>
+      </div>
+    </div>
+
+{{ partial "hills-light.html" . }}
+  </section>
+
+  <script>
+    /* Gallery state (template galleryPage): items come from the Hugo page bundle; "show more" in steps keeps the page light. */
+    function galleryPage(items) {
+      return {
+        items: items || [], tag: 'all', step0: 12, visible: 12, active: null, opener: null,
+        fallback: function (i) {
+          var g = [['#b4bf6b', '#4c6a3a', '#17382a'], ['#d9c79b', '#6b7a3f', '#12301f'], ['#f1cf7e', '#5b7a3f', '#0e2418'], ['#9ab05f', '#3f5a37', '#17382a']][i % 4];
+          return 'background:radial-gradient(ellipse 70% 45% at 30% 25%,' + g[0] + ',transparent 70%),linear-gradient(160deg,' + g[1] + ',' + g[2] + ')';
+        },
+        get tags() { var seen = {}; return this.items.map(function (p) { return p.tag; }).filter(function (t) { if (!t || seen[t]) return false; seen[t] = 1; return true; }); },
+        get list() { var tag = this.tag; return this.items.filter(function (p) { return tag === 'all' || p.tag === tag; }); },
+        get shown() { return this.list.slice(0, this.visible); },
+        open: function (p, ev) {
+          if (!p.file) return;
+          this.opener = ev && ev.currentTarget; this.active = p;
+          document.documentElement.style.overflow = 'hidden';
+          var self = this; this.$nextTick(function () { if (self.$refs.closeBtn) self.$refs.closeBtn.focus(); });
+        },
+        close: function () {
+          if (!this.active) return;
+          this.active = null; document.documentElement.style.overflow = '';
+          if (this.opener && this.opener.focus) this.opener.focus();
+        },
+        step: function (d) {
+          var all = this.list;
+          if (!all.length || !this.active) return;
+          var i = all.indexOf(this.active);
+          this.active = all[(i + d + all.length) % all.length];
+        }
+      };
+    }
+  </script>
+{{ end }}

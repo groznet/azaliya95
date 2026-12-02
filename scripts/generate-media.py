@@ -14,7 +14,7 @@ import argparse, json, pathlib
 
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
 ap = argparse.ArgumentParser()
-ap.add_argument("--base", default="https://files.groznet.com/pitomnik95")
+ap.add_argument("--base", default="https://files.groznet.com/azaliya95")
 ap.add_argument("--content", default="content/catalog")
 a = ap.parse_args()
 root = pathlib.Path(a.content)

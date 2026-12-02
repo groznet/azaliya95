@@ -1,0 +1,4 @@
+/* Tailwind input for the Hugo build (replaces the template's runtime CDN). Output: themes/azaliya95/static/css/tailwind.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -1,4 +1,4 @@
-# Pitomnik95 — инструкция по работе с сайтом
+# Azaliya95 — инструкция по работе с сайтом
 
 Сайт — статический (Hugo + Tailwind CSS + Alpine.js). Базы данных и админки нет: всё хранится в файлах проекта. Чтобы что-то изменить, правится файл, затем сайт пересобирается и публикуется.
 
@@ -165,8 +165,8 @@ content/catalog/khvoinye/tuya-smaragd/
 ```
 
 1. Положите фото в `images/` локально (первое по алфавиту — обложка).
-2. Выполните `python3 scripts/generate-media.py` — создаст/обновит `media.json` у всех товаров: базовый адрес `https://files.groznet.com/pitomnik95/catalog/<категория>/<slug>/images/` + имена файлов. Другой хостинг: `--base https://новый-адрес`.
-3. Загрузите те же файлы на `files.groznet.com/pitomnik95/` по тому же пути.
+2. Выполните `python3 scripts/generate-media.py` — создаст/обновит `media.json` у всех товаров: базовый адрес `https://files.groznet.com/azaliya95/catalog/<категория>/<slug>/images/` + имена файлов. Другой хостинг: `--base https://новый-адрес`.
+3. Загрузите те же файлы на `files.groznet.com/azaliya95/` по тому же пути.
 4. Шаблоны берут адреса фото **только из `media.json`**. В режиме разработки (`npm run dev`) фото берутся из локальных папок, в боевой сборке (`npm run build`) — с `files.groznet.com`. Принудительно: `media_mode = "local"` или `"remote"` в `[params]` в `hugo.toml`.
 5. Папки `images/` и `.jpg/.webp/.png` внутри `content/catalog` занесены в `.gitignore` — в репозиторий не попадают; `media.json` попадает.
 
@@ -175,10 +175,10 @@ content/catalog/khvoinye/tuya-smaragd/
 Остальные картинки сайта (шапки страниц, услуги, блог, проекты) пока берутся по ключам из `data/images.json` (Unsplash) или через `media_base`.
 
 ### Переход на files.groznet.com (боевой режим)
-1. Загрузите файлы на `https://files.groznet.com/pitomnik95/` в формате `.webp`, имя файла = ключ (например, `rose-path.webp`).
+1. Загрузите файлы на `https://files.groznet.com/azaliya95/` в формате `.webp`, имя файла = ключ (например, `rose-path.webp`).
 2. В `hugo.toml` в `[params]` укажите:
    ```toml
-   media_base = "https://files.groznet.com/pitomnik95/"
+   media_base = "https://files.groznet.com/azaliya95/"
    ```
 3. Все адреса картинок станут `media_base + ключ + .webp`. Менять шаблоны не нужно. При переезде на другой хостинг меняется только `media_base`.
 
@@ -237,14 +237,14 @@ jobs:
       - uses: actions/deploy-pages@v4
 ```
 
-Для домена `pitomnik95.ru` добавьте файл `static/CNAME` с содержимым `pitomnik95.ru` и настройте DNS по инструкции GitHub Pages. В репозитории включите Pages → Source: GitHub Actions. Папки `public/`, `resources/` и `node_modules/` в Git не добавляйте (внесите в `.gitignore`).
+Для домена `azaliya95.ru` добавьте файл `static/CNAME` с содержимым `azaliya95.ru` и настройте DNS по инструкции GitHub Pages. В репозитории включите Pages → Source: GitHub Actions. Папки `public/`, `resources/` и `node_modules/` в Git не добавляйте (внесите в `.gitignore`).
 
 ---
 
-## 9. Как обновлять сайт по материалам клиента (Аслан)
+## 9. Как обновлять сайт по материалам клиента (Хусейн)
 
 1. Клиент присылает материалы в Telegram: фото, название, описание, локацию, площадь.
-2. Загрузить фото на `files.groznet.com/pitomnik95/`.
+2. Загрузить фото на `files.groznet.com/azaliya95/`.
 3. Создать/изменить файлы: товар → папка в `content/catalog/…`, проект → `content/projects/…`, статья → `content/blog/…`.
 4. Проверить локально (`npm run dev`), затем `git push`.
 5. Сообщить клиенту: что добавлено, ссылку на страницу, статус.

@@ -1,0 +1,5 @@
+{{- /* Russian plural form. Params: n, f (slice: one, few, many) */ -}}
+{{- $n := int .n }}{{ $m10 := mod $n 10 }}{{ $m100 := mod $n 100 -}}
+{{- $i := 2 -}}
+{{- if and (eq $m10 1) (ne $m100 11) }}{{ $i = 0 }}{{ else if and (ge $m10 2) (le $m10 4) (or (lt $m100 12) (gt $m100 14)) }}{{ $i = 1 }}{{ end -}}
+{{- return (index .f $i) -}}

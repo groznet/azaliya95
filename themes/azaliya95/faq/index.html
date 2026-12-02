@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вопросы и ответы — садовый центр «Азалия», Чечен-Аул</title>
+  <meta name="description" content="Ответы на частые вопросы о садовом центре «Азалия»: где мы находимся, какие услуги оказываем, откуда привозим растения, как связаться. Выезд дизайнера бесплатно.">
+  <meta name="theme-color" content="#0e2418">
+  <link rel="canonical" href="https://azaliya95.ru/faq">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Вопросы и ответы — садовый центр «Азалия»">
+  <meta property="og:description" content="Где мы находимся, какие услуги оказываем, откуда привозим растения и как с нами связаться.">
+  <meta property="og:url" content="https://azaliya95.ru/faq">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    Answers use only facts from CLAUDE.md. Add more questions as customers ask them.
+    FUTURE ASSETS: /assets/images/hero/garden-path.jpg, foliage-left.jpg, foliage-right.jpg, arch-window.jpg (shared hero images)
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/faq.css">
+  <link rel="preload" href="/components/header.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/cta.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/footer.html" as="fetch" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  <div data-component="header"></div>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section id="hero" class="relative isolate min-h-[80svh] overflow-hidden text-linen" aria-labelledby="page-title">
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky absolute inset-0"></div>
+      <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+        <img src="/assets/images/hero/garden-path.jpg" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+      </div>
+      <div class="photo-shade absolute inset-0"></div>
+      <div class="shafts absolute -inset-[15%]"></div>
+      <div class="shafts s2 absolute -inset-[15%]"></div>
+      <div class="cursor-glow absolute inset-0"></div>
+    </div>
+
+    <!-- Foliage panes (approved, kept on every hero) -->
+    <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-left.jpg" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-right.jpg" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+
+    <div class="walk absolute bottom-[14%] right-[6%] z-10 hidden w-[11rem] sm:block sm:right-[9%] sm:w-[14rem] lg:right-[16%] lg:w-[min(22vw,20rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+      <div class="floaty relative" style="animation-duration:14s">
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <figure class="arch aspect-[3/4.3]">
+          <img src="/assets/images/hero/arch-window.jpg" alt="Цветущие кустарники в садовом центре «Азалия»" class="relative z-0 h-full w-full object-cover" onerror="this.remove()">
+        </figure>
+        <p class="chip floaty -left-20 top-[18%] hidden lg:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid fa-phone" aria-hidden="true"></i></b>8 (964) 060-02-00</p>
+      </div>
+    </div>
+
+    <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <span class="butterfly fly-a"><i></i><i></i></span>
+    </div>
+
+    <div id="main" class="relative z-20 mx-auto flex min-h-[80svh] w-full max-w-[90rem] items-center px-5 pb-40 pt-44 sm:px-8 lg:px-14">
+      <div class="walk max-w-2xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+        <nav aria-label="Хлебные крошки" class="reveal d1 mb-7">
+          <ol class="crumbs">
+            <li><a href="/">Главная</a></li>
+            <li aria-current="page">Вопросы и ответы</li>
+          </ol>
+        </nav>
+        <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+          Помощь
+        </p>
+        <h1 id="page-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+          <span class="reveal d3 block text-[2.6rem] sm:text-6xl lg:text-7xl">Частые вопросы</span>
+          <span class="reveal d4 -mt-1 block text-left font-serif text-[3.4rem] font-semibold italic sm:text-7xl lg:text-[6.5rem]"><span class="shimmer">и ответы</span></span>
+        </h1>
+        <p class="reveal d4 mt-7 max-w-lg text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">
+          Коротко о питомнике, услугах и растениях. Не нашли ответ — позвоните или напишите нам.
+        </p>
+        <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+          <a href="#questions" class="btn-gold">К вопросам <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="/contact" class="btn-glass">Связаться с нами</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+        <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+        <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+        <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+        <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+        <span class="fg-leaf gold" style="--r:160deg;right:6%;top:8%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+      <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+        <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+        <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+        <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+        <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+      </div>
+    </div>
+
+    <a href="#questions" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- =================== QUESTIONS =================== -->
+  <section id="questions" class="fq-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="faq-title">
+
+    <span class="bokeh" style="left:4%;top:50%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:10%;top:12%;width:9rem;height:9rem;animation-duration:19s;animation-delay:-7s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.06" style="--r:-200deg;right:-2rem;top:8%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.1" style="--r:-60deg;left:1rem;bottom:34%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div x-data="{ tab: 'all', open: 0 }" class="relative mx-auto grid w-full max-w-[90rem] gap-14 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:px-14">
+
+      <!-- Left: filter and help -->
+      <div class="text-left lg:sticky lg:top-32 lg:self-start">
+        <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Вопросы
+        </p>
+        <h2 id="faq-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          Выберите
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[4.6rem]">тему</span>
+        </h2>
+
+        <div class="rv mt-8 flex flex-wrap gap-3 lg:max-w-sm" role="group" aria-label="Темы вопросов" style="transition-delay:.2s">
+          <button type="button" class="fq-chip" :aria-pressed="(tab === 'all').toString()" @click="tab = 'all'"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все вопросы</button>
+          <button type="button" class="fq-chip" :aria-pressed="(tab === 'general').toString()" @click="tab = 'general'"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>О центре</button>
+          <button type="button" class="fq-chip" :aria-pressed="(tab === 'services').toString()" @click="tab = 'services'"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>Услуги</button>
+          <button type="button" class="fq-chip" :aria-pressed="(tab === 'plants').toString()" @click="tab = 'plants'"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Растения</button>
+          <button type="button" class="fq-chip" :aria-pressed="(tab === 'contact').toString()" @click="tab = 'contact'"><i class="fa-solid fa-phone" aria-hidden="true"></i>Связь</button>
+        </div>
+
+        <div class="rv fq-help mt-10 hidden max-w-sm p-8 lg:block" style="transition-delay:.3s">
+          <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+          <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+          <p class="font-serif text-2xl italic text-amber">Не нашли ответ?</p>
+          <p class="mt-3 text-sm font-light leading-relaxed text-linen/85">Позвоните или напишите — подскажем и при желании пригласим дизайнера на участок бесплатно.</p>
+          <a href="tel:+79640600200" class="btn-gold mt-6"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> 8 (964) 060-02-00</a>
+        </div>
+      </div>
+
+      <!-- Right: accordion -->
+      <div class="flex flex-col gap-4 lg:pt-6">
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'general'" :class="open === 0 && 'is-open'" style="transition-delay:0.00s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 0).toString()" aria-controls="faq-a0" id="faq-q0" @click="open = open === 0 ? -1 : 0">Где находится садовый центр?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a0" role="region" aria-labelledby="faq-q0" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Мы находимся в Чеченской Республике, в с. Чечен-Аул, на трассе Ростов-Баку. Карта и маршрут — на странице <a href="/contact">«Контакты»</a>.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'general'" :class="open === 1 && 'is-open'" style="transition-delay:0.05s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 1).toString()" aria-controls="faq-a1" id="faq-q1" @click="open = open === 1 ? -1 : 1">Для кого вы работаете?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a1" role="region" aria-labelledby="faq-q1" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Мы работаем с владельцами частных домов и дач, ландшафтными дизайнерами и организациями, которым нужно озеленение территории.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'general'" :class="open === 2 && 'is-open'" style="transition-delay:0.10s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 2).toString()" aria-controls="faq-a2" id="faq-q2" @click="open = open === 2 ? -1 : 2">Можно ли заказать растения через сайт?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a2" role="region" aria-labelledby="faq-q2" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">На сайте нет корзины и онлайн-оплаты. Выбрать растения и договориться о покупке можно по телефону или в мессенджерах.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'services'" :class="open === 3 && 'is-open'" style="transition-delay:0.15s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 3).toString()" aria-controls="faq-a3" id="faq-q3" @click="open = open === 3 ? -1 : 3">Какие услуги вы оказываете?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a3" role="region" aria-labelledby="faq-q3" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Шесть услуг: ландшафтный дизайн, благоустройство территории, доставка растений и деревьев, посадка растений и деревьев, уход и поддержка, помощь в выборе растений. Подробности — на странице <a href="/services">«Услуги»</a>.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'services'" :class="open === 4 && 'is-open'" style="transition-delay:0.20s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 4).toString()" aria-controls="faq-a4" id="faq-q4" @click="open = open === 4 ? -1 : 4">Выезд дизайнера действительно бесплатный?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a4" role="region" aria-labelledby="faq-q4" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Выезд дизайнера на ваш участок бесплатный.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'services'" :class="open === 5 && 'is-open'" style="transition-delay:0.25s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 5).toString()" aria-controls="faq-a5" id="faq-q5" @click="open = open === 5 ? -1 : 5">Вы доставляете растения и деревья?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a5" role="region" aria-labelledby="faq-q5" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да, доставка растений и деревьев — одна из наших услуг. Чтобы уточнить детали, позвоните или напишите нам.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'services'" :class="open === 6 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 6).toString()" aria-controls="faq-a6" id="faq-q6" @click="open = open === 6 ? -1 : 6">Вы сажаете растения и деревья?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a6" role="region" aria-labelledby="faq-q6" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Посадка растений и деревьев входит в наши услуги — сажаем так, чтобы растения прижились. Подробнее: <a href="/services/greening">озеленение участка</a>.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'services'" :class="open === 7 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 7).toString()" aria-controls="faq-a7" id="faq-q7" @click="open = open === 7 ? -1 : 7">Помогаете ли вы ухаживать за садом?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a7" role="region" aria-labelledby="faq-q7" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Уход и поддержка — отдельная услуга: помогаем сохранить сад красивым и здоровым.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'plants'" :class="open === 8 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 8).toString()" aria-controls="faq-a8" id="faq-q8" @click="open = open === 8 ? -1 : 8">Какие растения есть в питомнике?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a8" role="region" aria-labelledby="faq-q8" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">В ассортименте декоративные растения, деревья и кустарники, а также газоны. Растения собраны в <a href="/catalog">каталоге</a>.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'plants'" :class="open === 9 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 9).toString()" aria-controls="faq-a9" id="faq-q9" @click="open = open === 9 ? -1 : 9">Откуда привозят растения?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a9" role="region" aria-labelledby="faq-q9" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Мы получаем свежие поставки напрямую из Италии.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'plants'" :class="open === 10 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 10).toString()" aria-controls="faq-a10" id="faq-q10" @click="open = open === 10 ? -1 : 10">Подойдут ли растения для нашего климата?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a10" role="region" aria-labelledby="faq-q10" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Мы подбираем растения с учётом местного климата, чтобы они прижились на вашем участке.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'plants'" :class="open === 11 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 11).toString()" aria-controls="faq-a11" id="faq-q11" @click="open = open === 11 ? -1 : 11">Поможете ли выбрать растения?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a11" role="region" aria-labelledby="faq-q11" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Помощь в выборе растений — отдельная услуга: подскажем, что подойдёт вашему участку и климату.</p></div></div>
+          </div>
+
+          <div class="fq-item odd rv rv-r" x-show="tab === 'all' || tab === 'contact'" :class="open === 12 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 12).toString()" aria-controls="faq-a12" id="faq-q12" @click="open = open === 12 ? -1 : 12">Как с вами связаться?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a12" role="region" aria-labelledby="faq-q12" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Позвоните или напишите в WhatsApp по номеру <a href="tel:+79640600200">8 (964) 060-02-00</a>, в Telegram <a href="https://t.me/azaliya95" target="_blank" rel="noopener">@azaliya95</a> или на почту <a href="mailto:info@azaliya95.ru">info@azaliya95.ru</a>.</p></div></div>
+          </div>
+
+          <div class="fq-item even rv rv-r" x-show="tab === 'all' || tab === 'contact'" :class="open === 13 && 'is-open'" style="transition-delay:0.30s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 13).toString()" aria-controls="faq-a13" id="faq-q13" @click="open = open === 13 ? -1 : 13">Где вас найти в соцсетях?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="faq-a13" role="region" aria-labelledby="faq-q13" class="fq-body"><div><p class="fq-a px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Telegram — <a href="https://t.me/azaliya95" target="_blank" rel="noopener">@azaliya95</a>, Instagram — <a href="https://instagram.com/ozelenenie__95" target="_blank" rel="noopener">@ozelenenie__95</a> и <a href="https://instagram.com/ozelenenie__chr" target="_blank" rel="noopener">@ozelenenie__chr</a>, ВКонтакте — <a href="https://vk.com/azaliya95" target="_blank" rel="noopener">azaliya95</a>.</p></div></div>
+          </div>
+
+        <div class="rv fq-help mt-6 p-7 lg:hidden">
+          <p class="font-serif text-2xl italic text-amber">Не нашли ответ?</p>
+          <p class="mt-2 text-sm font-light leading-relaxed text-linen/85">Позвоните или напишите — подскажем.</p>
+          <a href="tel:+79640600200" class="btn-gold mt-5"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> 8 (964) 060-02-00</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52" aria-hidden="true">
+      <div class="ab-hill" data-par="-0.03" style="left:-10%;bottom:-70%;width:70%;height:120%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+      <div class="ab-hill" style="right:-15%;bottom:-85%;width:80%;height:130%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+      <div class="ab-hill" style="left:15%;bottom:-100%;width:75%;height:120%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://azaliya95.ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Вопросы и ответы",
+     "item": "https://azaliya95.ru/faq"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Где находится садовый центр?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Мы находимся в Чеченской Республике, в с. Чечен-Аул, на трассе Ростов-Баку."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Для кого вы работаете?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Мы работаем с владельцами частных домов и дач, ландшафтными дизайнерами и организациями, которым нужно озеленение территории."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно ли заказать растения через сайт?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "На сайте нет корзины и онлайн-оплаты. Выбрать растения и договориться о покупке можно по телефону или в мессенджерах."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какие услуги вы оказываете?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Шесть услуг: ландшафтный дизайн, благоустройство территории, доставка растений и деревьев, посадка растений и деревьев, уход и поддержка, помощь в выборе растений."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Выезд дизайнера действительно бесплатный?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Выезд дизайнера на ваш участок бесплатный."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Вы доставляете растения и деревья?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да, доставка растений и деревьев — одна из наших услуг."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Вы сажаете растения и деревья?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Посадка растений и деревьев входит в наши услуги — сажаем так, чтобы растения прижились."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Помогаете ли вы ухаживать за садом?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Уход и поддержка — отдельная услуга: помогаем сохранить сад красивым и здоровым."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какие растения есть в питомнике?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "В ассортименте декоративные растения, деревья и кустарники, а также газоны."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Откуда привозят растения?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Мы получаем свежие поставки напрямую из Италии."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Подойдут ли растения для нашего климата?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Мы подбираем растения с учётом местного климата, чтобы они прижились на вашем участке."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Поможете ли выбрать растения?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Помощь в выборе растений — отдельная услуга: подскажем, что подойдёт вашему участку и климату."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как с вами связаться?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Позвоните или напишите в WhatsApp по номеру 8 (964) 060-02-00, в Telegram @azaliya95 или на почту info@azaliya95.ru."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Где вас найти в соцсетях?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Telegram — @azaliya95, Instagram — @ozelenenie__95 и @ozelenenie__chr, ВКонтакте — azaliya95."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</body>
+</html>

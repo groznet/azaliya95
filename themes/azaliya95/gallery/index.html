@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея — видео о растениях, питомнике и садах | Азалия</title>
+  <meta name="description" content="Видеогалерея садового центра «Азалия»: растения, питомник в Чечен-Ауле, посадка и работы на участках. Смотрите, как растёт сад.">
+  <meta name="theme-color" content="#0e2418">
+  <link rel="canonical" href="https://azaliya95.ru/gallery">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Галерея — садовый центр «Азалия»">
+  <meta property="og:description" content="Видео о растениях, питомнике и работах на участках.">
+  <meta property="og:url" content="https://azaliya95.ru/gallery">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    The gallery is data-driven: add entries to /assets/data/gallery.json (6 labelled demo items are in it now; delete them when real videos arrive).
+    Entry shape: {"id":"v1","title":"Название","date":"2026-10-01","tag":"Растения","orientation":"portrait|landscape|square",
+      "poster":"/assets/images/gallery/v1.jpg","youtube":"YOUTUBE_VIDEO_ID","file":"/assets/video/v1.mp4","duration":"0:45"}
+    Use "youtube" (embedded through youtube-nocookie, loaded only on click) OR "file" (self-hosted mp4). This is open decision #6 in CLAUDE.md:
+    about 27 videos are heavy for GitHub Pages (100 MB per file, about 1 GB per repository), so YouTube or external storage is the safer choice.
+    FUTURE ASSETS: /assets/images/hero/* (shared hero images), /assets/images/gallery/*.jpg (video posters)
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/faq.css">
+  <link rel="stylesheet" href="/assets/css/gallery.css">
+  <link rel="preload" href="/components/header.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/cta.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/footer.html" as="fetch" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  <div data-component="header"></div>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section id="hero" class="relative isolate min-h-[80svh] overflow-hidden text-linen" aria-labelledby="page-title">
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky absolute inset-0"></div>
+      <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+        <img src="/assets/images/hero/garden-path.jpg" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+      </div>
+      <div class="photo-shade absolute inset-0"></div>
+      <div class="shafts absolute -inset-[15%]"></div>
+      <div class="shafts s2 absolute -inset-[15%]"></div>
+      <div class="cursor-glow absolute inset-0"></div>
+    </div>
+
+    <!-- Foliage panes (approved, kept on every hero) -->
+    <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-left.jpg" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-right.jpg" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+
+    <div class="walk absolute bottom-[14%] right-[6%] z-10 hidden w-[11rem] sm:block sm:right-[9%] sm:w-[14rem] lg:right-[16%] lg:w-[min(22vw,20rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+      <div class="floaty relative" style="animation-duration:14s">
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <figure class="arch aspect-[3/4.3]">
+          <img src="/assets/images/hero/arch-window.jpg" alt="Цветущие кустарники в садовом центре «Азалия»" class="relative z-0 h-full w-full object-cover" onerror="this.remove()">
+        </figure>
+        <p class="chip floaty -left-20 top-[18%] hidden lg:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid fa-play" aria-hidden="true"></i></b>Видео из питомника</p>
+      </div>
+    </div>
+
+    <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <span class="butterfly fly-a"><i></i><i></i></span>
+    </div>
+
+    <div id="main" class="relative z-20 mx-auto flex min-h-[80svh] w-full max-w-[90rem] items-center px-5 pb-40 pt-44 sm:px-8 lg:px-14">
+      <div class="walk max-w-2xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+        <nav aria-label="Хлебные крошки" class="reveal d1 mb-7">
+          <ol class="crumbs">
+            <li><a href="/">Главная</a></li>
+            <li aria-current="page">Галерея</li>
+          </ol>
+        </nav>
+        <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+          Видео
+        </p>
+        <h1 id="page-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+          <span class="reveal d3 block text-[2.6rem] sm:text-6xl lg:text-7xl">Галерея</span>
+          <span class="reveal d4 -mt-1 block text-left font-serif text-[3.4rem] font-semibold italic sm:text-7xl lg:text-[6.5rem]"><span class="shimmer">в движении</span></span>
+        </h1>
+        <p class="reveal d4 mt-7 max-w-lg text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">
+          Видео о растениях, нашем питомнике и работах на участках — посмотрите, как растёт сад.
+        </p>
+        <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+          <a href="#videos" class="btn-gold">Смотреть видео <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="/projects" class="btn-glass">Наши проекты</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+        <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+        <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+        <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+        <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+        <span class="fg-leaf gold" style="--r:160deg;right:6%;top:8%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+      <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+        <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+        <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+        <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+        <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+      </div>
+    </div>
+
+    <a href="#videos" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- =================== VIDEOS =================== -->
+  <section id="videos" class="gl-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="videos-title" x-data="galleryPage()" @keydown.escape.window="close()" @keydown.arrow-right.window="active && step(1)" @keydown.arrow-left.window="active && step(-1)">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Видеогалерея
+          </p>
+          <h2 id="videos-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Смотрите, как
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">растёт сад</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Свежие поставки, посадка, питомник и готовые участки. Видео добавляются по мере съёмки.
+        </p>
+      </div>
+
+      <!-- Tag filter, built from the data -->
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Темы видео" style="transition-delay:.2s" x-show="tags.length" x-cloak>
+        <button type="button" class="fq-chip" :aria-pressed="(tag === 'all').toString()" @click="tag = 'all'; visible = step0"><i class="fa-solid fa-play" aria-hidden="true"></i>Все</button>
+        <template x-for="t in tags" :key="t">
+          <button type="button" class="fq-chip" :aria-pressed="(tag === t).toString()" @click="tag = t; visible = step0"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span x-text="t"></span></button>
+        </template>
+      </div>
+
+      <p class="rv mt-8 max-w-2xl rounded-[1.6rem_.4rem_1.6rem_.4rem] border border-gold/50 bg-gold/15 px-5 py-3 text-sm font-light leading-relaxed text-forest" x-show="items.some(function (p) { return p.demo; })" x-cloak>
+        <strong class="font-semibold">Демонстрационные примеры.</strong> Это образцы оформления карточек: настоящие видео появятся здесь вместо них.
+      </p>
+
+      <p class="sr-only" aria-live="polite" x-text="loaded ? ('Найдено видео: ' + list.length) : ''"></p>
+
+      <!-- Masonry of video cards -->
+      <div class="mt-12 columns-1 gap-8 sm:columns-2 lg:columns-3 xl:columns-4" x-show="list.length" x-cloak>
+        <template x-for="(p, i) in shown" :key="p.id">
+          <div class="mb-8 break-inside-avoid" :style="{ animationDelay: (i % 8) * 0.06 + 's' }">
+            <button type="button" class="gl-card" :class="[(['r1','r2','r3'][i % 3]), (p.orientation === 'landscape' ? 'aspect-video' : (p.orientation === 'square' ? 'aspect-square' : 'aspect-[9/14]'))]" :style="fallback(i)" :disabled="p.demo" @click="open(p, $event)" :aria-label="'Смотреть видео: ' + p.title">
+              <img :src="p.poster" :alt="p.title" loading="lazy" onerror="this.remove()" x-show="p.poster">
+              <span class="gl-demo" x-show="p.demo">Демо</span>
+              <span class="gl-time" x-show="p.duration" x-text="p.duration"></span>
+              <span class="gl-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+              <span class="gl-meta"><span class="gl-chip" x-show="p.tag" x-text="p.tag"></span><span class="mt-2 block font-head text-lg font-semibold leading-snug" x-text="p.title"></span></span>
+            </button>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-4 flex justify-center" x-show="list.length > visible" x-cloak>
+        <button type="button" class="btn-forest" @click="visible += step0">Показать ещё <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i></button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="gl-soc mt-12 p-8 sm:p-12" x-show="loaded && !list.length" x-cloak>
+        <p class="font-serif text-2xl italic text-amber" x-text="tag !== 'all' ? 'В этой теме пока пусто' : 'Видео скоро появятся'"></p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85" x-text="tag !== 'all' ? 'Выберите другую тему или посмотрите все видео.' : 'Мы готовим видеогалерею. А пока посмотрите наши услуги или напишите нам.'"></p>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="/services" class="btn-gold">Наши услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <button type="button" class="btn-glass" x-show="tag !== 'all'" @click="tag = 'all'">Показать все</button>
+        </div>
+      </div>
+
+      <!-- More video elsewhere -->
+      <div class="gl-soc rv mt-24 p-8 sm:p-12 lg:mt-32" style="transition-delay:.1s">
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber">Больше — в соцсетях</p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85">Новые поставки и работы мы показываем в Telegram, Instagram и ВКонтакте.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="https://t.me/azaliya95" target="_blank" rel="noopener" class="btn-gold"><i class="fa-brands fa-telegram text-lg" aria-hidden="true"></i> Telegram</a>
+          <a href="https://instagram.com/ozelenenie__95" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i> Instagram</a>
+          <a href="https://vk.com/azaliya95" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-vk text-lg" aria-hidden="true"></i> ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox: the player exists only while a video is open, so nothing loads or plays in the background -->
+    <div x-cloak x-show="active" x-transition.opacity.duration.400ms class="gl-modal fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" :aria-label="active ? active.title : ''" @click.self="close()">
+      <button type="button" class="gl-nav absolute right-4 top-4 z-10 sm:right-8 sm:top-8" x-ref="closeBtn" @click="close()" aria-label="Закрыть"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 sm:grid sm:left-8" x-show="list.length > 1" @click="step(-1)" aria-label="Предыдущее видео"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 sm:grid sm:right-8" x-show="list.length > 1" @click="step(1)" aria-label="Следующее видео"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+
+      <div class="w-full max-w-5xl">
+        <div class="gl-frame mx-auto" :class="active && active.orientation === 'portrait' ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'" :style="active && active.orientation === 'portrait' ? 'width:min(100%, calc(78vh * 9 / 16))' : ''">
+          <template x-if="active && active.youtube">
+            <iframe :src="'https://www.youtube-nocookie.com/embed/' + active.youtube + '?autoplay=1&rel=0'" :title="active.title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </template>
+          <template x-if="active && !active.youtube && active.file">
+            <video :src="active.file" :poster="active.poster" controls autoplay playsinline></video>
+          </template>
+        </div>
+        <p class="mt-5 text-center font-head text-lg font-semibold text-linen" x-text="active ? active.title : ''"></p>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52" aria-hidden="true">
+      <div class="ab-hill" data-par="-0.03" style="left:-10%;bottom:-70%;width:70%;height:120%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+      <div class="ab-hill" style="right:-15%;bottom:-85%;width:80%;height:130%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+      <div class="ab-hill" style="left:15%;bottom:-100%;width:75%;height:120%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script>
+    /* Gallery state: reads /assets/data/gallery.json, newest first, "show more" in steps so 27+ videos stay light. */
+    function galleryPage() {
+      return {
+        items: [], loaded: false, tag: 'all', step0: 12, visible: 12, active: null, opener: null,
+        init: function () {
+          var self = this;
+          fetch('/assets/data/gallery.json')
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (d) { self.items = Array.isArray(d) ? d : []; })
+            .catch(function () { self.items = []; })
+            .then(function () { self.loaded = true; });
+        },
+        fallback: function (i) {
+          var g = [['#b4bf6b', '#4c6a3a', '#17382a'], ['#d9c79b', '#6b7a3f', '#12301f'], ['#f1cf7e', '#5b7a3f', '#0e2418'], ['#9ab05f', '#3f5a37', '#17382a']][i % 4];
+          return 'background:radial-gradient(ellipse 70% 45% at 30% 25%,' + g[0] + ',transparent 70%),linear-gradient(160deg,' + g[1] + ',' + g[2] + ')';
+        },
+        get tags() {
+          var seen = {}; return this.items.map(function (p) { return p.tag; }).filter(function (t) { if (!t || seen[t]) return false; seen[t] = 1; return true; });
+        },
+        get list() {
+          var tag = this.tag;
+          return this.items.filter(function (p) { return tag === 'all' || p.tag === tag; })
+            .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        },
+        get shown() { return this.list.slice(0, this.visible); },
+        open: function (p, ev) {
+          if (p.demo || (!p.youtube && !p.file)) return;
+          this.opener = ev && ev.currentTarget; this.active = p;
+          document.documentElement.style.overflow = 'hidden';
+          var self = this; this.$nextTick(function () { if (self.$refs.closeBtn) self.$refs.closeBtn.focus(); });
+        },
+        close: function () {
+          if (!this.active) return;
+          this.active = null; document.documentElement.style.overflow = '';
+          if (this.opener && this.opener.focus) this.opener.focus();
+        },
+        step: function (d) {
+          var playable = this.list.filter(function (p) { return !p.demo && (p.youtube || p.file); });
+          if (!playable.length || !this.active) return;
+          var i = playable.indexOf(this.active);
+          this.active = playable[(i + d + playable.length) % playable.length];
+        }
+      };
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://azaliya95.ru/"}, {"@type": "ListItem", "position": 2, "name": "Галерея", "item": "https://azaliya95.ru/gallery"}]}, {"@type": "CollectionPage", "name": "Видеогалерея садового центра «Азалия»", "url": "https://azaliya95.ru/gallery", "description": "Видео о растениях, питомнике и работах на участках."}]}
+  </script>
+</body>
+</html>

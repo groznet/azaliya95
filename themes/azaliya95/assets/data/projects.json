@@ -1,0 +1,128 @@
+[
+  {
+    "demo": true,
+    "slug": "demo-sad-u-chastnogo-doma",
+    "date": "2026-10-18",
+    "title": "Демо: сад у частного дома",
+    "location": "Чеченская Республика",
+    "services": [
+      "landscape-design",
+      "planting"
+    ],
+    "before_image": "/assets/images/projects/demo-1-before.jpg",
+    "after_image": "/assets/images/projects/demo-1-after.jpg",
+    "featured": true,
+    "summary": "Пример карточки: проект участка и посадка растений.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  },
+  {
+    "demo": true,
+    "slug": "demo-dvor-i-dorozhki",
+    "date": "2026-09-05",
+    "title": "Демо: благоустройство двора",
+    "location": "Чеченская Республика",
+    "services": [
+      "landscaping"
+    ],
+    "before_image": "/assets/images/projects/demo-2-before.jpg",
+    "after_image": "/assets/images/projects/demo-2-after.jpg",
+    "featured": false,
+    "summary": "Пример карточки: приведение территории в порядок.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  },
+  {
+    "demo": true,
+    "slug": "demo-zelenaya-zona",
+    "date": "2026-07-22",
+    "title": "Демо: озеленение территории организации",
+    "location": "Чеченская Республика",
+    "services": [
+      "greening",
+      "delivery",
+      "planting"
+    ],
+    "before_image": "/assets/images/projects/demo-3-before.jpg",
+    "after_image": "/assets/images/projects/demo-3-after.jpg",
+    "featured": true,
+    "summary": "Пример карточки: доставка и посадка растений и деревьев.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  },
+  {
+    "demo": true,
+    "slug": "demo-dacha-s-gazonom",
+    "date": "2026-05-14",
+    "title": "Демо: дача с газоном",
+    "location": "Чеченская Республика",
+    "services": [
+      "landscape-design",
+      "landscaping"
+    ],
+    "before_image": "/assets/images/projects/demo-4-before.jpg",
+    "after_image": "/assets/images/projects/demo-4-after.jpg",
+    "featured": false,
+    "summary": "Пример карточки: дизайн и благоустройство дачного участка.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  },
+  {
+    "demo": true,
+    "slug": "demo-ukhod-za-sadom",
+    "date": "2026-03-03",
+    "title": "Демо: уход за садом",
+    "location": "Чеченская Республика",
+    "services": [
+      "care",
+      "plant-selection"
+    ],
+    "before_image": "/assets/images/projects/demo-5-before.jpg",
+    "after_image": "/assets/images/projects/demo-5-after.jpg",
+    "featured": false,
+    "summary": "Пример карточки: уход и помощь в выборе растений.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  },
+  {
+    "demo": true,
+    "slug": "demo-allei-iz-derevev",
+    "date": "2025-11-11",
+    "title": "Демо: аллея из деревьев",
+    "location": "Чеченская Республика",
+    "services": [
+      "greening",
+      "planting"
+    ],
+    "before_image": "/assets/images/projects/demo-6-before.jpg",
+    "after_image": "/assets/images/projects/demo-6-after.jpg",
+    "featured": true,
+    "summary": "Пример карточки: посадка деревьев вдоль дорожки.",
+    "brief": "Здесь будет рассказ о том, чего хотел заказчик.",
+    "done": "Здесь будет описание того, что сделали на участке.",
+    "plants": [
+      "Здесь — список использованных растений"
+    ],
+    "gallery": []
+  }
+]

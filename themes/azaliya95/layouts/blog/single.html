@@ -1,0 +1,61 @@
+{{ define "css" }}{{ partial "css.html" (slice "detail") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{- $img := "" }}{{ with .Params.hero }}{{ $img = partial "img-url.html" (dict "key" . "w" 1200) }}{{ end -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Блог" "url" "/blog/") (dict "title" .Title)) "eyebrow" (.Params.category | default "Блог") "h1b" .Title "big" false "minh" 72 "cue" "#article"
+  "buttons" (slice (dict "t" "Читать" "u" "#article"))
+  "chip" (dict "i" "fa-calendar" "t" (partial "ru-date.html" .Date))
+  "arch" (dict "src" ($img | default ("assets/images/hero/arch-window.jpg" | relURL)) "alt" .Title)) }}
+
+  <!-- =================== ARTICLE =================== -->
+  <section id="article" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="article-title">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto grid w-full max-w-[90rem] gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_20rem] lg:px-14">
+      <article class="text-left">
+        <p class="rv flex flex-wrap items-center gap-3"><span class="tag-chip">{{ .Params.category | default "Блог" }}</span><time class="font-head text-sm font-medium text-moss" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "ru-date.html" .Date }}</time></p>
+        <h2 id="article-title" class="rv mt-5 font-head text-3xl font-bold leading-[1.1] tracking-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.1s">{{ .Title }}</h2>
+        {{- if .Params.demo }}
+        <p class="demo-note mt-8">Пример статьи для макета блога: содержание общего характера, будет заменено материалами питомника.</p>
+        {{- end }}
+        <div class="az-prose rv mt-8 max-w-3xl" style="transition-delay:.2s">
+          {{ .Content }}
+        </div>
+      </article>
+      <aside class="lg:pt-24" data-par="-0.02">
+        <div class="rv dt-panel a lg:sticky lg:top-32" style="transition-delay:.2s">
+          <span class="dt-ico"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-head text-lg font-semibold">Остались вопросы?</h3>
+          <p class="mt-2 text-sm font-light leading-relaxed text-forest/85">Позвоните или напишите — подскажем с выбором растений, а дизайнер приедет на участок бесплатно.</p>
+          <a href="tel:{{ $s.phone_href }}" class="btn-forest mt-5 !px-5 !py-3 !text-sm">{{ $s.phone }}</a>
+          <a href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="dt-link mt-4"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Написать в WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+
+  {{- $related := first 3 (where .CurrentSection.RegularPages.ByDate.Reverse "Permalink" "ne" .Permalink) }}
+  {{- with $related }}
+  <section id="related" class="dt-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="related-title">
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Читайте также" }}
+        <h2 id="related-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl" style="transition-delay:.1s">Другие статьи</h2>
+      </div>
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        {{- range $j, $y := . }}
+        <div class="rv" style="transition-delay:.{{ printf "%02d" (mul $j 8) }}s">
+          {{ partial "sv-card.html" (dict "href" $y.RelPermalink "name" $y.Title "sub" $y.Description "img" (cond (isset $y.Params "hero") (partial "img-url.html" (dict "key" $y.Params.hero "w" 900)) "") "i" $j "eyebrow" $y.Params.category "demo" $y.Params.demo) }}
+        </div>
+        {{- end }}
+      </div>
+      <div class="rv mt-12"><a href="{{ "/blog/" | relURL }}" class="btn-forest">Весь блог <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+  {{- end }}
+{{ end }}
+
+{{ define "ld" }}
+{{- $s := hugo.Data.settings -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Блог" "url" "/blog/") (dict "title" .Title "url" .RelPermalink))) (dict "@type" "Article" "headline" .Title "datePublished" (.Date.Format "2006-01-02") "description" .Description "mainEntityOfPage" .Permalink "publisher" (dict "@type" "Organization" "name" $s.legal_name "url" site.BaseURL))) | jsonify | safeJS }}</script>
+{{ end }}

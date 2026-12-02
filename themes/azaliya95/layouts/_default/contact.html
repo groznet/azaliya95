@@ -1,0 +1,111 @@
+{{ define "css" }}{{ partial "css.html" (slice "contact") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Контакты")) "eyebrow" $s.name "h1a" "Контакты" "h1b" "и как нас найти" "lead" .Params.lead "minh" 78 "cue" "#channels"
+  "buttons" (slice (dict "t" $s.phone "u" (printf "tel:%s" $s.phone_href) "icon" "fa-solid fa-phone text-sm") (dict "t" "WhatsApp" "u" $s.whatsapp "ext" true "icon" "fa-brands fa-whatsapp text-lg"))
+  "chip" (dict "i" "fa-compass-drafting" "t" "Выезд дизайнера бесплатно")) }}
+
+  <!-- =================== CHANNELS =================== -->
+  <section id="channels" class="cp-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="channels-title">
+
+    <span class="bokeh" style="left:4%;top:14%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:60%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:8%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;bottom:30%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Способы связи" }}
+        <h2 id="channels-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          Выберите
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">удобный способ</span>
+        </h2>
+      </div>
+
+      <div class="mt-16 grid items-start gap-10 lg:mt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+
+        <!-- Feature: free designer visit + request form (disabled, 152-ФЗ) -->
+        <div data-par="0.02">
+          <div class="rv rv-l cp-feature p-8 sm:p-12 lg:p-14" style="transition-delay:.1s">
+            <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+            <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+            <p class="font-serif text-2xl italic text-amber">Бесплатно</p>
+            <h3 class="mt-2 font-head text-3xl font-bold leading-tight sm:text-4xl">Заявка на выезд дизайнера</h3>
+            <p class="mt-5 max-w-md text-base font-light leading-relaxed text-linen/85 sm:text-lg">Опишите задачу — договоримся о визите, обсудим ваш участок и подскажем, с чего начать.</p>
+
+            <form class="mt-8 flex flex-col gap-4" aria-label="Форма заявки (временно отключена)" onsubmit="return false">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block"><span class="ct-label">Ваше имя</span><input type="text" class="mt-2 w-full border border-linen/25 bg-white/10 px-4 py-3 font-body text-base font-light text-linen placeholder:text-linen/55 [border-radius:1.6rem_.4rem_1.6rem_.4rem] focus:outline-none focus:ring-4 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-80" placeholder="Как к вам обращаться" disabled></label>
+                <label class="block"><span class="ct-label">Телефон</span><input type="tel" class="mt-2 w-full border border-linen/25 bg-white/10 px-4 py-3 font-body text-base font-light text-linen placeholder:text-linen/55 [border-radius:1.6rem_.4rem_1.6rem_.4rem] focus:outline-none focus:ring-4 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-80" placeholder="+7 ___ ___-__-__" disabled></label>
+              </div>
+              <label class="block"><span class="ct-label">Тема</span>
+                <select class="mt-2 w-full border border-linen/25 bg-white/10 px-4 py-3 font-body text-base font-light text-linen placeholder:text-linen/55 [border-radius:1.6rem_.4rem_1.6rem_.4rem] focus:outline-none focus:ring-4 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-80" disabled>
+                  {{- with site.GetPage "/services" }}{{ range .Pages.ByWeight }}<option class="text-forest">{{ .Title }}</option>{{ end }}{{ end }}
+                  <option class="text-forest">Покупка растений</option>
+                </select>
+              </label>
+              <label class="block"><span class="ct-label">Сообщение</span><textarea rows="4" class="mt-2 w-full border border-linen/25 bg-white/10 px-4 py-3 font-body text-base font-light text-linen placeholder:text-linen/55 [border-radius:1.6rem_.4rem_1.6rem_.4rem] focus:outline-none focus:ring-4 focus:ring-amber/50 disabled:cursor-not-allowed disabled:opacity-80" placeholder="Площадь участка, пожелания" disabled></textarea></label>
+              <button type="submit" class="btn-gold w-fit cursor-not-allowed opacity-60" disabled>Отправить заявку <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></button>
+            </form>
+            <div class="text-sm text-linen/80 mt-3 border border-linen/30 rounded-lg px-4 py-3">
+              Форма временно отключена. Данные не собираются и не обрабатываются
+              в соответствии с ФЗ-152 «О персональных данных».
+            </div>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="tel:{{ $s.phone_href }}" class="btn-gold"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> {{ $s.phone }}</a>
+              <a href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channels -->
+        <div data-par="-0.02">
+          {{ partial "contact-tiles.html" (dict "wrap" "" "tile" "cp-tile" "ico" "cp-ico" "label" "cp-label" "value" "cp-value" "sep" "text-forest/40") }}
+        </div>
+      </div>
+    </div>
+
+{{ partial "hills-light.html" . }}
+  </section>
+
+  <!-- =================== MAP =================== -->
+  <section id="map" class="sv-sec sv-bg relative isolate z-10 pb-32 pt-28 text-linen lg:pb-44 lg:pt-44" aria-labelledby="map-title">
+{{ partial "hills-dark-top.html" . }}
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div class="sv-shafts absolute -inset-x-[10%] top-0 h-[70%]"></div>
+      <div data-sparkle class="absolute inset-0"></div>
+      <span class="hl" data-par="-0.05" style="--r:-35deg;right:-2rem;bottom:12%;width:10rem;height:4.4rem;opacity:.55"></span>
+      <span class="hl" data-par="0.05" style="--r:-15deg;left:-3rem;top:30%;width:9rem;height:4rem;animation-delay:-2s;opacity:.5"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow-dark.html" "Адреса" }}
+          <h2 id="map-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Как нас
+            <span class="block font-serif text-[3.2rem] font-semibold italic sm:text-6xl lg:text-[5rem]"><span class="shimmer">найти</span></span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-linen/85 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          {{- range $i, $a := $s.addresses }}{{ if $i }} {{ end }}{{ $a.label }}: {{ $a.text }}.{{ end }}
+        </p>
+      </div>
+
+      <div class="relative mt-14 lg:mt-20">
+        {{ partial "map.html" . }}
+      </div>
+
+      <div class="rv mt-24 flex flex-wrap items-center gap-x-8 gap-y-5 lg:ml-[33%]" style="transition-delay:.1s">
+        <a href="{{ "/services/" | relURL }}" class="btn-glass">Наши услуги</a>
+        <a href="{{ "/catalog/" | relURL }}" class="btn-glass">Каталог растений</a>
+      </div>
+    </div>
+  </section>
+{{ end }}
+
+{{ define "ld" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Контакты" "url" .RelPermalink))) (partial "ld-business.html" .)) | jsonify | safeJS }}</script>
+{{ end }}

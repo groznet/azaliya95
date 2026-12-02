@@ -1,0 +1,37 @@
+/* About page — styles used only by /about */
+
+.pq { position: relative; padding: 1.6rem 2rem 1.8rem 2.4rem; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.9rem; line-height: 1.15; color: #17382a;
+  border-radius: 3rem 1rem 3rem 1rem; background: linear-gradient(135deg, rgba(247,227,166,.7), rgba(217,164,65,.28)); box-shadow: 0 24px 40px -26px rgba(138,90,18,.6); }
+@media (min-width: 1024px) { .pq { font-size: 2.3rem; } }
+
+/* What we do: dark leaf panels */
+.wh-panel { position: relative; display: block; overflow: hidden; padding: 2.2rem 2rem 2.4rem; color: #f6f0e3;
+  background: radial-gradient(ellipse 70% 50% at 85% 0%, rgba(234,182,86,.2), transparent 70%), linear-gradient(145deg, rgba(63,90,55,.75), rgba(18,48,31,.92));
+  border: 1px solid rgba(143,160,90,.32); box-shadow: 0 40px 70px -34px rgba(0,0,0,.85);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1), border-radius 1.3s cubic-bezier(.2,.7,.2,1), border-color 1s, box-shadow 1s; }
+.wh-panel.a { border-radius: 4.5rem 1.3rem 4.5rem 1.3rem; }
+.wh-panel.b { border-radius: 1.3rem 4.5rem 1.3rem 4.5rem; }
+.wh-panel.a:hover, .wh-panel.a:focus-visible { border-radius: 1.3rem 4.5rem 1.3rem 4.5rem; }
+.wh-panel.b:hover, .wh-panel.b:focus-visible { border-radius: 4.5rem 1.3rem 4.5rem 1.3rem; }
+.wh-panel:hover, .wh-panel:focus-visible { transform: translateY(-8px); outline: none; border-color: rgba(234,182,86,.6); box-shadow: 0 50px 80px -30px rgba(0,0,0,.9), 0 0 60px -16px rgba(234,182,86,.3); }
+.wh-panel:focus-visible { box-shadow: 0 0 0 3px rgba(234,182,86,.7); }
+.wh-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 60% 40% 62% 38%; background: linear-gradient(135deg, #f7e3a6, #d9a441); color: #0e2418; font-size: 1.5rem; box-shadow: 0 16px 26px -12px rgba(234,182,86,.6); transition: transform 1s cubic-bezier(.2,.7,.2,1), border-radius 1s; }
+.wh-panel:hover .wh-ico { transform: rotate(-10deg) scale(1.08); border-radius: 40% 60% 38% 62%; }
+
+/* Advantages: ribbons */
+.ad-bg { background:
+    radial-gradient(ellipse 45% 35% at 100% 6%, rgba(234,182,86,.2), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 60%, rgba(143,160,90,.22), transparent 70%),
+    linear-gradient(180deg, #f6f0e3 0%, #f0e6d0 100%); }
+.ad-row { position: relative; display: flex; align-items: center; gap: 1.4rem; padding: 1.3rem 2rem 1.3rem 1.4rem; color: #17382a; border-radius: 4rem 1.1rem 4rem 1.1rem;
+  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(246,240,227,.6)); border: 1px solid rgba(63,90,55,.2); box-shadow: 0 24px 40px -28px rgba(14,36,24,.55);
+  transition: border-radius 1.2s cubic-bezier(.2,.7,.2,1), border-color 1s, box-shadow 1s, background 1s, color 1s; }
+.ad-row:nth-child(even) { border-radius: 1.1rem 4rem 1.1rem 4rem; }
+.ad-row:hover { border-radius: 1.1rem 4rem 1.1rem 4rem; border-color: rgba(217,164,65,.8); box-shadow: 0 30px 50px -26px rgba(14,36,24,.6), 0 0 40px -14px rgba(234,182,86,.4); }
+.ad-row:nth-child(even):hover { border-radius: 4rem 1.1rem 4rem 1.1rem; }
+.ad-num { flex: none; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 3.4rem; line-height: 1; color: #d9a441; min-width: 3.2rem; }
+@media (min-width: 1024px) { .ad-num { font-size: 4.4rem; min-width: 4.4rem; } }
+
+.aud-pill { display: inline-flex; align-items: center; gap: .8rem; padding: .7rem 1.5rem .7rem .8rem; font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: .95rem; color: #17382a;
+  border-radius: 2.4rem .9rem 2.4rem .9rem; background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(246,240,227,.6)); border: 1px solid rgba(63,90,55,.22); box-shadow: 0 20px 34px -24px rgba(14,36,24,.55); }
+.aud-pill i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 60% 40% 62% 38%; background: linear-gradient(135deg, #5b7a3f, #17382a); color: #f7e3a6; font-size: .85rem; }

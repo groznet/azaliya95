@@ -1,0 +1,17 @@
+# Azaliya95 theme — Hugo wiring.
+# The original static template stays untouched at the theme root (index.html, */index.html, components/, tools/build.py)
+# as the design reference. Hugo only uses:
+#   layouts/   the template converted to Hugo layouts and partials
+#   static/    compiled Tailwind CSS (npm run css)
+#   assets/    the template's CSS, JS and images, served unchanged at /assets/... (demo JSON in assets/data is excluded)
+[module]
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "assets"
+    target = "static/assets"
+    files = ["! data/**", "! **/.DS_Store"]

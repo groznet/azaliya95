@@ -1,0 +1,48 @@
+{{ define "css" }}{{ partial "css.html" (slice "detail" "contact") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Партнёры")) "eyebrow" "Партнёры" "title" .Title "lead" .Params.lead "minh" 74 "cue" "#partners"
+  "buttons" (slice (dict "t" "Наши партнёры" "u" "#partners") (dict "t" "Стать партнёром" "u" ("/contact/" | relURL)))
+  "chip" (dict "i" "fa-handshake" "t" "Проверенные поставщики")) }}
+
+  <section id="partners" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="partners-title">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Поставщики" }}
+          <h2 id="partners-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Работаем с лидерами
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">садоводства</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Качество питомника начинается с поставщиков. Мы работаем с проверенными партнёрами и мировыми лидерами в области садоводства, чтобы предлагать растения, которые приживаются, и технику, которой можно доверять.
+        </p>
+      </div>
+
+      <ul class="mt-16 grid gap-8 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        {{- range $i, $p := hugo.Data.partners.items }}
+        <li class="rv dt-panel {{ cond (eq (mod $i 2) 0) "a" "b" }} {{ if eq (mod $i 3) 1 }}lg:mt-10{{ end }} flex min-h-[11rem] flex-col items-start justify-center {{ if $p.pending }}opacity-70{{ end }}" style="transition-delay:.{{ printf "%02d" (add 5 (mul (mod $i 3) 8)) }}s">
+          <span class="dt-ico"><i class="fa-solid {{ cond $p.pending "fa-seedling" "fa-handshake" }}" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-head {{ if $p.pending }}text-lg font-medium{{ else }}text-3xl font-bold tracking-wider{{ end }}">{{ $p.name }}</h3>
+          <p class="mt-2 text-sm font-light text-forest/80">{{ $p.note }}</p>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="mt-8 text-sm font-light text-forest/75">Список партнёров уточняется: логотипы и названия будут добавлены после согласования с питомником.</p>
+
+      <div class="rv cp-feature mt-16 max-w-3xl p-8 sm:p-12">
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber">Сотрудничество</p>
+        <h3 class="mt-2 font-head text-3xl font-bold leading-tight">Хотите стать партнёром?</h3>
+        <p class="mt-4 max-w-md text-base font-light leading-relaxed text-linen/85">Если вы поставщик растений, материалов или садовой техники — напишите нам.</p>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="mailto:{{ $s.email }}" class="btn-gold"><i class="fa-solid fa-envelope text-sm" aria-hidden="true"></i> {{ $s.email }}</a>
+          <a href="{{ "/contact/" | relURL }}" class="btn-glass">Все контакты</a>
+        </div>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+{{ end }}

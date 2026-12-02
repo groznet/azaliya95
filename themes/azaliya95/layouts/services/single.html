@@ -1,0 +1,126 @@
+{{ define "css" }}{{ partial "css.html" (slice "service-detail" "about") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Услуги" "url" "/services/") (dict "title" .Title)) "eyebrow" "Услуга" "title" .Title "lead" .Params.lead "minh" 78 "cue" "#about-service"
+  "buttons" (slice (dict "t" "Вызвать дизайнера" "u" ("/contact/" | relURL)) (dict "t" "Об услуге" "u" "#about-service"))
+  "chip" (dict "i" "fa-compass-drafting" "t" "Выезд дизайнера бесплатно")
+  "arch" (dict "src" (.Params.image | relURL) "alt" .Title)) }}
+
+  <!-- =================== ABOUT THE SERVICE =================== -->
+  <section id="about-service" class="sd-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="about-title">
+
+    <span class="bokeh" style="left:6%;top:16%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:58%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:8%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;bottom:30%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto grid w-full max-w-[90rem] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-14">
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-par="0.03">
+        <div class="rv rv-l relative">
+          <span class="ab-ring" aria-hidden="true"></span>
+          <span class="ab-ring r2" aria-hidden="true"></span>
+          <figure class="ab-main aspect-[4/5] w-full">
+            <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" class="relative z-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+          </figure>
+          <p class="chip-gold floaty absolute -right-3 top-[8%] sm:-right-8" style="animation-duration:9s"><b><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></b>Выезд дизайнера бесплатно</p>
+        </div>
+      </div>
+
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Об услуге" }}
+        {{- $sp := partial "split-title.html" .Title }}
+        <h2 id="about-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          {{ .Params.lead }}
+        </h2>
+        <div class="az-prose rv mt-7 max-w-xl" style="transition-delay:.2s">{{ .Content }}</div>
+        {{- with .Params.includes }}
+        <h3 class="rv mt-10 font-serif text-3xl font-semibold italic text-moss" style="transition-delay:.25s">Что входит</h3>
+        <ul class="mt-6 flex max-w-xl flex-col gap-3">
+          {{- range $i, $inc := . }}
+          <li class="ab-point rv" style="transition-delay:.{{ printf "%02d" (add 10 (mul $i 8)) }}s"><span class="ab-mark" aria-hidden="true"></span><div><h4 class="font-head text-base font-semibold text-forest sm:text-lg">{{ $inc }}</h4></div></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        <p class="rv mt-8 max-w-xl text-sm font-light leading-relaxed text-forest/75" style="transition-delay:.4s">Выезд дизайнера бесплатный. Стоимость работ зависит от задач и объёма — рассчитаем после осмотра участка.</p>
+      </div>
+    </div>
+
+{{ partial "hills-light.html" . }}
+  </section>
+
+  <!-- =================== STEPS =================== -->
+  {{- with .Params.steps }}
+  <section id="steps" class="sv-sec sv-bg relative isolate z-10 pb-44 pt-28 text-linen sm:pb-52 lg:pt-44" aria-labelledby="steps-title">
+{{ partial "hills-dark-top.html" . }}
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div class="sv-shafts absolute -inset-x-[10%] top-0 h-[70%]"></div>
+      <div data-sparkle class="absolute inset-0"></div>
+      <span class="hl" data-par="-0.05" style="--r:-35deg;right:-2rem;top:22%;width:10rem;height:4.4rem;opacity:.55"></span>
+      <span class="hl" data-par="0.05" style="--r:-15deg;left:-3rem;top:52%;width:9rem;height:4rem;animation-delay:-2s;opacity:.5"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow-dark.html" "Как это проходит" }}
+        <h2 id="steps-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          От выезда до
+          <span class="block font-serif text-[3.2rem] font-semibold italic sm:text-6xl lg:text-[5rem]"><span class="shimmer">результата</span></span>
+        </h2>
+      </div>
+
+      <ol class="mt-16 grid gap-8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:gap-8">
+        {{- range $i, $st := . }}
+        <li class="{{ if eq (mod $i 2) 1 }}lg:mt-12{{ end }}" data-par="{{ cond (eq (mod $i 2) 1) "-0.03" "0.02" }}"><div class="rv" style="transition-delay:.{{ printf "%02d" (add 5 (mul $i 8)) }}s">
+          <div class="sd-step {{ cond (eq (mod $i 2) 1) "b" "a" }} h-full"><span class="sd-num" aria-hidden="true">{{ add $i 1 }}</span><h3 class="mt-4 font-head text-xl font-semibold leading-snug">{{ $st.t }}</h3><p class="mt-3 text-base font-light leading-relaxed text-linen/85">{{ $st.d }}</p></div>
+        </div></li>
+        {{- end }}
+      </ol>
+    </div>
+
+{{ partial "hills-dark-bottom.html" . }}
+  </section>
+  {{- end }}
+
+  <!-- =================== RELATED =================== -->
+  {{- $others := where .Parent.Pages.ByWeight "Permalink" "ne" .Permalink }}
+  <section id="related" class="sd-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="related-title">
+    <span class="bokeh" style="right:8%;top:10%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:5%;bottom:20%;width:9rem;height:9rem;animation-duration:20s;animation-delay:-6s" aria-hidden="true"></span>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Другие услуги" }}
+          <h2 id="related-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Что ещё мы
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">делаем</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Услуги хорошо сочетаются между собой — их можно заказывать вместе или по отдельности.
+        </p>
+      </div>
+
+      <div class="mt-14 grid max-w-4xl gap-8 sm:grid-cols-2 lg:mt-20 lg:gap-12">
+        {{- range $i, $o := $others }}
+        <div class="rv" style="transition-delay:.{{ printf "%02d" (add 5 (mul $i 12)) }}s">
+          {{ partial "sv-card.html" (dict "href" $o.RelPermalink "name" $o.Title "sub" $o.Params.lead "img" ($o.Params.image | relURL) "i" (add $i 1)) }}
+        </div>
+        {{- end }}
+      </div>
+
+      <div class="rv mt-14 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.1s">
+        <a href="{{ "/services/" | relURL }}" class="btn-forest">Все услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+        <a href="{{ "/contact/" | relURL }}" class="font-head text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded">Связаться с нами</a>
+      </div>
+    </div>
+  </section>
+{{ end }}
+
+{{ define "ld" }}
+{{- $s := hugo.Data.settings -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Услуги" "url" "/services/") (dict "title" .Title "url" .RelPermalink))) (dict "@type" "Service" "name" .Title "description" .Description "url" .Permalink "areaServed" "Чеченская Республика" "provider" (dict "@type" "GardenStore" "name" $s.legal_name "url" site.BaseURL))) | jsonify | safeJS }}</script>
+{{ end }}

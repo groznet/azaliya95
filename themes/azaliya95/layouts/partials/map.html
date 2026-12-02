@@ -1,0 +1,36 @@
+{{- /* Map in an organic frame with a round photo bubble and the address card (template: home #contact, /contact #map).
+       Map shows the first address in data/settings.json; the card lists every address with a route link. */ -}}
+{{- $s := hugo.Data.settings -}}
+<div class="relative mx-auto w-full max-w-2xl lg:max-w-none" data-par="-0.02">
+  <div class="rv rv-r relative" style="transition-delay:.15s">
+    <div class="ct-map h-[26rem] sm:h-[34rem] lg:h-[40rem]">
+      <iframe title="Карта: {{ $s.legal_name }}, {{ (index $s.addresses 0).text }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q={{ $s.map_query | urlquery }}&amp;hl=ru&amp;z=12&amp;output=embed"></iframe>
+    </div>
+
+    <div class="absolute -right-3 -top-8 hidden w-28 sm:block lg:-right-8 lg:w-36" data-par="-0.08">
+      <div class="floaty" style="animation-duration:11s">
+        <figure class="ab-dot aspect-square" style="box-shadow:0 0 0 6px #17382a,0 26px 50px -20px rgba(0,0,0,.8)">
+          <img src="{{ "assets/images/contact/garden-gate.jpg" | relURL }}" alt="Солнечный уголок питомника" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+        </figure>
+      </div>
+    </div>
+
+    <div class="absolute -bottom-10 left-3 right-3 sm:left-[-2rem] sm:right-auto sm:max-w-sm lg:-left-12" data-par="0.05">
+      <div class="floaty leaf-shadow" style="animation-duration:12s">
+        <div class="ct-tile wavy items-start" style="background:linear-gradient(135deg,#2b5232,#12301f)">
+          <span class="ct-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+          <span class="flex flex-col gap-3">
+            {{- range $s.addresses }}
+            <span>
+              <span class="ct-label">{{ .label }}</span>
+              <address class="mt-1 text-sm font-light not-italic leading-relaxed text-linen/90">{{ .text }}</address>
+              <a href="https://yandex.ru/maps/?text={{ .text | urlquery }}" target="_blank" rel="noopener" class="mt-1 inline-flex items-center gap-2 rounded-full font-head text-sm font-semibold text-amber hover:text-linen focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60">Построить маршрут <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+            </span>
+            {{- end }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+{{ define "css" }}{{ partial "css.html" (slice "catalog" "faq" "about") }}{{ end }}
+{{ define "js" }}
+  <script defer src="{{ "assets/js/catalog.js" | relURL }}"></script>
+{{- end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{- $cats := hugo.Data.nav.categories -}}
+{{- $isRoot := eq .RelPermalink ("/catalog/" | relURL) -}}
+
+{{- if $isRoot }}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Каталог")) "eyebrow" "Питомник" "h1a" "Каталог" "h1b" "растений" "lead" .Params.lead "minh" 56 "cue" "#plants"
+  "buttons" (slice (dict "t" "Смотреть растения" "u" "#plants") (dict "t" "Помощь в выборе" "u" ("/services/#plant-selection" | relURL)))
+  "chip" (dict "i" "fa-leaf" "t" "Растения для местного климата")) }}
+
+  <!-- =================== CATALOG =================== -->
+  <section id="categories" class="cg-bg relative isolate overflow-hidden pb-48 pt-14 sm:pb-56 lg:pt-16" aria-labelledby="cat-title" x-data="catalogPage()">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:8%;bottom:14%;width:9rem;height:9rem;animation-duration:19s;animation-delay:-5s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+
+      <!-- Plant list -->
+      <div id="plants" class="scroll-mt-28">
+        {{- $all := slice }}
+        {{- range $cats }}{{ with site.GetPage (printf "/catalog/%s" .slug) }}{{ range .RegularPages.ByTitle }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
+        {{ partial "catalog-list.html" (dict "pages" $all "root" true "title" (dict "a" "Все" "b" "растения")) }}
+      </div>
+
+      <!-- Categories -->
+      <div class="mt-28 grid items-end gap-8 lg:mt-40 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Категории" }}
+          <h2 id="cat-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Что растёт
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">в питомнике</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Мы работаем с проверенными поставщиками и подбираем растения, адаптированные к местному климату. Выберите категорию или спросите у нас.
+        </p>
+      </div>
+
+      {{- $stag := slice (dict "c" "" "p" "0.02" "r" "r1 aspect-[4/5]" "a" "") (dict "c" "lg:mt-16" "p" "-0.03" "r" "r3 aspect-[4/5.4]" "a" "text-center") (dict "c" "lg:mt-6" "p" "0.04" "r" "r2 aspect-[4/5]" "a" "") }}
+      {{- $bgs := slice "radial-gradient(ellipse 70% 45% at 30% 25%,#b4bf6b,transparent 70%),linear-gradient(160deg,#4c6a3a,#17382a)" "radial-gradient(ellipse 70% 40% at 50% 22%,#f1cf7e,transparent 70%),linear-gradient(180deg,#8a8a45,#2b5232 70%,#17382a)" "radial-gradient(ellipse 60% 40% at 70% 25%,#d9c79b,transparent 70%),linear-gradient(160deg,#6b7a3f,#12301f)" }}
+      <div class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
+        {{- range $i, $c := $cats }}
+        {{- with site.GetPage (printf "/catalog/%s" $c.slug) }}
+        {{- $w := index $stag (mod $i 3) }}
+        <div class="{{ $w.c }}" data-par="{{ $w.p }}"><div class="rv" style="transition-delay:.{{ printf "%02d" (add 5 (mul (mod $i 3) 10)) }}s">
+          <a href="{{ .RelPermalink }}" class="sv-card {{ $w.r }}" style="background:{{ index $bgs (mod $i 3) | safeCSS }}">
+            {{- with partial "cat-image.html" . }}<img src="{{ . }}" alt="{{ $c.title }}" loading="lazy" onerror="this.remove()">{{ end }}
+            <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            <span class="sv-body {{ $w.a }}"><span class="font-head text-xs font-medium uppercase tracking-[.18em] text-amber">{{ len .RegularPages }} {{ partial "plural.html" (dict "n" (len .RegularPages) "f" (slice "позиция" "позиции" "позиций")) }}</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">{{ $c.title }}</h3><p class="mt-2 text-sm font-light text-linen/85">{{ $c.blurb }}</p></span>
+          </a>
+        </div></div>
+        {{- end }}
+        {{- end }}
+      </div>
+
+    </div>
+
+{{ partial "hills-light.html" . }}
+  </section>
+
+{{- else }}
+{{- $slug := .Params.slug | default .File.ContentBaseName -}}
+{{- $sp := partial "split-title.html" .Title -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Каталог" "url" "/catalog/") (dict "title" .Title)) "eyebrow" "Каталог" "h1a" $sp.a "h1b" $sp.b "lead" .Params.lead "minh" 74 "cue" "#list"
+  "buttons" (slice (dict "t" "Смотреть растения" "u" "#list") (dict "t" "Помощь в выборе" "u" ("/services/#plant-selection" | relURL)))
+  "chip" (dict "i" (partial "cat-icon.html" $slug) "t" (printf "%d %s" (len .RegularPages) (partial "plural.html" (dict "n" (len .RegularPages) "f" (slice "позиция" "позиции" "позиций")))))
+  "arch" (dict "src" ((partial "cat-image.html" .) | default ("assets/images/hero/arch-window.jpg" | relURL)) "alt" .Title)) }}
+
+  <!-- =================== LIST =================== -->
+  <section id="list" class="cg-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="list-title" x-data="catalogPage('{{ $slug }}')">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Каталог" }}
+          <h2 id="list-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            {{ $sp.a }}
+            <span class="block font-serif text-[3rem] font-semibold italic text-moss sm:text-6xl lg:text-[4.6rem]">{{ $sp.b }}</span>
+          </h2>
+        </div>
+        <div class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">{{ .Content }}</div>
+      </div>
+      {{- with .Params.points }}
+      <p class="mt-8 flex flex-wrap gap-3">
+        {{- range $i, $pt := . }}
+        <span class="aud-pill rv !text-sm" style="transition-delay:.{{ printf "%02d" (add 5 (mul $i 10)) }}s"><i class="fa-solid fa-check" aria-hidden="true"></i>{{ $pt }}</span>
+        {{- end }}
+      </p>
+      {{- end }}
+
+      <div class="mt-16">
+        {{ partial "catalog-list.html" (dict "pages" .RegularPages.ByTitle "root" false "title" (dict "a" "Все" "b" "позиции")) }}
+      </div>
+
+      <div class="rv mt-20 text-left">
+        <h3 class="font-serif text-3xl font-semibold italic text-moss sm:text-4xl">Другие категории</h3>
+        <div class="mt-6 flex flex-wrap gap-4">
+          {{- range $cats }}{{ if ne .slug $slug }}
+          <a href="{{ printf "/catalog/%s/" .slug | relURL }}" class="fq-chip"><i class="fa-solid {{ partial "cat-icon.html" .slug }}" aria-hidden="true"></i>{{ .title }}</a>
+          {{- end }}{{ end }}
+          <a href="{{ "/catalog/" | relURL }}" class="fq-chip"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Весь каталог</a>
+        </div>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+{{- end }}
+{{ end }}
+
+{{ define "ld" }}
+{{- $crumbs := cond (eq .RelPermalink ("/catalog/" | relURL)) (slice (dict "title" "Каталог" "url" .RelPermalink)) (slice (dict "title" "Каталог" "url" "/catalog/") (dict "title" .Title "url" .RelPermalink)) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" $crumbs) (dict "@type" "CollectionPage" "name" .Title "url" .Permalink "description" .Description)) | jsonify | safeJS }}</script>
+{{ end }}

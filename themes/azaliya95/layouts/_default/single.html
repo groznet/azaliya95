@@ -1,0 +1,11 @@
+{{ define "css" }}{{ partial "css.html" (slice "detail") }}{{ end }}
+{{ define "main" }}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" .Title)) "eyebrow" (hugo.Data.settings.name) "title" .Title "lead" .Params.lead "cue" "#content" "minh" 72 "chip" (dict "i" "fa-leaf" "t" (printf "С %v года" hugo.Data.settings.since))) }}
+  <section id="content" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-4xl px-5 sm:px-8 lg:px-14">
+      <div class="az-prose rv">{{ .Content }}</div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+{{ end }}

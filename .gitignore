@@ -15,3 +15,9 @@ content/catalog/**/*.avif
 
 # Imported product images (rozovsad.ru import)
 content/catalog/**/images/
+
+# macOS
+.DS_Store
+
+# Gallery media (served from files.groznet.com/azaliya95/gallery/)
+content/gallery/*/

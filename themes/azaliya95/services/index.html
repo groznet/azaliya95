@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Услуги — ландшафтный дизайн, благоустройство и озеленение | Азалия</title>
+  <meta name="description" content="Услуги садового центра «Азалия» в Чечен-Ауле: ландшафтный дизайн, благоустройство территории, доставка и посадка растений, уход и помощь в выборе. Выезд дизайнера бесплатно.">
+  <meta name="theme-color" content="#0e2418">
+  <link rel="canonical" href="https://azaliya95.ru/services">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Услуги садового центра «Азалия»">
+  <meta property="og:description" content="Ландшафтный дизайн, благоустройство, доставка и посадка растений, уход и помощь в выборе. Выезд дизайнера бесплатно.">
+  <meta property="og:url" content="https://azaliya95.ru/services">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    FUTURE ASSETS used by this page (CSS gradients fill in until they exist):
+      /assets/images/hero/garden-path.jpg, foliage-left.jpg, foliage-right.jpg, arch-window.jpg  (shared with the homepage hero)
+      /assets/images/services/landscape-design.jpg, landscaping.jpg, delivery.jpg, planting.jpg, care.jpg, plant-selection.jpg
+      (portrait ~4:5; the arch frames crop to 3:4.3)
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/services.css">
+  <link rel="preload" href="/components/header.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/cta.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/footer.html" as="fetch" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  <div data-component="header"></div>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section id="hero" class="relative isolate min-h-[82svh] overflow-hidden text-linen" aria-labelledby="page-title">
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky absolute inset-0"></div>
+      <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+        <img src="/assets/images/hero/garden-path.jpg" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+      </div>
+      <div class="photo-shade absolute inset-0"></div>
+      <div class="shafts absolute -inset-[15%]"></div>
+      <div class="shafts s2 absolute -inset-[15%]"></div>
+      <div class="cursor-glow absolute inset-0"></div>
+    </div>
+
+    <!-- Foliage panes (approved, kept on every hero) -->
+    <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-left.jpg" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-right.jpg" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+
+    <!-- Arched window with breathing rings -->
+    <div class="walk absolute bottom-[14%] right-[6%] z-10 hidden w-[11rem] sm:block sm:right-[9%] sm:w-[14rem] lg:right-[16%] lg:w-[min(22vw,20rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+      <div class="floaty relative" style="animation-duration:14s">
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <figure class="arch aspect-[3/4.3]">
+          <img src="/assets/images/hero/arch-window.jpg" alt="Цветущие кустарники в садовом центре «Азалия»" class="relative z-0 h-full w-full object-cover" onerror="this.remove()">
+        </figure>
+        <p class="chip floaty -left-20 top-[18%] hidden lg:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></b>Выезд дизайнера бесплатно</p>
+      </div>
+    </div>
+
+    <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <span class="butterfly fly-a"><i></i><i></i></span>
+    </div>
+
+    <div id="main" class="relative z-20 mx-auto flex min-h-[82svh] w-full max-w-[90rem] items-center px-5 pb-40 pt-44 sm:px-8 lg:px-14">
+      <div class="walk max-w-2xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+        <nav aria-label="Хлебные крошки" class="reveal d1 mb-7">
+          <ol class="crumbs">
+            <li><a href="/">Главная</a></li>
+            <li aria-current="page">Услуги</li>
+          </ol>
+        </nav>
+        <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+          Садовый центр «Азалия»
+        </p>
+        <h1 id="page-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+          <span class="reveal d3 block text-[2.6rem] sm:text-6xl lg:text-7xl">Услуги, которые</span>
+          <span class="reveal d4 -mt-1 block text-left font-serif text-[3.4rem] font-semibold italic sm:text-7xl lg:text-[6.5rem]"><span class="shimmer">растят сад</span></span>
+        </h1>
+        <p class="reveal d4 mt-7 max-w-lg text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">
+          Ландшафтный дизайн, благоустройство, доставка и посадка растений, уход и помощь в выборе — всё в одном месте, рядом с Чечен-Аулом.
+        </p>
+        <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+          <a href="/contact" class="btn-gold">Вызвать дизайнера <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="#list" class="btn-glass">Смотреть услуги</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Foreground leaves -->
+    <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+        <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+        <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+        <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+        <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+        <span class="fg-leaf gold" style="--r:160deg;right:6%;top:8%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+      </div>
+    </div>
+
+    <!-- Rolling hills into the light section -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+      <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+        <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+        <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+        <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+        <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+      </div>
+    </div>
+
+    <a href="#list" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- =================== SERVICE LIST =================== -->
+  <section id="list" class="sl-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="list-title">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:8%;bottom:14%;width:9rem;height:9rem;animation-duration:19s;animation-delay:-5s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+      <span class="hl" data-par="0.05" style="--r:-210deg;right:-2rem;top:62%;width:8.5rem;height:3.8rem;animation-delay:-2s;transform-origin:100% 0"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+
+      <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Что мы делаем
+          </p>
+          <h2 id="list-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Шесть услуг для
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">вашего сада</span>
+          </h2>
+        </div>
+        <p class="rv max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+          Работаем с владельцами частных домов и дач, ландшафтными дизайнерами и организациями. Первый шаг — бесплатный выезд дизайнера на участок.
+        </p>
+      </div>
+
+      <div class="mt-20 flex flex-col gap-28 lg:mt-28 lg:gap-40">
+
+        <!-- 01 Landscape design -->
+        <article id="landscape-design" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-landscape-design">
+          <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-par="0.03">
+            <div class="rv rv-l relative">
+              <span class="ab-ring" aria-hidden="true"></span>
+              <figure class="ab-main aspect-[4/5] w-full">
+                <img src="/assets/images/services/landscape-design.jpg" alt="Проект ландшафтного дизайна частного участка" class="relative z-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+              <p class="chip-gold floaty absolute -right-3 top-[8%] sm:-right-8" style="animation-duration:9s"><b><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></b>Выезд бесплатно</p>
+            </div>
+          </div>
+          <div class="relative text-left">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">01</span>
+            <p class="rv font-serif text-3xl italic text-gold">01</p>
+            <h2 id="t-landscape-design" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Ландшафтный дизайн</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Разрабатываем проект участка с учётом ваших пожеланий и особенностей места. Начинаем с бесплатного выезда дизайнера: он приедет, посмотрит участок и обсудит ваши идеи.</p>
+            <p class="rv mt-6" style="transition-delay:.24s"><span class="svc-tag"><i class="fa-solid fa-check" aria-hidden="true"></i>Бесплатный выезд дизайнера</span></p>
+            <p class="rv mt-8" style="transition-delay:.32s"><a href="/services/landscape-design" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Подробнее об услуге</a></p>
+          </div>
+        </article>
+
+        <!-- 02 Landscaping -->
+        <article id="landscaping" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-landscaping">
+          <div class="relative mx-auto w-full max-w-sm lg:order-2 lg:max-w-md lg:justify-self-center" data-par="-0.03">
+            <div class="rv rv-r relative">
+              <span class="ab-ring" style="border-radius:999px 999px 2.4rem 2.4rem" aria-hidden="true"></span>
+              <figure class="ab-arch aspect-[3/4.3] w-full">
+                <img src="/assets/images/services/landscaping.jpg" alt="Благоустроенная территория с дорожками и озеленением" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+            </div>
+          </div>
+          <div class="relative text-left lg:order-1">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">02</span>
+            <p class="rv font-serif text-3xl italic text-gold">02</p>
+            <h2 id="t-landscaping" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Благоустройство территории</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Приводим участок в порядок и делаем его удобным для жизни: чтобы по саду было приятно ходить, а двор и территория выглядели цельно.</p>
+            <p class="rv mt-8" style="transition-delay:.24s"><a href="/services/landscaping" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Подробнее об услуге</a></p>
+          </div>
+        </article>
+
+        <!-- 03 Delivery -->
+        <article id="delivery" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-delivery">
+          <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-par="0.03">
+            <div class="rv rv-l relative">
+              <figure class="svc-leaf aspect-[4/5] w-full">
+                <img src="/assets/images/services/delivery.jpg" alt="Доставка растений и деревьев на участок" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+              <p class="chip-gold floaty absolute -bottom-4 -right-2 sm:-right-8" style="animation-duration:11s"><b><i class="fa-solid fa-leaf" aria-hidden="true"></i></b>Свежие поставки из Италии</p>
+            </div>
+          </div>
+          <div class="relative text-left">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">03</span>
+            <p class="rv font-serif text-3xl italic text-gold">03</p>
+            <h2 id="t-delivery" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Доставка растений и деревьев</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Привозим выбранные растения и деревья на ваш участок. Поставки приходят к нам свежими, напрямую из Италии.</p>
+            <p class="rv mt-8" style="transition-delay:.24s"><a href="/contact" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Уточнить доставку</a></p>
+          </div>
+        </article>
+
+        <!-- 04 Planting -->
+        <article id="planting" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-planting">
+          <div class="relative mx-auto w-full max-w-md lg:order-2 lg:max-w-none" data-par="-0.03">
+            <div class="rv rv-r relative">
+              <span class="ab-ring" aria-hidden="true"></span>
+              <span class="ab-ring r2" aria-hidden="true"></span>
+              <figure class="ab-main aspect-[4/5] w-full" style="animation-delay:-6s">
+                <img src="/assets/images/services/planting.jpg" alt="Посадка дерева на участке" class="relative z-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+            </div>
+          </div>
+          <div class="relative text-left lg:order-1">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">04</span>
+            <p class="rv font-serif text-3xl italic text-gold">04</p>
+            <h2 id="t-planting" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Посадка растений и деревьев</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Сажаем растения и деревья так, чтобы они прижились на вашем участке и с первого сезона радовали вид.</p>
+            <p class="rv mt-8" style="transition-delay:.24s"><a href="/services/greening" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Об озеленении участка</a></p>
+          </div>
+        </article>
+
+        <!-- 05 Care -->
+        <article id="care" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-care">
+          <div class="relative mx-auto w-full max-w-sm lg:max-w-md lg:justify-self-center" data-par="0.03">
+            <div class="rv rv-l relative">
+              <span class="ab-ring" style="border-radius:999px 999px 2.4rem 2.4rem" aria-hidden="true"></span>
+              <figure class="ab-arch aspect-[3/4.3] w-full">
+                <img src="/assets/images/services/care.jpg" alt="Уход за садом и кустарниками" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+            </div>
+          </div>
+          <div class="relative text-left">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">05</span>
+            <p class="rv font-serif text-3xl italic text-gold">05</p>
+            <h2 id="t-care" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Уход и поддержка</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Помогаем сохранить сад красивым и здоровым и после посадки: поддерживаем растения, пока они набирают силу.</p>
+            <p class="rv mt-8" style="transition-delay:.24s"><a href="/contact" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Обсудить уход</a></p>
+          </div>
+        </article>
+
+        <!-- 06 Plant selection -->
+        <article id="plant-selection" class="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-24" aria-labelledby="t-plant-selection">
+          <div class="relative mx-auto w-full max-w-md lg:order-2 lg:max-w-none" data-par="-0.03">
+            <div class="rv rv-r relative">
+              <figure class="svc-leaf flip aspect-[4/5] w-full">
+                <img src="/assets/images/services/plant-selection.jpg" alt="Подбор растений для участка" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+              <p class="chip-gold floaty absolute -left-2 top-[10%] sm:-left-8" style="animation-duration:10s"><b><i class="fa-solid fa-seedling" aria-hidden="true"></i></b>Под местный климат</p>
+            </div>
+          </div>
+          <div class="relative text-left lg:order-1">
+            <span class="svc-num -left-2 -top-16 lg:-left-8 lg:-top-28" aria-hidden="true">06</span>
+            <p class="rv font-serif text-3xl italic text-gold">06</p>
+            <h2 id="t-plant-selection" class="rv mt-1 font-head text-3xl font-bold leading-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.08s">Помощь в выборе растений</h2>
+            <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.16s">Подскажем, какие декоративные растения, деревья, кустарники и газоны подойдут вашему участку и местному климату.</p>
+            <p class="rv mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.24s">
+              <a href="/catalog" class="svc-link"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Смотреть каталог</a>
+              <a href="/contact" class="svc-link"><i class="fa-solid fa-phone" aria-hidden="true"></i>Спросить у нас</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bottom edge: one wide sand hill into the process section -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52" aria-hidden="true">
+      <div class="ab-hill" data-par="-0.03" style="left:-10%;bottom:-70%;width:70%;height:120%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+      <div class="ab-hill" style="right:-15%;bottom:-85%;width:80%;height:130%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+      <div class="ab-hill" style="left:-20%;bottom:-118%;width:140%;height:125%;background:linear-gradient(180deg,#f0e6d0,#f0e6d0)"></div>
+    </div>
+  </section>
+
+  <!-- =================== PROCESS =================== -->
+  <section id="process" class="pr-bg relative isolate overflow-hidden pb-40 pt-16 sm:pb-48 lg:pt-24" aria-labelledby="process-title">
+    <span class="bokeh" style="right:8%;top:10%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:5%;bottom:20%;width:9rem;height:9rem;animation-duration:20s;animation-delay:-6s" aria-hidden="true"></span>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Как это работает
+        </p>
+        <h2 id="process-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          От выезда до
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">ухода за садом</span>
+        </h2>
+      </div>
+
+      <ol class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-5">
+        <li class="pr-step rv" style="transition-delay:.05s">
+          <span class="pr-mark" aria-hidden="true">1</span>
+          <h3 class="mt-5 font-head text-lg font-semibold text-forest">Выезд дизайнера</h3>
+          <p class="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-forest/80 sm:text-base">Приезжаем на участок бесплатно, смотрим место и слушаем ваши пожелания.</p>
+        </li>
+        <li class="pr-step rv lg:mt-10" style="transition-delay:.12s">
+          <span class="pr-mark" aria-hidden="true">2</span>
+          <h3 class="mt-5 font-head text-lg font-semibold text-forest">Ландшафтный дизайн</h3>
+          <p class="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-forest/80 sm:text-base">Решаем, как будет выглядеть ваш сад.</p>
+        </li>
+        <li class="pr-step rv" style="transition-delay:.19s">
+          <span class="pr-mark" aria-hidden="true">3</span>
+          <h3 class="mt-5 font-head text-lg font-semibold text-forest">Растения и доставка</h3>
+          <p class="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-forest/80 sm:text-base">Помогаем выбрать растения и привозим их на участок.</p>
+        </li>
+        <li class="pr-step rv lg:mt-10" style="transition-delay:.26s">
+          <span class="pr-mark" aria-hidden="true">4</span>
+          <h3 class="mt-5 font-head text-lg font-semibold text-forest">Посадка и благоустройство</h3>
+          <p class="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-forest/80 sm:text-base">Сажаем растения и приводим территорию в порядок.</p>
+        </li>
+        <li class="pr-step rv" style="transition-delay:.33s">
+          <span class="pr-mark" aria-hidden="true">5</span>
+          <h3 class="mt-5 font-head text-lg font-semibold text-forest">Уход и поддержка</h3>
+          <p class="mt-2 max-w-[16rem] text-sm font-light leading-relaxed text-forest/80 sm:text-base">Помогаем сохранить сад красивым и здоровым.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Главная","item":"https://azaliya95.ru/"},
+    {"@type":"ListItem","position":2,"name":"Услуги","item":"https://azaliya95.ru/services"}
+  ]}
+  </script>
+</body>
+</html>

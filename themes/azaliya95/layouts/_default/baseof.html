@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  {{- partial "head.html" . }}
+  {{- block "css" . }}{{ end }}
+  {{- block "js" . }}{{ end }}
+  <script defer src="{{ "assets/js/main.js" | relURL }}"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  {{ partial "header.html" . }}
+
+  <main>
+    {{- block "main" . }}{{ end }}
+  </main>
+
+  {{- if and (ne .Params.cta false) (not (in (slice "contact" "legal") .Layout)) }}
+  {{ partial "cta.html" . }}
+  {{- end }}
+  {{ partial "footer.html" . }}
+
+  {{- block "ld" . }}{{ end }}
+  {{- partial "analytics.html" . }}
+</body>
+</html>

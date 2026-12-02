@@ -1,23 +1,23 @@
-# 🌐 Pitomnik95 — Website Project 2026
+# 🌐 Azaliya95 — Website Project 2026
 
-> **Purpose:** Single source of truth for the Pitomnik95 website. Written for the developer (Kerim @ GrozNet) and for AI assistants that generate pages, sections and code. Keep it updated as decisions change.
+> **Purpose:** Single source of truth for the Azaliya95 website. Written for the developer (Kerim @ GrozNet) and for AI assistants that generate pages, sections and code. Keep it updated as decisions change.
 > **Last updated:** 24 Nov 2026
 
 ---
 
 ## 🧭 Project Summary
 
-**Pitomnik95** — садовый центр и питомник декоративных и плодовых растений в Чеченской Республике. Более 1400 наименований растений, садовой техники STIHL и сопутствующих товаров. Работаем с мировыми лидерами в области садоводства. Бесплатный выезд дизайнера. Доставка по республике и самовывоз.
+**Azaliya95** — садовый центр «Азалия»: питомник декоративных растений и ландшафтный дизайн в Чеченской Республике, рядом с с. Чечен-Аул. Свежие поставки растений напрямую из Италии, бесплатный выезд дизайнера.
 
 | Field | Value |
 | --- | --- |
-| Project name | Pitomnik95 — Садовый питомник и центр |
+| Project name | Azaliya95 — Садовый центр «Азалия» |
 | Type | Corporate site / catalog / portfolio |
 | Status | Redesign — Hugo static site (replacing current WordPress) |
 | Main language | Russian. No i18n planned |
-| Client / owner | Руслан (уточнить у клиента) |
+| Client / owner | Хусейн |
 | Developer | Kerim @ GrozNet (info@groznet.com, github.com/groznet, groznet.com) |
-| Domain | pitomnik95.ru |
+| Domain | azaliya95.ru |
 | Hosting | GitHub Pages (static) |
 | Analytics | Yandex Metrika |
 
@@ -29,14 +29,10 @@ The site must feel like an **immersive botanical experience** — not a shop cat
 
 ## 👥 Business Information
 
-- **Company:** Садовый питомник Pitomnik95
-- **Niche:** Садовый питомник, декоративные и плодовые растения, газоны, хвойные, ландшафтный дизайн, садовая техника STIHL
-- **Locations:**
-  - Чеченская Республика, трасса Грозный–Аргун, 7 км
-  - Чеченская Республика, ул. Патриса Лумумбы, 56
-- **Working hours:** 9:00–17:00, без выходных
+- **Company:** Садовый центр «Азалия»
+- **Niche:** Садовый питомник, декоративные растения, газоны, деревья и кустарники, ландшафтный дизайн, благоустройство
+- **Location:** Чеченская Республика, с. Чечен-Аул, трасса Ростов-Баку
 - **Target audience:** Владельцы частных домов и дач, ландшафтные дизайнеры, организации, заинтересованные в озеленении территорий
-- **In business since:** 2012
 
 ### Business goals
 
@@ -47,29 +43,29 @@ The site must feel like an **immersive botanical experience** — not a shop cat
 
 ### Key selling points
 
-- Более 1400 наименований растений и товаров
-- Работа с проверенными поставщиками и мировыми лидерами садоводства
-- Опыт с 2012 года
+- Декоративные растения, деревья, кустарники, газоны
+- Ландшафтный дизайн и благоустройство участка
+- Свежие поставки напрямую из Италии
 - Бесплатный выезд дизайнера
-- Садовая техника STIHL в наличии
-- Доставка по всей Чеченской Республике
+- Растения подобраны для местного климата
 
 ### Contacts
 
 | Channel | Value |
 | --- | --- |
-| Phone / WhatsApp | 8 (928) 393-33-33 |
-| Email | pitomnik95@mail.ru |
-| Telegram | t.me/ozelenenie\_95 |
-| Instagram | instagram.com/pitomnik95 |
-| Address 1 | Чеченская Республика, трасса Грозный–Аргун, 7 км |
-| Address 2 | Чеченская Республика, ул. Патриса Лумумбы, 56 |
+| Phone / WhatsApp | 8 (964) 060-02-00 |
+| Email | info@azaliya95.ru |
+| Telegram | @azaliya95 (t.me/azaliya95) |
+| Instagram | @ozelenenie\_\_95, @ozelenenie\_\_chr |
+| VK | azaliya95 |
+| YouTube | to be confirmed |
+| Address | Чеченская Республика, с. Чечен-Аул, трасса Ростов-Баку |
 
 ---
 
 ## 🔍 SEO
 
-- **Primary keywords:** садовый питомник, декоративные растения, плодовые деревья, ландшафтный дизайн Грозный, озеленение участка, купить растения Чечня
+- **Primary keywords:** садовый центр, питомник растений, декоративные растения, садовые растения, ландшафтный дизайн, озеленение участка
 - **Intent:** Transactional / Informational
 - **Target regions:** Чеченская Республика, Грозный, соседние регионы
 - **Notes:** Каждая страница — уникальный title, meta description, один H1, логическая иерархия заголовков
@@ -115,7 +111,7 @@ The site must feel like an **immersive botanical experience** — not a shop cat
 | Frontend | HTML5, TailwindCSS, Alpine.js (where needed) |
 | Backend / CMS | None |
 | Data / Catalog | Hugo content files + `data/` JSON |
-| Media | Hosted externally at `files.groznet.com/pitomnik95/` — URLs defined in JSON |
+| Media | Hosted externally at `files.groznet.com/azaliya95/` — URLs defined in JSON |
 | Hosting | GitHub Pages |
 | Versioning | GitHub |
 | Analytics | Yandex Metrika |
@@ -140,8 +136,8 @@ content/catalog/conifers/tuja-smaragd/
 
 ```json
 {
-  "remote_base_url": "https://files.groznet.com/pitomnik95/catalog/conifers/tuja-smaragd/images/",
-  "featured_image": "https://files.groznet.com/pitomnik95/catalog/conifers/tuja-smaragd/tuja-smaragd.jpg",
+  "remote_base_url": "https://files.groznet.com/azaliya95/catalog/conifers/tuja-smaragd/images/",
+  "featured_image": "https://files.groznet.com/azaliya95/catalog/conifers/tuja-smaragd/tuja-smaragd.jpg",
   "images": [
     "a9QwT7nR.webp",
     "J4xMvP2k.jpg"
@@ -157,7 +153,7 @@ Templates reference `{{ .featured_image }}` and loop over `{{ .images }}` — ne
 3. Build Hugo site
 4. Deploy to GitHub Pages (repo stays lightweight — no binary media committed)
 
-Media files must exist on `files.groznet.com/pitomnik95/` before or alongside deployment. To migrate hosting: change only `remote_base_url` — filenames and directory structure never change.
+Media files must exist on `files.groznet.com/azaliya95/` before or alongside deployment. To migrate hosting: change only `remote_base_url` — filenames and directory structure never change.
 
 > See full architecture spec: `Hugo Remote Media Architecture` (attached reference doc)
 
@@ -180,7 +176,7 @@ Live chat, online payments, cart, CRM. Chatbot and product reviews possible late
 ## 📁 Project Structure
 
 ```
-pitomnik95/
+azaliya95/
 │
 ├── content/
 │   ├── catalog/
@@ -323,7 +319,7 @@ Apply subtle gradients evoking sunlight filtering through leaves. No flat solid 
 - Close-up botanical: macro leaf, textured bark, stone, linen, sunlit paths, branch shadows
 - Background images always `object-fit: cover` with gradient overlay for legibility
 - Layer with grain textures, organic SVG shapes, blurred edges
-- All media fetched from `files.groznet.com/pitomnik95/` — never embed local binary images in the repo
+- All media fetched from `files.groznet.com/azaliya95/` — never embed local binary images in the repo
 
 ### Accessibility
 
@@ -340,7 +336,7 @@ Apply subtle gradients evoking sunlight filtering through leaves. No flat solid 
 | # | Section | Notes |
 | --- | --- | --- |
 | 1 | Hero | Cinematic, full-height, parallax, botanical layers, main CTA |
-| 2 | About teaser | Short company intro, since 2012, 1400+ items, free designer visit |
+| 2 | About teaser | Short company intro, fresh deliveries from Italy, free designer visit |
 | 3 | Services grid | Ландшафтный дизайн, Посадка растений, Уход за садом, Сезонные работы, Монтаж полива |
 | 4 | Catalog preview | 8 categories with imagery |
 | 5 | Why choose us | 5 advantages with icons |
@@ -366,10 +362,10 @@ date: 2026-08-15
 location: "Гудермес, ЧР"
 area: "450 м²"
 services: [landscaping, greening]
-before_image: "https://files.groznet.com/pitomnik95/projects/gudермес-2026/before.webp"
-after_image: "https://files.groznet.com/pitomnik95/projects/gudермес-2026/after.webp"
+before_image: "https://files.groznet.com/azaliya95/projects/gudермес-2026/before.webp"
+after_image: "https://files.groznet.com/azaliya95/projects/gudермес-2026/after.webp"
 gallery:
-  - "https://files.groznet.com/pitomnik95/projects/gudермес-2026/01.webp"
+  - "https://files.groznet.com/azaliya95/projects/gudермес-2026/01.webp"
 video: ""
 featured: true
 summary: "Полное благоустройство участка с посадкой декоративных кустарников и укладкой газона."
@@ -392,7 +388,7 @@ Single project page structure:
 - Use only this document as the source of facts. Do not invent prices, phone numbers, addresses, plant names or testimonials.
 - Write original, professional Russian copy. No placeholder or lorem ipsum text.
 - One H1 per page, unique title and meta description per page, natural keyword use.
-- All media URLs must reference `files.groznet.com/pitomnik95/` — label any new asset clearly as a future asset with its proposed path.
+- All media URLs must reference `files.groznet.com/azaliya95/` — label any new asset clearly as a future asset with its proposed path.
 - Reuse shared Hugo partials (header, footer, cta) by reference — never regenerate their content.
 - Use Alpine.js only where it adds value (menus, accordions, filters, sliders, before/after slider). Plain HTML otherwise.
 - Do not add frameworks or libraries unless asked.
@@ -438,19 +434,19 @@ All forms must be **visible but fully non-functional**. Apply `disabled` to ever
 
 | Field | Value |
 | --- | --- |
-| Client (owner) | Аслан |
+| Client (owner) | Хусейн |
 | Contact channel | Telegram (основной) |
 | Developer | Kerim @ GrozNet |
 
 ### How updates flow
 
-Аслан присылает новые материалы в Telegram:
+Хусейн присылает новые материалы в Telegram:
 - Новые товары и растения (фото + название + описание)
 - Новые проекты (фото до/после + локация + площадь)
 - Обновления цен, сезонные акции
 - Новости и статьи для блога
 
-Kerim получает материал, загружает медиа на `files.groznet.com/pitomnik95/`, создаёт или обновляет соответствующие Hugo content-файлы, деплоит.
+Kerim получает материал, загружает медиа на `files.groznet.com/azaliya95/`, создаёт или обновляет соответствующие Hugo content-файлы, деплоит.
 
 ### Streamlined intake (цель)
 
@@ -460,25 +456,25 @@ Kerim получает материал, загружает медиа на `fil
 | --- | --- |
 | Клиент присылает контент | Telegram-сообщение или альбом фото |
 | Kerim принимает | Telegram (личка или выделенный чат проекта) |
-| Медиа → сервер | Загрузка на `files.groznet.com/pitomnik95/` по структуре проекта |
+| Медиа → сервер | Загрузка на `files.groznet.com/azaliya95/` по структуре проекта |
 | Контент → Hugo | Новый `.md` файл в нужной папке (`catalog/`, `projects/`, `blog/`) |
 | Деплой | `git push` → GitHub Actions → GitHub Pages |
-| Отчёт клиенту | Kerim сообщает Аслану: что добавлено, что опубликовано |
+| Отчёт клиенту | Kerim сообщает Хусейну: что добавлено, что опубликовано |
 
 ### Reporting to client
 
-После каждого значимого обновления Kerim сообщает Аслану:
+После каждого значимого обновления Kerim сообщает Хусейну:
 - Что именно добавлено / изменено
 - Ссылку на обновлённую страницу
 - Статус проекта (в разработке / опубликовано)
 
-Аслан не вникает в технический процесс — получает только результат.
+Хусейн не вникает в технический процесс — получает только результат.
 
 ### Automation ideas (на перспективу)
 
-- Telegram-бот для приёма контента от Аслана с автоматической загрузкой медиа
+- Telegram-бот для приёма контента от Хусейна с автоматической загрузкой медиа
 - GitHub Actions скрипт для auto-deploy при изменениях в `main`
-- Шаблон сообщения для Аслана: что присылать и в каком формате (формат фото, описание, локация и т.д.)
+- Шаблон сообщения для Хусейна: что присылать и в каком формате (формат фото, описание, локация и т.д.)
 
 ---
 
@@ -486,10 +482,7 @@ Kerim получает материал, загружает медиа на `fil
 
 | # | Question | Current thinking |
 | --- | --- | --- |
-| 1 | Client name (owner) | Уточнить у клиента |
 | 2 | YouTube channel URL | Уточнить |
-| 3 | VK page URL | Уточнить |
-| 4 | Exact number of product SKUs | Сайт говорит 1400+, уточнить |
 | 5 | Pricing section: keep or drop? | На живом сайте есть monthly/annual — решить нужно ли это |
 | 6 | Gallery: separate page or part of projects? | Пока отдельная страница |
 | 7 | Partners page content | Нужен список партнёров от клиента |

@@ -1,0 +1,156 @@
+{{ define "css" }}{{ partial "css.html" (slice "projects" "faq") }}{{ end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{- $items := slice }}
+{{- range .Pages.ByDate.Reverse }}
+{{- $items = $items | append (dict "slug" .File.ContentBaseName "url" .RelPermalink "title" .Title "date" (.Date.Format "2006-01-02") "year" (.Date.Format "2006") "featured" (.Params.featured | default false) "demo" (.Params.demo | default false) "services" (.Params.services | default slice) "location" (.Params.location | default "") "area" (.Params.area | default "") "summary" (.Params.summary | default "") "after_image" (partial "img-url.html" (dict "key" .Params.after_image "w" 1200)) "before_image" (cond (isset .Params "before_image") (partial "img-url.html" (dict "key" .Params.before_image "w" 1200)) "")) }}
+{{- end }}
+{{- $names := dict }}{{ with site.GetPage "/services" }}{{ range .Pages }}{{ $names = merge $names (dict (.Params.slug | default .File.ContentBaseName) .Title) }}{{ end }}{{ end }}
+{{- $used := slice }}{{ range .Pages }}{{ range .Params.services }}{{ $used = $used | append . }}{{ end }}{{ end }}{{ $used = uniq $used }}
+
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Проекты")) "eyebrow" "Портфолио" "title" .Title "lead" .Params.lead "minh" 80 "cue" "#works"
+  "buttons" (slice (dict "t" "Смотреть проекты" "u" "#works") (dict "t" "Обсудить ваш участок" "u" ("/contact/" | relURL)))
+  "chip" (dict "i" "fa-camera" "t" "Фото до и после")) }}
+
+  <!-- =================== PROJECT LIST =================== -->
+  <section id="works" class="pj-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="works-title" x-data="projectsPage({{ $items | jsonify }}, {{ $names | jsonify }})">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Наши работы" }}
+          <h2 id="works-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Сады, которые
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">мы вырастили</span>
+          </h2>
+        </div>
+        <div class="rv pj-sort" role="group" aria-label="Сортировка" style="transition-delay:.15s">
+          <button type="button" :aria-pressed="(sort === 'new').toString()" @click="sort = 'new'">Сначала новые</button>
+          <button type="button" :aria-pressed="(sort === 'featured').toString()" @click="sort = 'featured'">Избранные</button>
+        </div>
+      </div>
+
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Услуги" style="transition-delay:.2s">
+        <button type="button" class="fq-chip" :aria-pressed="(svc === 'all').toString()" @click="svc = 'all'"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все</button>
+        {{- range $used }}
+        <button type="button" class="fq-chip" :aria-pressed="(svc === '{{ . }}').toString()" @click="svc = '{{ . }}'"><i class="fa-solid {{ index (dict "landscape-design" "fa-compass-drafting" "landscaping" "fa-tree" "greening" "fa-leaf") . | default "fa-leaf" }}" aria-hidden="true"></i>{{ index $names . | default . }}</button>
+        {{- end }}
+      </div>
+
+      <p class="rv mt-8 max-w-2xl rounded-[1.6rem_.4rem_1.6rem_.4rem] border border-gold/50 bg-gold/15 px-5 py-3 text-sm font-light leading-relaxed text-forest" x-show="projects.some(function (p) { return p.demo; })" x-cloak>
+        <strong class="font-semibold">Демонстрационные примеры.</strong> Это образцы оформления карточек: реальные проекты с фото до и после появятся здесь вместо них.
+      </p>
+
+      <p class="sr-only" aria-live="polite" x-text="'Найдено проектов: ' + list.length"></p>
+
+      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2" x-show="list.length" x-cloak>
+        <template x-for="(p, i) in list" :key="p.slug">
+          <a :href="p.url" class="pj-card" :class="[(i % 2 ? 'r2' : 'r1'), (i % 2 ? 'md:mt-16' : '')]" :style="fallback(i)">
+            <img class="pj-after" :src="p.after_image" :alt="'Проект «' + p.title + '» — после'" loading="lazy" onerror="this.remove()">
+            <img class="pj-before" x-show="p.before_image" :src="p.before_image" :alt="'Проект «' + p.title + '» — до'" loading="lazy" onerror="this.remove()">
+            <span class="pj-flag"><span class="a">Стало</span><span class="b">Было</span></span>
+            <span class="pj-demo" x-show="p.demo">Демо</span>
+            <span class="pj-body">
+              <span class="block"><template x-for="s in (p.services || [])" :key="s"><span class="pj-svc" x-text="names[s] || s"></span></template></span>
+              <span class="mt-1 block font-head text-2xl font-semibold leading-snug" x-text="p.title"></span>
+              <span class="mt-1 block text-sm font-light text-linen/85" x-text="[p.location, p.year, p.area].filter(Boolean).join(' · ')"></span>
+              <span class="mt-2 block max-w-md text-sm font-light text-linen/75" x-show="p.summary" x-text="p.summary"></span>
+            </span>
+          </a>
+        </template>
+      </div>
+
+      <noscript>
+        <ul class="mt-12 flex flex-col gap-3">
+          {{- range .Pages.ByDate.Reverse }}<li><a class="font-head text-lg font-semibold text-forest underline decoration-gold" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      </noscript>
+
+      <div class="cg-empty relative mt-12 overflow-hidden p-8 text-linen sm:p-12" x-show="!list.length" x-cloak>
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber" x-text="(svc !== 'all') ? 'В этой категории пока пусто' : 'Проекты скоро появятся'"></p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85" x-text="(svc !== 'all') ? 'Попробуйте другую категорию или посмотрите все проекты.' : 'Мы готовим первые работы с фото до и после. А пока расскажем о наших услугах и вызовем дизайнера на ваш участок — выезд бесплатный.'"></p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="{{ "/services/" | relURL }}" class="btn-gold">Наши услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="tel:{{ $s.phone_href }}" class="btn-glass"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> {{ $s.phone }}</a>
+          <button type="button" class="btn-glass" x-show="svc !== 'all'" @click="svc = 'all'">Показать все</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52" aria-hidden="true">
+      <div class="ab-hill" data-par="-0.03" style="left:-10%;bottom:-70%;width:70%;height:120%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+      <div class="ab-hill" style="right:-15%;bottom:-85%;width:80%;height:130%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+      <div class="ab-hill" style="left:-20%;bottom:-118%;width:140%;height:125%;background:linear-gradient(180deg,#f0e6d0,#f0e6d0)"></div>
+    </div>
+  </section>
+
+  <!-- =================== WHAT YOU WILL SEE =================== -->
+  <section id="see" class="pj-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="see-title">
+    <span class="bokeh" style="right:8%;top:10%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:5%;bottom:20%;width:9rem;height:9rem;animation-duration:20s;animation-delay:-6s" aria-hidden="true"></span>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Внутри проекта" }}
+        <h2 id="see-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          Что вы увидите
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">в каждой работе</span>
+        </h2>
+      </div>
+
+      <ul class="mt-16 grid gap-8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:gap-8">
+        <li class="" data-par="0.02"><div class="rv" style="transition-delay:0.05s">
+          <div class="pj-see a h-full"><span class="pj-ico"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">До и после</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Главный визуал проекта — сравнение «было» и «стало», чтобы результат был виден сразу.</p></div>
+        </div></li>
+        <li class="lg:mt-12" data-par="-0.03"><div class="rv" style="transition-delay:0.13s">
+          <div class="pj-see b h-full"><span class="pj-ico"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">История проекта</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Чего хотел заказчик, что мы сделали и какие растения использовали.</p></div>
+        </div></li>
+        <li class="" data-par="0.02"><div class="rv" style="transition-delay:0.21s">
+          <div class="pj-see a h-full"><span class="pj-ico"><i class="fa-solid fa-images" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">Фото и видео</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Галерея работ и, когда есть, видео проекта.</p></div>
+        </div></li>
+        <li class="lg:mt-12" data-par="-0.03"><div class="rv" style="transition-delay:0.29s">
+          <div class="pj-see b h-full"><span class="pj-ico"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">Услуги</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Какие услуги вошли в проект, со ссылками на их страницы.</p></div>
+        </div></li>
+      </ul>
+
+      <div class="rv mt-16 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.1s">
+        <a href="{{ "/contact/" | relURL }}" class="btn-forest">Обсудить ваш участок <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+        <a href="{{ "/services/" | relURL }}" class="font-head text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded">Все услуги</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* Portfolio state (template projectsPage): items come from Hugo content, newest first; "Избранные" puts featured projects on top. */
+    function projectsPage(items, names) {
+      return {
+        projects: items || [], names: names || {}, sort: 'new', svc: 'all',
+        fallback: function (i) {
+          var g = [['#b4bf6b', '#4c6a3a', '#17382a'], ['#d9c79b', '#6b7a3f', '#12301f'], ['#f1cf7e', '#5b7a3f', '#0e2418'], ['#9ab05f', '#3f5a37', '#17382a']][i % 4];
+          return 'background:radial-gradient(ellipse 70% 45% at 30% 25%,' + g[0] + ',transparent 70%),linear-gradient(160deg,' + g[1] + ',' + g[2] + ')';
+        },
+        get list() {
+          var svc = this.svc, sort = this.sort;
+          return this.projects.filter(function (p) { return svc === 'all' || (p.services || []).indexOf(svc) > -1; })
+            .sort(function (a, b) {
+              var f = sort === 'featured' ? ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) : 0;
+              return f || String(b.date).localeCompare(String(a.date));
+            });
+        }
+      };
+    }
+  </script>
+{{ end }}
+
+{{ define "ld" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Проекты" "url" .RelPermalink))) (dict "@type" "CollectionPage" "name" .Title "url" .Permalink "description" .Description)) | jsonify | safeJS }}</script>
+{{ end }}

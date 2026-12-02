@@ -24,7 +24,7 @@ from bs4 import BeautifulSoup
 from transliterate import translit
 
 BASE = "https://rozovsad.ru"
-REMOTE = "https://files.groznet.com/pitomnik95/catalog"
+REMOTE = "https://files.groznet.com/azaliya95/catalog"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "catalog"
 LOG_FILE = ROOT / "scripts" / "import_log.json"
@@ -32,7 +32,7 @@ TOTAL_PAGES = 57
 PAGE_DELAY = 1.0    # seconds between product-page requests
 IMAGE_DELAY = 0.5   # seconds between image downloads
 
-# rozovsad.ru category slug -> Pitomnik95 category slug
+# rozovsad.ru category slug -> Azaliya95 category slug
 CATEGORY_MAP = {
     "listevennie-rasteniya": "listvennye-derevya",
     "hvoinei-rasteniya": "khvoinye",

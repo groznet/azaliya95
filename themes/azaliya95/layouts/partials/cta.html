@@ -1,0 +1,62 @@
+{{- /* Template component: call to action (components/cta.html). Content: data/settings.json */ -}}
+{{- $s := hugo.Data.settings -}}
+<section id="cta" class="sv-sec sv-bg relative isolate z-10 pb-28 pt-28 text-linen lg:pb-36 lg:pt-44" aria-labelledby="cta-title">
+
+  <!-- Top edge: layered canopy of shrubs rising over the previous section, sprigs in front -->
+  <div class="fol fol-up" aria-hidden="true">
+    <i class="r1" data-par="-0.03"></i><i class="r2"></i><i class="r3"></i>
+    <span class="hl" style="--r:-60deg;left:7%;top:28%;width:4.5rem;height:2rem"></span>
+    <span class="hl gold" style="--r:-125deg;left:8.5%;top:33%;width:3rem;height:1.3rem;animation-delay:-3s"></span>
+    <span class="hl" style="--r:-115deg;right:12%;top:22%;width:5rem;height:2.2rem;animation-delay:-2s"></span>
+    <span class="hl" style="--r:-45deg;right:11%;top:27%;width:3.4rem;height:1.5rem;animation-delay:-4s"></span>
+    <span class="hl" style="--r:-70deg;left:48%;top:36%;width:3.6rem;height:1.6rem;animation-delay:-5s"></span>
+  </div>
+
+  <!-- Shade, light and life -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="sv-shafts absolute -inset-x-[10%] top-0 h-[75%]"></div>
+    <div data-sparkle class="absolute inset-0"></div>
+    <span class="hl" data-par="-0.05" style="--r:-35deg;right:-2rem;bottom:12%;width:10rem;height:4.4rem;opacity:.55"></span>
+    <span class="hl gold" data-par="-0.08" style="--r:-70deg;right:1rem;bottom:18%;width:5rem;height:2.2rem;animation-delay:-3s;opacity:.5"></span>
+    <span class="hl" data-par="0.05" style="--r:-15deg;left:-3rem;bottom:10%;width:9rem;height:4rem;animation-delay:-2s;opacity:.5"></span>
+  </div>
+
+  <div class="relative mx-auto grid w-full max-w-[90rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:px-14">
+
+    <div class="text-left">
+      <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+        <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Начнём
+      </p>
+      <h2 id="cta-title" class="rv font-head text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl" style="transition-delay:.1s">
+        Пусть ваш сад начнётся
+        <span class="block font-serif text-[2.8rem] font-semibold italic sm:text-6xl lg:text-[4.6rem]"><span class="shimmer">с первого разговора</span></span>
+      </h2>
+      <p class="rv mt-6 max-w-lg text-base font-light leading-relaxed text-linen/85 sm:text-lg" style="transition-delay:.2s">
+        Позвоните или напишите нам. Подберём растения для вашего сада и пригласим дизайнера на ваш участок — выезд бесплатный.
+      </p>
+      <div class="rv mt-9 flex flex-wrap items-center gap-4" style="transition-delay:.3s">
+        <a href="tel:{{ $s.phone_href }}" class="btn-gold"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> {{ $s.phone }}</a>
+        <a href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> WhatsApp</a>
+      </div>
+      <p class="rv mt-8 flex flex-wrap gap-3" style="transition-delay:.4s">
+        <span class="cta-chip"><b><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></b>Бесплатный выезд дизайнера</span>
+        <span class="cta-chip"><b><i class="fa-solid fa-truck" aria-hidden="true"></i></b>Доставка по Чеченской Республике</span>
+      </p>
+    </div>
+
+    <!-- Round bubble with a breathing ring and a gold chip -->
+    <div class="relative mx-auto w-60 sm:w-72 lg:w-full lg:max-w-sm" data-par="-0.03">
+      <div class="rv rv-s relative" style="transition-delay:.2s">
+        <span class="ab-ring" style="border-color:rgba(234,182,86,.4)" aria-hidden="true"></span>
+        <span class="ab-ring r2" style="border-color:rgba(246,240,227,.12)" aria-hidden="true"></span>
+        <div class="floaty" style="animation-duration:14s">
+          <figure class="ab-dot aspect-square" style="box-shadow:0 0 0 6px #17382a,0 30px 60px -20px rgba(0,0,0,.8)">
+            <img src="{{ "assets/images/cta/garden-visit.jpg" | relURL }}" alt="Солнечный уголок сада" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+          </figure>
+        </div>
+        <span class="flower-wrap" style="left:-.5rem;top:12%"><span class="flower rose" style="width:30px;height:30px"></span></span>
+        <span class="flower-wrap" style="right:6%;bottom:4%"><span class="flower" style="width:26px;height:26px"></span></span>
+      </div>
+    </div>
+  </div>
+</section>

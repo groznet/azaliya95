@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты — ландшафтный дизайн и озеленение участков, до и после | Азалия</title>
+  <meta name="description" content="Проекты садового центра «Азалия»: ландшафтный дизайн, благоустройство и озеленение участков в Чеченской Республике. Работы с фото до и после.">
+  <meta name="theme-color" content="#0e2418">
+  <link rel="canonical" href="https://azaliya95.ru/projects">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Проекты — садовый центр «Азалия»">
+  <meta property="og:description" content="Ландшафтный дизайн, благоустройство и озеленение участков. Работы с фото до и после.">
+  <meta property="og:url" content="https://azaliya95.ru/projects">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    The project list is data-driven: add entries to /assets/data/projects.json (empty now, so the page shows an honest empty state).
+    Entry shape (CLAUDE.md §8): {"slug":"dacha-v-chechen-aule","date":"2026-06-12","title":"Сад у частного дома","location":"Чечен-Аул","area":"6 соток",
+      "services":["landscape-design","greening"],"before_image":"/assets/images/projects/x-before.jpg","after_image":"/assets/images/projects/x-after.jpg",
+      "gallery":[],"video":"","featured":true,"summary":"Что хотел заказчик и что сделали"}
+    Project URL is built as /projects/{year}/{month}/{slug} from "date". Real client photos need the client's permission (ask Хусейн).
+    services values: landscape-design, landscaping, delivery, planting, care, plant-selection.
+    FUTURE ASSETS: /assets/images/hero/* (shared hero images), /assets/images/projects/*-before.jpg and *-after.jpg
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/faq.css">
+  <link rel="stylesheet" href="/assets/css/projects.css">
+  <link rel="preload" href="/components/header.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/cta.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/footer.html" as="fetch" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  <div data-component="header"></div>
+
+  <!-- =================== PAGE HERO =================== -->
+  <section id="hero" class="relative isolate min-h-[80svh] overflow-hidden text-linen" aria-labelledby="page-title">
+
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="sky absolute inset-0"></div>
+      <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+        <img src="/assets/images/hero/garden-path.jpg" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+      </div>
+      <div class="photo-shade absolute inset-0"></div>
+      <div class="shafts absolute -inset-[15%]"></div>
+      <div class="shafts s2 absolute -inset-[15%]"></div>
+      <div class="cursor-glow absolute inset-0"></div>
+    </div>
+
+    <!-- Foliage panes (approved, kept on every hero) -->
+    <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-left.jpg" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+      <img src="/assets/images/hero/foliage-right.jpg" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+
+    <div class="walk absolute bottom-[14%] right-[6%] z-10 hidden w-[11rem] sm:block sm:right-[9%] sm:w-[14rem] lg:right-[16%] lg:w-[min(22vw,20rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+      <div class="floaty relative" style="animation-duration:14s">
+        <span class="ring r2" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <figure class="arch aspect-[3/4.3]">
+          <img src="/assets/images/hero/arch-window.jpg" alt="Цветущие кустарники в садовом центре «Азалия»" class="relative z-0 h-full w-full object-cover" onerror="this.remove()">
+        </figure>
+        <p class="chip floaty -left-20 top-[18%] hidden lg:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid fa-camera" aria-hidden="true"></i></b>Фото до и после</p>
+      </div>
+    </div>
+
+    <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+      <span class="butterfly fly-a"><i></i><i></i></span>
+    </div>
+
+    <div id="main" class="relative z-20 mx-auto flex min-h-[80svh] w-full max-w-[90rem] items-center px-5 pb-40 pt-44 sm:px-8 lg:px-14">
+      <div class="walk max-w-2xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+        <nav aria-label="Хлебные крошки" class="reveal d1 mb-7">
+          <ol class="crumbs">
+            <li><a href="/">Главная</a></li>
+            <li aria-current="page">Проекты</li>
+          </ol>
+        </nav>
+        <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+          Портфолио
+        </p>
+        <h1 id="page-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+          <span class="reveal d3 block text-[2.6rem] sm:text-6xl lg:text-7xl">Проекты</span>
+          <span class="reveal d4 -mt-1 block text-left font-serif text-[3.4rem] font-semibold italic sm:text-7xl lg:text-[6.5rem]"><span class="shimmer">до и после</span></span>
+        </h1>
+        <p class="reveal d4 mt-7 max-w-lg text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">
+          Наши работы: ландшафтный дизайн, благоустройство и озеленение участков — с фото до и после.
+        </p>
+        <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+          <a href="#works" class="btn-gold">Смотреть проекты <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="/contact" class="btn-glass">Заказать проект</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+        <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+        <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+        <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+        <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+        <span class="fg-leaf gold" style="--r:160deg;right:6%;top:8%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+      <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+        <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+        <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+        <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+        <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+      </div>
+    </div>
+
+    <a href="#works" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- =================== PROJECT LIST =================== -->
+  <section id="works" class="pj-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="works-title" x-data="projectsPage()">
+
+    <span class="bokeh" style="left:4%;top:12%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+    <span class="bokeh" style="right:6%;top:46%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+    <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+      <span class="hl" data-par="-0.05" style="--r:-200deg;right:-2rem;top:6%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+      <span class="hl gold" data-par="-0.08" style="--r:-60deg;left:1rem;top:36%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Наши работы
+          </p>
+          <h2 id="works-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Сады, которые
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">мы вырастили</span>
+          </h2>
+        </div>
+        <div class="rv pj-sort" role="group" aria-label="Сортировка" style="transition-delay:.15s">
+          <button type="button" :aria-pressed="(sort === 'new').toString()" @click="sort = 'new'">Сначала новые</button>
+          <button type="button" :aria-pressed="(sort === 'featured').toString()" @click="sort = 'featured'">Избранные</button>
+        </div>
+      </div>
+
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Услуги" style="transition-delay:.2s">
+          <button type="button" class="fq-chip" :aria-pressed="(svc === 'all').toString()" @click="svc = 'all'"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все</button>
+          <button type="button" class="fq-chip" :aria-pressed="(svc === 'landscape-design').toString()" @click="svc = 'landscape-design'"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>Ландшафтный дизайн</button>
+          <button type="button" class="fq-chip" :aria-pressed="(svc === 'landscaping').toString()" @click="svc = 'landscaping'"><i class="fa-solid fa-tree" aria-hidden="true"></i>Благоустройство</button>
+          <button type="button" class="fq-chip" :aria-pressed="(svc === 'greening').toString()" @click="svc = 'greening'"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Озеленение</button>
+          <button type="button" class="fq-chip" :aria-pressed="(svc === 'care').toString()" @click="svc = 'care'"><i class="fa-solid fa-spa" aria-hidden="true"></i>Уход</button>
+      </div>
+
+      <p class="rv mt-8 max-w-2xl rounded-[1.6rem_.4rem_1.6rem_.4rem] border border-gold/50 bg-gold/15 px-5 py-3 text-sm font-light leading-relaxed text-forest" x-show="projects.some(function (p) { return p.demo; })" x-cloak>
+        <strong class="font-semibold">Демонстрационные примеры.</strong> Это образцы оформления карточек: реальные проекты с фото до и после появятся здесь вместо них.
+      </p>
+
+      <p class="sr-only" aria-live="polite" x-text="loaded ? ('Найдено проектов: ' + list.length) : ''"></p>
+
+      <!-- Cards -->
+      <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2" x-show="list.length" x-cloak>
+        <template x-for="(p, i) in list" :key="p.slug">
+          <a :href="p.url" class="pj-card" :class="[(i % 2 ? 'r2' : 'r1'), (i % 2 ? 'md:mt-16' : '')]" :style="fallback(i)">
+            <img class="pj-after" :src="p.after_image" :alt="'Проект «' + p.title + '» — после'" loading="lazy" onerror="this.remove()">
+            <img class="pj-before" x-show="p.before_image" :src="p.before_image" :alt="'Проект «' + p.title + '» — до'" loading="lazy" onerror="this.remove()">
+            <span class="pj-flag"><span class="a">Стало</span><span class="b">Было</span></span>
+            <span class="pj-demo" x-show="p.demo">Демо</span>
+            <span class="pj-body">
+              <span class="block"><template x-for="s in (p.services || [])" :key="s"><span class="pj-svc" x-text="names[s] || s"></span></template></span>
+              <span class="mt-1 block font-head text-2xl font-semibold leading-snug" x-text="p.title"></span>
+              <span class="mt-1 block text-sm font-light text-linen/85" x-text="[p.location, p.year, p.area].filter(Boolean).join(' · ')"></span>
+              <span class="mt-2 block max-w-md text-sm font-light text-linen/75" x-show="p.summary" x-text="p.summary"></span>
+            </span>
+          </a>
+        </template>
+      </div>
+
+      <!-- Empty state -->
+      <div class="cg-empty relative mt-12 overflow-hidden p-8 text-linen sm:p-12" style="border-radius:4rem .8rem 4rem .8rem;background:radial-gradient(ellipse 60% 50% at 85% 0%,rgba(234,182,86,.28),transparent 70%),linear-gradient(145deg,#2b5232,#12301f 75%,#0b2016);box-shadow:0 40px 70px -32px rgba(14,36,24,.8),0 0 0 1px rgba(234,182,86,.3)" x-show="loaded && !list.length" x-cloak>
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber" x-text="(svc !== 'all') ? 'В этой категории пока пусто' : 'Проекты скоро появятся'"></p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85" x-text="(svc !== 'all') ? 'Попробуйте другую категорию или посмотрите все проекты.' : 'Мы готовим первые работы с фото до и после. А пока расскажем о наших услугах и вызовем дизайнера на ваш участок — выезд бесплатный.'"></p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="/services" class="btn-gold">Наши услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="tel:+79640600200" class="btn-glass"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> 8 (964) 060-02-00</a>
+          <button type="button" class="btn-glass" x-show="svc !== 'all'" @click="svc = 'all'">Показать все</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52" aria-hidden="true">
+      <div class="ab-hill" data-par="-0.03" style="left:-10%;bottom:-70%;width:70%;height:120%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+      <div class="ab-hill" style="right:-15%;bottom:-85%;width:80%;height:130%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+      <div class="ab-hill" style="left:-20%;bottom:-118%;width:140%;height:125%;background:linear-gradient(180deg,#f0e6d0,#f0e6d0)"></div>
+    </div>
+  </section>
+
+  <!-- =================== WHAT YOU WILL SEE =================== -->
+  <section id="see" class="pj-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="see-title">
+    <span class="bokeh" style="right:8%;top:10%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+    <span class="bokeh" style="left:5%;bottom:20%;width:9rem;height:9rem;animation-duration:20s;animation-delay:-6s" aria-hidden="true"></span>
+
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+          <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Внутри проекта
+        </p>
+        <h2 id="see-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          Что вы увидите
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">в каждой работе</span>
+        </h2>
+      </div>
+
+      <ul class="mt-16 grid gap-8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4 lg:gap-8">
+        <li class="" data-par="0.02"><div class="rv" style="transition-delay:0.05s">
+          <div class="pj-see a h-full"><span class="pj-ico"><i class="fa-solid fa-camera" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">До и после</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Главный визуал проекта — сравнение «было» и «стало», чтобы результат был виден сразу.</p></div>
+        </div></li>
+        <li class="lg:mt-12" data-par="-0.03"><div class="rv" style="transition-delay:0.13s">
+          <div class="pj-see b h-full"><span class="pj-ico"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">История проекта</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Чего хотел заказчик, что мы сделали и какие растения использовали.</p></div>
+        </div></li>
+        <li class="" data-par="0.02"><div class="rv" style="transition-delay:0.21s">
+          <div class="pj-see a h-full"><span class="pj-ico"><i class="fa-solid fa-images" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">Фото и видео</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Галерея работ и, когда есть, видео проекта.</p></div>
+        </div></li>
+        <li class="lg:mt-12" data-par="-0.03"><div class="rv" style="transition-delay:0.29s">
+          <div class="pj-see b h-full"><span class="pj-ico"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></span><h3 class="mt-5 font-head text-xl font-semibold leading-snug">Услуги</h3><p class="mt-3 text-base font-light leading-relaxed text-forest/85">Какие услуги вошли в проект, со ссылками на их страницы.</p></div>
+        </div></li>
+      </ul>
+
+      <div class="rv mt-16 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.1s">
+        <a href="/contact" class="btn-forest">Обсудить ваш участок <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+        <a href="/services" class="font-head text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded">Все услуги</a>
+      </div>
+    </div>
+  </section>
+
+  <div data-component="cta"></div>
+  <div data-component="footer"></div>
+
+  <script>
+    /* Portfolio state: reads /assets/data/projects.json, newest first; "Избранные" puts featured projects on top. */
+    function projectsPage() {
+      return {
+        projects: [], loaded: false, sort: 'new', svc: 'all',
+        names: { 'landscape-design': 'Ландшафтный дизайн', 'landscaping': 'Благоустройство', 'delivery': 'Доставка', 'planting': 'Посадка', 'greening': 'Озеленение', 'care': 'Уход', 'plant-selection': 'Подбор растений' },
+        init() {
+          var self = this;
+          fetch('/assets/data/projects.json')
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (d) {
+              self.projects = (Array.isArray(d) ? d : []).map(function (p) {
+                var m = /^(\d{4})-(\d{2})/.exec(p.date || '') || [];
+                p.year = m[1] || ''; p.url = '/projects/' + (m[1] || '0000') + '/' + (m[2] || '00') + '/' + p.slug;
+                return p;
+              });
+            })
+            .catch(function () { self.projects = []; })
+            .then(function () { self.loaded = true; });
+        },
+        fallback: function (i) {
+          var g = [['#b4bf6b', '#4c6a3a', '#17382a'], ['#d9c79b', '#6b7a3f', '#12301f'], ['#f1cf7e', '#5b7a3f', '#0e2418'], ['#9ab05f', '#3f5a37', '#17382a']][i % 4];
+          return 'background:radial-gradient(ellipse 70% 45% at 30% 25%,' + g[0] + ',transparent 70%),linear-gradient(160deg,' + g[1] + ',' + g[2] + ')';
+        },
+        get list() {
+          var svc = this.svc, sort = this.sort;
+          return this.projects.filter(function (p) {
+            return svc === 'all' || (p.services || []).indexOf(svc) > -1 || (svc === 'greening' && (p.services || []).indexOf('planting') > -1);
+          }).sort(function (a, b) {
+            var f = sort === 'featured' ? ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) : 0;
+            return f || String(b.date).localeCompare(String(a.date));
+          });
+        }
+      };
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://azaliya95.ru/"}, {"@type": "ListItem", "position": 2, "name": "Проекты", "item": "https://azaliya95.ru/projects"}]}, {"@type": "CollectionPage", "name": "Проекты садового центра «Азалия»", "url": "https://azaliya95.ru/projects", "description": "Ландшафтный дизайн, благоустройство и озеленение участков."}]}
+  </script>
+</body>
+</html>

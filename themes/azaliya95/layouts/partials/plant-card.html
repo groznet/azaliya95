@@ -1,0 +1,19 @@
+{{- /* Returns the compact data record for one plant (rendered client-side by catalogPage()). Param: page */ -}}
+{{- $p := . -}}
+{{- $media := partial "product-media.html" $p -}}
+{{- $nums := findRE `[0-9]+(?:[.,][0-9]+)?` ($p.Params.height | default "") -}}
+{{- $hmin := "" }}{{ $hmax := "" }}{{ if $nums }}{{ $hmin = index $nums 0 | replace "," "." }}{{ $hmax = index $nums (sub (len $nums) 1) | replace "," "." }}{{ end -}}
+{{- $zone := findRE `[0-9]+` ($p.Params.frost_zone | default "") -}}
+{{- $cat := index (where hugo.Data.nav.categories "slug" $p.Params.category) 0 -}}
+{{- return (dict
+  "t" $p.Title
+  "l" ($p.Params.latin_name | default "")
+  "c" $p.Params.category
+  "cs" ($cat.short | default "")
+  "u" $p.RelPermalink
+  "img" (cond $media.has_photo $media.featured "")
+  "pr" ($p.Params.price_label | default "Цена по запросу")
+  "hmin" $hmin "hmax" $hmax
+  "light" ($p.Params.light | default "")
+  "zone" (cond (gt (len $zone) 0) (index $zone 0) "")
+  "s" (lower (printf "%s %s %s" $p.Title ($p.Params.latin_name | default "") ($cat.short | default "")))) -}}

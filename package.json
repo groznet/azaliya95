@@ -1,11 +1,11 @@
 {
-  "name": "pitomnik95",
+  "name": "azaliya95",
   "version": "1.0.0",
   "private": true,
-  "description": "Pitomnik95 — Hugo static site",
+  "description": "Azaliya95 — Hugo static site",
   "scripts": {
-    "css": "tailwindcss -i ./assets/css/main.css -o ./static/css/site.css --minify",
-    "css:watch": "tailwindcss -i ./assets/css/main.css -o ./static/css/site.css --watch",
+    "css": "tailwindcss -c ./tailwind.config.js -i ./themes/azaliya95/tools/tailwind.css -o ./themes/azaliya95/static/css/tailwind.css --minify",
+    "css:watch": "tailwindcss -c ./tailwind.config.js -i ./themes/azaliya95/tools/tailwind.css -o ./themes/azaliya95/static/css/tailwind.css --watch",
     "dev": "npm run css && hugo server -D",
     "build": "npm run css && hugo --gc --minify"
   },

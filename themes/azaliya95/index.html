@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Азалия — садовый центр и питомник растений в Чечен-Ауле</title>
+  <meta name="description" content="Садовый центр «Азалия»: декоративные растения, деревья и кустарники, ландшафтный дизайн и благоустройство участка. Свежие поставки из Италии, бесплатный выезд дизайнера.">
+  <meta name="theme-color" content="#0e2418">
+  <link rel="canonical" href="https://azaliya95.ru/">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!--
+    FUTURE ASSETS (photos, not yet in the project — the scene falls back to CSS gradients until they exist):
+      assets/images/hero/garden-path.jpg      full-bleed sunlit garden path, shot from eye level (min 2400px wide)
+      assets/images/hero/foliage-left.jpg     [APPROVED, keep] tall close-up of shrubs / leaves, dark and soft, portrait
+      assets/images/hero/foliage-right.jpg    [APPROVED, keep] same idea, mirrored mood, portrait
+      assets/images/hero/arch-window.jpg      flowering shrubs or a lawn vista, portrait 3:4
+      assets/images/hero/arch-window-2.jpg    second, smaller arch: tree or hedge detail, portrait 3:4
+      assets/images/hero/macro-leaf.jpg       macro leaf with dew, square
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="preload" href="/components/header.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/cta.html" as="fetch" crossorigin>
+  <link rel="preload" href="/components/footer.html" as="fetch" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+</head>
+
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-linen focus:px-5 focus:py-2 focus:text-forest">К содержимому</a>
+
+  <div id="page">
+
+    <div data-component="header"></div>
+
+    <!-- =================== HERO: walking into the garden =================== -->
+    <section id="hero" class="relative isolate min-h-[100svh] overflow-hidden text-linen" aria-labelledby="hero-title">
+
+      <!-- Layer 0: sky + garden path photograph + light -->
+      <div class="absolute inset-0 -z-10" aria-hidden="true">
+        <div class="sky absolute inset-0"></div>
+        <div class="walk absolute inset-0 overflow-hidden" data-zoom="0.14" data-rise="40" data-depth="0.02">
+          <img src="/assets/images/hero/garden-path.jpg" alt="Солнечная садовая дорожка между цветущими кустарниками" class="kenburns h-full w-full object-cover opacity-80" fetchpriority="high" onerror="this.remove()">
+        </div>
+        <div class="photo-shade absolute inset-0"></div>
+        <div class="shafts absolute -inset-[15%]"></div>
+        <div class="shafts s2 absolute -inset-[15%]"></div>
+        <div class="cursor-glow absolute inset-0"></div>
+      </div>
+
+      <!-- Layer 1: foliage panes on both sides (APPROVED — keep) -->
+      <div class="walk pane pane-l absolute left-0 top-0 h-[92%] w-[36%] sm:w-[30%] lg:w-[26%]" data-zoom="0.5" data-spread="-170" data-depth="0.12" aria-hidden="true">
+        <img src="/assets/images/hero/foliage-left.jpg" alt="Густая листва по левую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+      </div>
+      <div class="walk pane pane-r absolute right-0 top-[4%] h-[88%] w-[30%] sm:w-[26%] lg:w-[22%]" data-zoom="0.5" data-spread="170" data-depth="0.12" aria-hidden="true">
+        <img src="/assets/images/hero/foliage-right.jpg" alt="Густая листва по правую сторону садовой аллеи" class="h-full w-full object-cover" onerror="this.remove()">
+      </div>
+
+      <!-- Layer 2a: small second arch, behind -->
+      <div class="walk absolute bottom-[24%] right-[2.5%] z-[9] hidden w-40 lg:block xl:w-48" data-zoom="0.35" data-rise="-50" data-depth="0.28" aria-hidden="true">
+        <div class="floaty" style="animation-duration:12s;animation-delay:-6s">
+          <figure class="arch arch-sm aspect-[3/4.3]">
+            <img src="/assets/images/hero/arch-window-2.jpg" alt="Живая изгородь и крона дерева в питомнике" class="relative z-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+          </figure>
+        </div>
+      </div>
+
+      <!-- Layer 2b: main arched window with breathing rings, glass chips and a macro bubble -->
+      <div class="walk absolute bottom-[13%] right-[6%] z-10 w-[11.5rem] sm:right-[9%] sm:w-[16rem] lg:right-[17%] lg:w-[min(26vw,24rem)]" data-zoom="0.28" data-rise="-30" data-depth="0.2">
+        <div class="floaty relative" style="animation-duration:14s">
+          <span class="ring r2" aria-hidden="true"></span>
+          <span class="ring" aria-hidden="true"></span>
+          <figure class="arch aspect-[3/4.3]">
+            <img src="/assets/images/hero/arch-window.jpg" alt="Цветущие кустарники в садовом центре «Азалия»" class="relative z-0 h-full w-full object-cover" loading="eager" onerror="this.remove()">
+          </figure>
+          <p class="chip floaty -left-24 top-[16%] hidden sm:flex" style="animation-duration:9s;animation-delay:-2s"><b><i class="fa-solid fa-leaf" aria-hidden="true"></i></b>Свежие поставки из Италии</p>
+          <p class="chip floaty -left-8 bottom-[6%] hidden lg:flex" style="animation-duration:12s;animation-delay:-5s"><b><i class="fa-solid fa-seedling" aria-hidden="true"></i></b>Подбор под местный климат</p>
+        </div>
+      </div>
+      <div class="walk absolute bottom-[10%] right-[34%] z-10 hidden w-36 sm:block lg:right-[38%] lg:w-48" data-zoom="0.4" data-rise="-60" data-depth="0.32">
+        <div class="floaty" style="animation-duration:11s;animation-delay:-4s">
+          <figure class="blob aspect-square">
+            <img src="/assets/images/hero/macro-leaf.jpg" alt="Крупный план зелёного листа с каплями росы" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+          </figure>
+        </div>
+      </div>
+
+      <!-- Living details: petals, fireflies, bokeh, pollen (created once by init) + butterflies -->
+      <div id="drifters" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+        <span class="butterfly fly-a"><i></i><i></i></span>
+        <span class="butterfly fly-b"><i></i><i></i></span>
+      </div>
+
+      <!-- Layer 3: headline, in a container, left aligned -->
+      <div id="main" class="relative z-20 mx-auto flex min-h-[100svh] w-full max-w-[90rem] items-center px-5 pb-44 pt-40 sm:px-8 lg:px-14">
+        <div class="walk max-w-2xl text-left" data-rise="-30" data-fade="1.1" data-depth="-0.04">
+          <p class="reveal d2 mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-amber" aria-hidden="true"></span>
+            Питомник растений · Чечен-Аул
+          </p>
+          <h1 id="hero-title" class="font-head font-bold leading-[1.02] tracking-tight" style="text-shadow:0 6px 40px rgba(8,22,14,.6)">
+            <span class="reveal d3 block text-[2.6rem] sm:text-6xl lg:text-7xl">Сад, в котором</span>
+            <span class="reveal d4 -mt-1 block text-left font-serif text-[3.4rem] font-semibold italic sm:text-7xl lg:text-[6.5rem]"><span class="shimmer">хочется остаться</span></span>
+          </h1>
+          <p class="reveal d4 mt-7 max-w-md text-base font-light leading-relaxed text-linen/90 sm:text-lg" style="text-shadow:0 2px 18px rgba(8,22,14,.8)">
+            Растения из свежих поставок Италии, ландшафтный дизайн и благоустройство — с бесплатным выездом дизайнера.
+          </p>
+          <div class="reveal d5 mt-9 flex flex-wrap items-center gap-4">
+            <a href="#contact" class="btn-gold">Вызвать дизайнера <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+            <a href="/catalog" class="btn-glass">Смотреть растения</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 4: out-of-focus foreground leaves (CSS only). FUTURE: assets/images/hero/leaves-fg-left.png / leaves-fg-right.png -->
+      <div class="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
+        <div class="walk absolute inset-0" data-zoom="1.1" data-spread="0" data-fade="1.4" data-depth="0.5">
+          <span class="fg-leaf" style="--r:-20deg;left:-5%;bottom:6%;width:22vmax;height:12vmax;transform:rotate(-20deg)"></span>
+          <span class="fg-leaf" style="--r:-55deg;left:-2%;bottom:20%;width:16vmax;height:8vmax;transform:rotate(-55deg);animation-delay:-3s"></span>
+          <span class="fg-leaf gold" style="--r:-35deg;left:12%;bottom:-3%;width:12vmax;height:6vmax;transform:rotate(-35deg);animation-delay:-5s"></span>
+          <span class="fg-leaf" style="--r:-80deg;left:-6%;bottom:36%;width:13vmax;height:6vmax;transform:rotate(-80deg);animation-delay:-7s;animation-duration:11s"></span>
+          <span class="fg-leaf" style="--r:200deg;right:-6%;top:22%;width:20vmax;height:10vmax;transform:rotate(200deg);animation-delay:-2s;transform-origin:100% 0"></span>
+          <span class="fg-leaf gold" style="--r:160deg;right:6%;top:6%;width:11vmax;height:5.5vmax;transform:rotate(160deg);animation-delay:-6s;transform-origin:100% 0"></span>
+          <span class="fg-leaf" style="--r:215deg;right:-3%;top:44%;width:14vmax;height:7vmax;transform:rotate(215deg);animation-delay:-4s;animation-duration:12s;transform-origin:100% 0"></span>
+        </div>
+      </div>
+
+      <!-- Layer 5: rolling hills, the bottom edge melts into the page -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%] min-h-[8rem]" aria-hidden="true">
+        <div class="walk absolute inset-0" data-rise="-20" data-depth="0.1">
+          <div class="hill" style="left:-15%;bottom:-60%;width:70%;height:115%;background:linear-gradient(180deg,#c9cf8d,#8fa05a)"></div>
+          <div class="hill" style="right:-15%;bottom:-70%;width:80%;height:120%;background:linear-gradient(180deg,#e8dcc3,#d9c79b)"></div>
+          <div class="hill" style="left:12%;bottom:-88%;width:75%;height:115%;background:linear-gradient(180deg,#5b7a3f,#2b5232)"></div>
+          <div class="hill" style="left:-25%;bottom:-118%;width:150%;height:125%;background:linear-gradient(180deg,#efe6d2,#f6f0e3 40%)"></div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <a href="#about" class="cue absolute bottom-8 left-1/2 z-40 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-forest/80 text-amber ring-1 ring-amber/30 backdrop-blur transition duration-700 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 sm:left-[14%]" aria-label="Прокрутить вниз">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- Next sections follow: about, services, why us, contact, FAQ preview. Shared components: header, footer, cta -->
+    <!-- =================== ABOUT =================== -->
+    <!--
+      FUTURE ASSETS for this section (until they exist, CSS gradients fill the shapes):
+        assets/images/about/garden-center.jpg   main image in the organic blob, portrait ~4:5 (the center, nursery rows or a finished garden)
+        assets/images/about/plants-detail.jpg   arch image, portrait 3:4 (close-up of plants)
+        assets/images/about/nursery-detail.jpg  round image, square (soil, stone, leaves)
+    -->
+    <section id="about" class="ab-bg relative isolate overflow-hidden pb-40 pt-24 sm:pb-48 lg:pb-56 lg:pt-36" aria-labelledby="about-title">
+
+      <!-- Background: slow marquee of what we grow, glowing orbs -->
+      <div class="pointer-events-none absolute inset-x-0 top-[5%] -z-10 overflow-hidden font-serif text-[6rem] font-semibold italic leading-none text-moss/[.07] lg:text-[10rem]" aria-hidden="true">
+        <div class="marq-track">
+          <span>Декоративные растения · Деревья и кустарники · Газоны · Ландшафтный дизайн · Благоустройство ·</span>
+          <span>Декоративные растения · Деревья и кустарники · Газоны · Ландшафтный дизайн · Благоустройство ·</span>
+        </div>
+      </div>
+      <span class="bokeh" style="left:8%;top:30%;width:9rem;height:9rem;animation-duration:20s" aria-hidden="true"></span>
+      <span class="bokeh" style="right:6%;top:58%;width:12rem;height:12rem;animation-duration:26s;animation-delay:-9s" aria-hidden="true"></span>
+      <span class="bokeh" style="left:42%;bottom:18%;width:7rem;height:7rem;animation-duration:17s;animation-delay:-5s" aria-hidden="true"></span>
+
+      <!-- Leaves peeking in from the section edges (continuing the hero) -->
+      <div class="pointer-events-none absolute inset-0 -z-0 hidden sm:block" aria-hidden="true">
+        <span class="hl" data-par="-0.06" style="--r:-30deg;right:-1.5rem;top:12%;width:9rem;height:4rem"></span>
+        <span class="hl gold" data-par="-0.1" style="--r:-60deg;right:1rem;top:16%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+        <span class="hl" data-par="0.05" style="--r:-10deg;left:-2rem;bottom:26%;width:8rem;height:3.6rem;animation-delay:-2s"></span>
+      </div>
+
+      <div class="relative mx-auto grid w-full max-w-[90rem] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-14">
+
+        <!-- Collage: overlapping organic shapes -->
+        <div class="relative mx-auto h-[28rem] w-full max-w-xl sm:h-[36rem] lg:mx-0 lg:h-[40rem] lg:max-w-none">
+          <div class="rv rv-l absolute left-0 top-0 h-[84%] w-[76%]">
+            <span class="ab-ring r2" aria-hidden="true"></span>
+            <span class="ab-ring" aria-hidden="true"></span>
+            <figure class="ab-main h-full w-full">
+              <img src="/assets/images/about/garden-center.jpg" alt="Садовый центр «Азалия»: ряды растений в питомнике" class="relative z-0 h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+            </figure>
+          </div>
+
+          <div class="absolute bottom-0 right-0 w-[40%]" data-par="-0.07">
+            <div class="rv rv-r floaty" style="animation-duration:13s;transition-delay:.25s">
+              <figure class="ab-arch aspect-[3/4.3]">
+                <img src="/assets/images/about/plants-detail.jpg" alt="Декоративные растения крупным планом" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+            </div>
+          </div>
+
+          <div class="absolute bottom-[1%] left-[5%] w-[27%]" data-par="-0.12">
+            <div class="rv rv-s floaty" style="animation-duration:10s;animation-delay:-3s;transition-delay:.45s">
+              <figure class="ab-dot aspect-square">
+                <img src="/assets/images/about/nursery-detail.jpg" alt="Листья, камень и земля в питомнике" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+              </figure>
+            </div>
+          </div>
+
+          <div class="absolute right-[16%] top-[2%]" data-par="-0.1">
+            <p class="chip-gold rv floaty" style="animation-duration:9s;transition-delay:.6s"><b><i class="fa-solid fa-leaf" aria-hidden="true"></i></b>Свежие поставки из Италии</p>
+          </div>
+        </div>
+
+        <!-- Text, left aligned -->
+        <div class="text-left lg:pl-6">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>О центре
+          </p>
+          <h2 id="about-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Питомник, в котором
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">растёт ваш сад</span>
+          </h2>
+          <p class="rv mt-7 max-w-xl text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.2s">
+            Садовый центр «Азалия» — питомник декоративных растений, ландшафтный дизайн и благоустройство в Чеченской Республике, рядом с с. Чечен-Аул, у трассы Ростов-Баку. Мы работаем с владельцами частных домов и дач, ландшафтными дизайнерами и организациями, которым нужно озеленение территории.
+          </p>
+
+          <ul class="mt-9 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+            <li class="ab-point rv" style="transition-delay:.25s"><span class="ab-mark" aria-hidden="true"></span><div><h3 class="font-head text-base font-semibold text-forest">Свой ассортимент</h3><p class="text-sm text-forest/75">Декоративные растения, деревья, кустарники и газоны.</p></div></li>
+            <li class="ab-point rv sm:mt-8" style="transition-delay:.35s"><span class="ab-mark" aria-hidden="true"></span><div><h3 class="font-head text-base font-semibold text-forest">Ландшафтный дизайн</h3><p class="text-sm text-forest/75">Проектирование и благоустройство вашего участка.</p></div></li>
+            <li class="ab-point rv" style="transition-delay:.45s"><span class="ab-mark" aria-hidden="true"></span><div><h3 class="font-head text-base font-semibold text-forest">Напрямую из Италии</h3><p class="text-sm text-forest/75">Свежие поставки растений без лишних посредников.</p></div></li>
+            <li class="ab-point rv sm:mt-8" style="transition-delay:.55s"><span class="ab-mark" aria-hidden="true"></span><div><h3 class="font-head text-base font-semibold text-forest">Под местный климат</h3><p class="text-sm text-forest/75">Подбираем растения, которые приживутся у нас.</p></div></li>
+            <li class="ab-point rv sm:col-span-2 sm:ml-12" style="transition-delay:.65s"><span class="ab-mark" aria-hidden="true"></span><div><h3 class="font-head text-base font-semibold text-forest">Бесплатный выезд дизайнера</h3><p class="text-sm text-forest/75">Дизайнер приедет на участок и подскажет решение.</p></div></li>
+          </ul>
+
+          <div class="rv mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.75s">
+            <a href="/about" class="btn-forest">Подробнее о центре <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+            <a href="tel:+79640600200" class="group flex items-center gap-3 font-head text-sm font-semibold text-forest transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded-full">
+              <span class="grid h-11 w-11 place-items-center rounded-[60%_40%_62%_38%] bg-gradient-to-br from-amber to-gold text-canopy transition duration-700 group-hover:rotate-12 group-hover:scale-105"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i></span>
+              8 (964) 060-02-00
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom edge: a far, sunlit hedge; the next dark section's canopy rises over it -->
+      <div class="fol fol-back bottom-0 h-[170px]" aria-hidden="true"><i class="r1" data-par="-0.03"></i><i class="r2"></i></div>
+    </section>
+
+    <!-- =================== SERVICES ===================
+      FUTURE ASSETS (portrait ~4:5, arch card 4:5.4; gradients fill in until they exist):
+        assets/images/services/landscape-design.jpg   assets/images/services/landscaping.jpg   assets/images/services/delivery.jpg
+        assets/images/services/planting.jpg           assets/images/services/care.jpg           assets/images/services/plant-selection.jpg -->
+    <section id="services" class="sv-sec sv-bg relative isolate z-10 pb-44 pt-28 text-linen sm:pb-52 lg:pt-44" aria-labelledby="services-title">
+
+      <!-- Top edge: layered canopy of shrubs rising over the previous section, sprigs in front -->
+      <div class="fol fol-up" aria-hidden="true">
+        <i class="r1" data-par="-0.03"></i><i class="r2"></i><i class="r3"></i>
+        <span class="hl" style="--r:-60deg;left:7%;top:28%;width:4.5rem;height:2rem"></span>
+        <span class="hl gold" style="--r:-125deg;left:8.5%;top:33%;width:3rem;height:1.3rem;animation-delay:-3s"></span>
+        <span class="hl" style="--r:-115deg;right:12%;top:22%;width:5rem;height:2.2rem;animation-delay:-2s"></span>
+        <span class="hl" style="--r:-45deg;right:11%;top:27%;width:3.4rem;height:1.5rem;animation-delay:-4s"></span>
+        <span class="hl" style="--r:-70deg;left:48%;top:36%;width:3.6rem;height:1.6rem;animation-delay:-5s"></span>
+      </div>
+
+      <!-- Light and life in the shade -->
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="sv-shafts absolute -inset-x-[10%] top-0 h-[70%]"></div>
+        <div data-sparkle class="absolute inset-0"></div>
+        <span class="hl" data-par="-0.05" style="--r:-35deg;right:-2rem;top:22%;width:10rem;height:4.4rem;opacity:.55"></span>
+        <span class="hl gold" data-par="-0.08" style="--r:-70deg;right:1rem;top:28%;width:5rem;height:2.2rem;animation-delay:-3s;opacity:.5"></span>
+        <span class="hl" data-par="0.05" style="--r:-15deg;left:-3rem;top:52%;width:9rem;height:4rem;animation-delay:-2s;opacity:.5"></span>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+
+        <div class="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div class="text-left">
+            <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+              <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Услуги
+            </p>
+            <h2 id="services-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+              Всё, чтобы сад
+              <span class="block font-serif text-[3.2rem] font-semibold italic sm:text-6xl lg:text-[5rem]"><span class="shimmer">состоялся</span></span>
+            </h2>
+          </div>
+          <p class="rv max-w-md text-base font-light leading-relaxed text-linen/85 sm:text-lg lg:pb-3" style="transition-delay:.2s">
+            От проекта участка до ухода за посаженным садом: шесть услуг, которые мы выполняем сами. Первый шаг — бесплатный выезд дизайнера.
+          </p>
+        </div>
+
+        <!-- Staggered, not a strict grid -->
+        <div class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
+
+          <div data-par="0.02"><div class="rv" style="transition-delay:.05s">
+            <a href="/services/landscape-design" class="sv-card r1 aspect-[4/5]" style="background:radial-gradient(ellipse 70% 45% at 30% 25%,#b4bf6b,transparent 70%),linear-gradient(160deg,#4c6a3a,#17382a)">
+              <img src="/assets/images/services/landscape-design.jpg" alt="Проект ландшафтного дизайна частного участка" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body"><span class="font-serif text-2xl italic text-amber">01</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Ландшафтный дизайн</h3><p class="mt-2 text-sm font-light text-linen/85">Проект участка с учётом ваших пожеланий.</p></span>
+            </a>
+          </div></div>
+
+          <div class="lg:mt-20" data-par="-0.03"><div class="rv" style="transition-delay:.15s">
+            <a href="/services/landscaping" class="sv-card r3 aspect-[4/5.4]" style="background:radial-gradient(ellipse 70% 40% at 50% 22%,#f1cf7e,transparent 70%),linear-gradient(180deg,#8a8a45,#2b5232 70%,#17382a)">
+              <img src="/assets/images/services/landscaping.jpg" alt="Благоустроенная территория с дорожками и озеленением" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body text-center"><span class="font-serif text-2xl italic text-amber">02</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Благоустройство территории</h3><p class="mt-2 text-sm font-light text-linen/85">Приводим участок в порядок и делаем его удобным для жизни.</p></span>
+            </a>
+          </div></div>
+
+          <div class="lg:mt-6" data-par="0.04"><div class="rv" style="transition-delay:.25s">
+            <a href="/services" class="sv-card r2 aspect-[4/5]" style="background:radial-gradient(ellipse 60% 40% at 70% 25%,#d9c79b,transparent 70%),linear-gradient(160deg,#6b7a3f,#12301f)">
+              <img src="/assets/images/services/delivery.jpg" alt="Доставка растений и деревьев на участок" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body"><span class="font-serif text-2xl italic text-amber">03</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Доставка растений и деревьев</h3><p class="mt-2 text-sm font-light text-linen/85">Привозим растения и деревья на ваш участок.</p></span>
+            </a>
+          </div></div>
+
+          <div class="lg:-mt-4" data-par="-0.02"><div class="rv" style="transition-delay:.05s">
+            <a href="/services/greening" class="sv-card r2 aspect-[4/5]" style="background:radial-gradient(ellipse 70% 45% at 25% 22%,#9ab05f,transparent 70%),linear-gradient(160deg,#3f5a37,#0e2418)">
+              <img src="/assets/images/services/planting.jpg" alt="Посадка дерева на участке" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body"><span class="font-serif text-2xl italic text-amber">04</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Посадка растений и деревьев</h3><p class="mt-2 text-sm font-light text-linen/85">Сажаем так, чтобы растения прижились.</p></span>
+            </a>
+          </div></div>
+
+          <div class="lg:mt-12" data-par="0.03"><div class="rv" style="transition-delay:.15s">
+            <a href="/services" class="sv-card r3 aspect-[4/5.4]" style="background:radial-gradient(ellipse 70% 40% at 50% 24%,#e8dcc3,transparent 70%),linear-gradient(180deg,#7d8143,#2b5232 68%,#0e2418)">
+              <img src="/assets/images/services/care.jpg" alt="Уход за садом и кустарниками" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body text-center"><span class="font-serif text-2xl italic text-amber">05</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Уход и поддержка</h3><p class="mt-2 text-sm font-light text-linen/85">Помогаем сохранить сад красивым и здоровым.</p></span>
+            </a>
+          </div></div>
+
+          <div class="lg:mt-2" data-par="-0.04"><div class="rv" style="transition-delay:.25s">
+            <a href="/services" class="sv-card r1 aspect-[4/5]" style="background:radial-gradient(ellipse 60% 40% at 70% 22%,#f1cf7e,transparent 70%),linear-gradient(160deg,#5b7a3f,#17382a)">
+              <img src="/assets/images/services/plant-selection.jpg" alt="Подбор растений для участка" loading="lazy" onerror="this.remove()">
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body"><span class="font-serif text-2xl italic text-amber">06</span><h3 class="mt-1 font-head text-xl font-semibold leading-snug">Помощь в выборе растений</h3><p class="mt-2 text-sm font-light text-linen/85">Подскажем, что подойдёт вашему участку и климату.</p></span>
+            </a>
+          </div></div>
+        </div>
+
+        <div class="rv mt-20 flex flex-wrap items-center gap-x-8 gap-y-5 lg:ml-[33%]" style="transition-delay:.1s">
+          <a href="#contact" class="btn-gold">Вызвать дизайнера бесплатно <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+          <a href="/services" class="btn-glass">Все услуги</a>
+        </div>
+      </div>
+
+      <!-- Bottom edge: shrubs step down from shade into the light section below -->
+      <div class="fol fol-down bottom-0" aria-hidden="true"><i class="r1" data-par="-0.02"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+    </section>
+
+    <!-- =================== WHY CHOOSE US ===================
+      FUTURE ASSET: assets/images/why/garden-center.jpg — square image in the centre circle (a finished garden or a shot of the nursery in good light) -->
+    <section id="why" class="wy-bg relative isolate overflow-hidden pb-44 pt-24 sm:pb-52 lg:pt-32" aria-labelledby="why-title">
+
+      <span class="bokeh" style="left:6%;top:18%;width:10rem;height:10rem;animation-duration:22s" aria-hidden="true"></span>
+      <span class="bokeh" style="right:8%;top:62%;width:13rem;height:13rem;animation-duration:27s;animation-delay:-8s" aria-hidden="true"></span>
+      <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+        <span class="hl" data-par="-0.06" style="--r:-25deg;left:-2.5rem;top:14%;width:9rem;height:4rem"></span>
+        <span class="hl gold" data-par="-0.1" style="--r:-55deg;left:1rem;top:19%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+        <span class="hl" data-par="0.05" style="--r:-200deg;right:-2rem;bottom:30%;width:8.5rem;height:3.8rem;animation-delay:-2s;transform-origin:100% 0"></span>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Почему мы
+          </p>
+          <h2 id="why-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Почему выбирают
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">«Азалию»</span>
+          </h2>
+        </div>
+
+        <div class="mt-16 grid items-center gap-14 lg:mt-20 lg:grid-cols-[1fr_auto_1fr] lg:gap-16">
+
+          <!-- Left benefits -->
+          <ul class="order-2 flex flex-col gap-10 lg:order-1 lg:gap-16" data-par="0.02">
+            <li class="wy-item rv rv-l lg:ml-20" style="transition-delay:.05s"><span class="wy-mark" aria-hidden="true">1</span><div><h3 class="font-head text-lg font-semibold text-forest">Свежие поставки из Италии</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">Растения приезжают к нам напрямую из Италии.</p></div></li>
+            <li class="wy-item rv rv-l" style="transition-delay:.15s"><span class="wy-mark" aria-hidden="true">2</span><div><h3 class="font-head text-lg font-semibold text-forest">Подбор под местный климат</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">Выбираем то, что приживётся в Чеченской Республике.</p></div></li>
+            <li class="wy-item rv rv-l lg:ml-20" style="transition-delay:.25s"><span class="wy-mark" aria-hidden="true">3</span><div><h3 class="font-head text-lg font-semibold text-forest">Бесплатный выезд дизайнера</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">Приедем на участок и обсудим ваш сад без оплаты за выезд.</p></div></li>
+          </ul>
+
+          <!-- Centre: living circle with an orbiting garland -->
+          <div class="order-1 mx-auto lg:order-2" data-par="-0.03">
+            <div class="rv rv-s relative w-64 sm:w-80 lg:w-[22rem] xl:w-[26rem]" style="transition-delay:.1s">
+              <div class="wy-orbit" aria-hidden="true">
+                <span class="orb-leaf" style="left:50%;top:-.6rem;transform:translateX(-50%) rotate(-12deg)"></span>
+                <span class="orb-leaf gold" style="right:-1.2rem;top:30%;transform:rotate(70deg)"></span>
+                <span class="orb-leaf" style="left:18%;bottom:-.2rem;transform:rotate(200deg)"></span>
+                <span class="flower-wrap" style="left:-.4rem;top:42%"><span class="flower rose" style="width:30px;height:30px"></span></span>
+                <span class="flower-wrap" style="right:12%;bottom:4%"><span class="flower" style="width:26px;height:26px"></span></span>
+              </div>
+              <span class="ab-ring r2" aria-hidden="true"></span>
+              <span class="ab-ring" aria-hidden="true"></span>
+              <div class="floaty" style="animation-duration:15s">
+                <figure class="ab-dot aspect-square">
+                  <img src="/assets/images/why/garden-center.jpg" alt="Садовый центр «Азалия» в солнечный день" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+                </figure>
+              </div>
+              <p class="chip-gold floaty absolute -bottom-3 left-1/2 -translate-x-1/2" style="animation-duration:10s"><b><i class="fa-solid fa-seedling" aria-hidden="true"></i></b>Растения для вашего климата</p>
+            </div>
+          </div>
+
+          <!-- Right benefits -->
+          <ul class="order-3 flex flex-col gap-10 lg:gap-16" data-par="-0.02">
+            <li class="wy-item rv rv-r" style="transition-delay:.05s"><span class="wy-mark" aria-hidden="true">4</span><div><h3 class="font-head text-lg font-semibold text-forest">Полный цикл работ</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">От выбора и доставки растений до посадки и ухода.</p></div></li>
+            <li class="wy-item rv rv-r lg:ml-20" style="transition-delay:.15s"><span class="wy-mark" aria-hidden="true">5</span><div><h3 class="font-head text-lg font-semibold text-forest">Всё для сада в одном месте</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">Декоративные растения, деревья, кустарники и газоны.</p></div></li>
+            <li class="wy-item rv rv-r" style="transition-delay:.25s"><span class="wy-mark" aria-hidden="true">6</span><div><h3 class="font-head text-lg font-semibold text-forest">Для дома, дачи и бизнеса</h3><p class="mt-1 max-w-sm text-sm font-light leading-relaxed text-forest/80 sm:text-base">Работаем с частными заказчиками, дизайнерами и организациями.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="rv mt-20 flex flex-wrap items-center gap-x-8 gap-y-5" style="transition-delay:.1s">
+          <a href="https://wa.me/79640600200" target="_blank" rel="noopener" class="btn-forest"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Написать в WhatsApp</a>
+          <a href="https://t.me/azaliya95" target="_blank" rel="noopener" class="group flex items-center gap-3 rounded-full font-head text-sm font-semibold text-forest transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60">
+            <span class="grid h-11 w-11 place-items-center rounded-[60%_40%_62%_38%] bg-gradient-to-br from-amber to-gold text-canopy transition duration-700 group-hover:rotate-12 group-hover:scale-105"><i class="fa-brands fa-telegram" aria-hidden="true"></i></span>
+            Telegram @azaliya95
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom edge: a far, sunlit hedge; the next dark section's canopy rises over it -->
+      <div class="fol fol-back bottom-0 h-[170px]" aria-hidden="true"><i class="r1" data-par="-0.03"></i><i class="r2"></i></div>
+    </section>
+    <!-- =================== CONTACT ===================
+      No form yet (open decision #4 in CLAUDE.md): contact happens through direct channels and the map.
+      FUTURE ASSET: assets/images/contact/garden-gate.jpg — square image for the small round bubble (entrance, gate or a sunlit corner of the center) -->
+    <section id="contact" class="sv-sec sv-bg relative isolate z-10 pb-44 pt-28 text-linen sm:pb-52 lg:pt-44" aria-labelledby="contact-title">
+
+      <!-- Top edge: layered canopy of shrubs rising over the previous section, sprigs in front -->
+      <div class="fol fol-up" aria-hidden="true">
+        <i class="r1" data-par="-0.03"></i><i class="r2"></i><i class="r3"></i>
+        <span class="hl" style="--r:-60deg;left:7%;top:28%;width:4.5rem;height:2rem"></span>
+        <span class="hl gold" style="--r:-125deg;left:8.5%;top:33%;width:3rem;height:1.3rem;animation-delay:-3s"></span>
+        <span class="hl" style="--r:-115deg;right:12%;top:22%;width:5rem;height:2.2rem;animation-delay:-2s"></span>
+        <span class="hl" style="--r:-45deg;right:11%;top:27%;width:3.4rem;height:1.5rem;animation-delay:-4s"></span>
+        <span class="hl" style="--r:-70deg;left:48%;top:36%;width:3.6rem;height:1.6rem;animation-delay:-5s"></span>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="sv-shafts absolute -inset-x-[10%] top-0 h-[70%]"></div>
+        <div data-sparkle class="absolute inset-0"></div>
+        <span class="hl" data-par="-0.05" style="--r:-35deg;right:-2rem;bottom:18%;width:10rem;height:4.4rem;opacity:.55"></span>
+        <span class="hl gold" data-par="-0.08" style="--r:-70deg;right:1rem;bottom:24%;width:5rem;height:2.2rem;animation-delay:-3s;opacity:.5"></span>
+        <span class="hl" data-par="0.05" style="--r:-15deg;left:-3rem;top:30%;width:9rem;height:4rem;animation-delay:-2s;opacity:.5"></span>
+      </div>
+
+      <div class="relative mx-auto grid w-full max-w-[90rem] items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-14">
+
+        <!-- Text + channels -->
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-amber sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Контакты
+          </p>
+          <h2 id="contact-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Договоримся о
+            <span class="block font-serif text-[3.2rem] font-semibold italic sm:text-6xl lg:text-[5rem]"><span class="shimmer">вашем саде</span></span>
+          </h2>
+          <p class="rv mt-7 max-w-lg text-base font-light leading-relaxed text-linen/85 sm:text-lg" style="transition-delay:.2s">
+            Позвоните, напишите в мессенджер или приезжайте в питомник. Расскажем о растениях и пригласим дизайнера на ваш участок — выезд бесплатный.
+          </p>
+
+          <div class="leaf-shadow mt-10 grid gap-4 sm:grid-cols-2">
+            <div class="rv sm:col-span-2" style="transition-delay:.25s">
+              <a href="tel:+79640600200" class="ct-tile wavy"><span class="ct-ico"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><span class="ct-label">Телефон и WhatsApp</span><span class="ct-value text-xl sm:text-2xl">8 (964) 060-02-00</span></span></a>
+            </div>
+            <div class="rv" style="transition-delay:.3s">
+              <a href="https://t.me/azaliya95" target="_blank" rel="noopener" class="ct-tile wavy"><span class="ct-ico"><i class="fa-brands fa-telegram" aria-hidden="true"></i></span><span><span class="ct-label">Telegram</span><span class="ct-value">@azaliya95</span></span></a>
+            </div>
+            <div class="rv sm:mt-6" style="transition-delay:.35s">
+              <a href="https://wa.me/79640600200" target="_blank" rel="noopener" class="ct-tile wavy"><span class="ct-ico"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><span class="ct-label">WhatsApp</span><span class="ct-value">Написать нам</span></span></a>
+            </div>
+            <div class="rv" style="transition-delay:.4s">
+              <a href="mailto:info@azaliya95.ru" class="ct-tile wavy"><span class="ct-ico"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><span class="ct-label">Почта</span><span class="ct-value">info@azaliya95.ru</span></span></a>
+            </div>
+            <div class="rv sm:mt-6" style="transition-delay:.45s">
+              <a href="https://vk.com/azaliya95" target="_blank" rel="noopener" class="ct-tile wavy"><span class="ct-ico"><i class="fa-brands fa-vk" aria-hidden="true"></i></span><span><span class="ct-label">ВКонтакте</span><span class="ct-value">azaliya95</span></span></a>
+            </div>
+            <div class="rv sm:col-span-2" style="transition-delay:.5s">
+              <div class="ct-tile wavy"><span class="ct-ico"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span><span class="ct-label">Instagram</span>
+                  <a class="ct-value inline-block" href="https://instagram.com/ozelenenie__95" target="_blank" rel="noopener">@ozelenenie__95</a>
+                  <span class="mx-1 text-sand/50" aria-hidden="true">·</span>
+                  <a class="ct-value inline-block" href="https://instagram.com/ozelenenie__chr" target="_blank" rel="noopener">@ozelenenie__chr</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map in an organic frame -->
+        <div class="relative mx-auto w-full max-w-2xl lg:max-w-none" data-par="-0.02">
+          <div class="rv rv-r relative" style="transition-delay:.15s">
+            <div class="ct-map h-[26rem] sm:h-[34rem] lg:h-[40rem]">
+              <iframe title="Карта: садовый центр «Азалия», с. Чечен-Аул" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                      src="https://www.google.com/maps?q=%D0%A7%D0%B5%D1%87%D0%B5%D0%BD-%D0%90%D1%83%D0%BB%2C%20%D0%A7%D0%B5%D1%87%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0&hl=ru&z=12&output=embed"></iframe>
+            </div>
+
+            <!-- Round photo bubble overlapping the map corner -->
+            <div class="absolute -right-3 -top-8 hidden w-28 sm:block lg:-right-8 lg:w-36" data-par="-0.08">
+              <div class="floaty" style="animation-duration:11s">
+                <figure class="ab-dot aspect-square" style="box-shadow:0 0 0 6px #17382a,0 26px 50px -20px rgba(0,0,0,.8)">
+                  <img src="/assets/images/contact/garden-gate.jpg" alt="Вход в садовый центр «Азалия»" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()">
+                </figure>
+              </div>
+            </div>
+
+            <!-- Address card floating over the map -->
+            <div class="absolute -bottom-10 left-3 right-3 sm:left-[-2rem] sm:right-auto sm:max-w-sm lg:-left-12" data-par="0.05">
+              <div class="floaty leaf-shadow" style="animation-duration:12s">
+                <div class="ct-tile wavy items-start" style="background:linear-gradient(135deg,#2b5232,#12301f)">
+                  <span class="ct-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                  <span>
+                    <span class="ct-label">Адрес</span>
+                    <address class="mt-1 text-sm font-light not-italic leading-relaxed text-linen/90">Чеченская Республика, с. Чечен-Аул, трасса Ростов-Баку</address>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A7%D0%B5%D1%87%D0%B5%D0%BD-%D0%90%D1%83%D0%BB" target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-2 font-head text-sm font-semibold text-amber hover:text-linen focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 rounded-full">Построить маршрут <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom edge: shrubs step down from shade into the light section below -->
+      <div class="fol fol-down bottom-0" aria-hidden="true"><i class="r1" data-par="-0.02"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div>
+    </section>
+    <!-- =================== FAQ PREVIEW ===================
+      FUTURE ASSETS: assets/images/faq/garden-arch.jpg (portrait 3:4, a calm garden corner), assets/images/faq/leaf-detail.jpg (square, close-up of leaves) -->
+    <section id="faq" class="fq-bg relative isolate overflow-hidden pb-44 pt-24 sm:pb-52 lg:pt-32" aria-labelledby="faq-title">
+
+      <span class="bokeh" style="left:4%;top:50%;width:11rem;height:11rem;animation-duration:24s" aria-hidden="true"></span>
+      <span class="bokeh" style="right:10%;top:12%;width:9rem;height:9rem;animation-duration:19s;animation-delay:-7s" aria-hidden="true"></span>
+      <div class="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
+        <span class="hl" data-par="-0.06" style="--r:-200deg;right:-2rem;top:8%;width:9rem;height:4rem;transform-origin:100% 0"></span>
+        <span class="hl gold" data-par="-0.1" style="--r:-60deg;left:1rem;bottom:34%;width:5rem;height:2.2rem;animation-delay:-3s"></span>
+      </div>
+
+      <div class="relative mx-auto grid w-full max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20 lg:px-14">
+
+        <!-- Left: heading and a calm composition -->
+        <div class="text-left">
+          <p class="rv mb-5 flex items-center gap-3 font-head text-xs font-medium uppercase tracking-[.28em] text-moss sm:text-sm">
+            <span class="block h-2.5 w-10 [border-radius:100%_0_100%_0] bg-gradient-to-r from-gold to-amber" aria-hidden="true"></span>Вопросы
+          </p>
+          <h2 id="faq-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Частые
+            <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">вопросы</span>
+          </h2>
+          <p class="rv mt-7 max-w-md text-base font-light leading-relaxed text-forest/90 sm:text-lg" style="transition-delay:.2s">
+            Коротко о главном. Если не нашли ответ, позвоните или напишите нам — подскажем.
+          </p>
+
+          <div class="relative mt-14 hidden h-80 max-w-md lg:block" data-par="0.03">
+            <div class="rv rv-s absolute left-0 top-0 w-48" style="transition-delay:.3s">
+              <span class="ab-ring" aria-hidden="true"></span>
+              <div class="floaty" style="animation-duration:14s">
+                <figure class="ab-arch aspect-[3/4.3]"><img src="/assets/images/faq/garden-arch.jpg" alt="Спокойный уголок сада" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()"></figure>
+              </div>
+            </div>
+            <div class="rv rv-s absolute bottom-0 left-36 w-36" style="transition-delay:.45s" data-par="-0.06">
+              <div class="floaty" style="animation-duration:10s;animation-delay:-4s">
+                <figure class="ab-dot aspect-square"><img src="/assets/images/faq/leaf-detail.jpg" alt="Листья крупным планом" class="h-full w-full object-cover" loading="lazy" onerror="this.remove()"></figure>
+              </div>
+            </div>
+            <a href="tel:+79640600200" class="chip-gold floaty right-0 top-10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-forest/40" style="animation-duration:9s"><b><i class="fa-solid fa-phone" aria-hidden="true"></i></b>8 (964) 060-02-00</a>
+          </div>
+        </div>
+
+        <!-- Right: accordion -->
+        <div x-data="{ open: 0 }" class="leaf-shadow light flex flex-col gap-4 lg:pt-6">
+
+          <div class="fq-item wavy odd rv rv-r" :class="open === 0 && 'is-open'" style="transition-delay:.05s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 0).toString()" aria-controls="fq-a0" id="fq-q0" @click="open = open === 0 ? -1 : 0">Где находится садовый центр?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a0" role="region" aria-labelledby="fq-q0" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Мы находимся в Чеченской Республике, в с. Чечен-Аул, на трассе Ростов-Баку. Построить маршрут можно в разделе «Контакты».</p></div></div>
+          </div>
+
+          <div class="fq-item wavy even rv rv-r" :class="open === 1 && 'is-open'" style="transition-delay:.12s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 1).toString()" aria-controls="fq-a1" id="fq-q1" @click="open = open === 1 ? -1 : 1">Как с вами связаться?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a1" role="region" aria-labelledby="fq-q1" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Позвоните или напишите в WhatsApp по номеру 8 (964) 060-02-00, в Telegram @azaliya95 или на почту info@azaliya95.ru.</p></div></div>
+          </div>
+
+          <div class="fq-item wavy odd rv rv-r" :class="open === 2 && 'is-open'" style="transition-delay:.19s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 2).toString()" aria-controls="fq-a2" id="fq-q2" @click="open = open === 2 ? -1 : 2">Выезд дизайнера действительно бесплатный?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a2" role="region" aria-labelledby="fq-q2" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Выезд дизайнера на ваш участок бесплатный.</p></div></div>
+          </div>
+
+          <div class="fq-item wavy even rv rv-r" :class="open === 3 && 'is-open'" style="transition-delay:.26s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 3).toString()" aria-controls="fq-a3" id="fq-q3" @click="open = open === 3 ? -1 : 3">Откуда привозят растения?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a3" role="region" aria-labelledby="fq-q3" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Мы получаем свежие поставки напрямую из Италии.</p></div></div>
+          </div>
+
+          <div class="fq-item wavy odd rv rv-r" :class="open === 4 && 'is-open'" style="transition-delay:.33s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 4).toString()" aria-controls="fq-a4" id="fq-q4" @click="open = open === 4 ? -1 : 4">Подойдут ли растения для нашего климата?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a4" role="region" aria-labelledby="fq-q4" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">Да. Мы подбираем растения с учётом местного климата, чтобы они прижились на вашем участке.</p></div></div>
+          </div>
+
+          <div class="fq-item wavy even rv rv-r" :class="open === 5 && 'is-open'" style="transition-delay:.4s">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left font-head text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 sm:px-8 sm:text-lg [border-radius:inherit]" :aria-expanded="(open === 5).toString()" aria-controls="fq-a5" id="fq-q5" @click="open = open === 5 ? -1 : 5">Можно ли заказать растения через сайт?<span class="fq-plus" aria-hidden="true"></span></button></h3>
+            <div id="fq-a5" role="region" aria-labelledby="fq-q5" class="fq-body"><div><p class="px-6 pb-6 pr-16 text-sm font-light leading-relaxed text-linen/90 sm:px-8 sm:text-base">На сайте нет корзины и онлайн-оплаты. Выбрать растения и договориться о покупке можно по телефону или в мессенджерах.</p></div></div>
+          </div>
+
+          <div class="rv mt-4 flex flex-wrap items-center gap-x-8 gap-y-4" style="transition-delay:.45s">
+            <a href="/faq" class="btn-forest">Все вопросы <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+            <a href="#contact" class="font-head text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded">Написать нам</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom edge: a far, sunlit hedge; the next dark section's canopy rises over it -->
+      <div class="fol fol-back bottom-0 h-[170px]" aria-hidden="true"><i class="r1" data-par="-0.03"></i><i class="r2"></i></div>
+
+      <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Где находится садовый центр?","acceptedAnswer":{"@type":"Answer","text":"Мы находимся в Чеченской Республике, в с. Чечен-Аул, на трассе Ростов-Баку."}},
+        {"@type":"Question","name":"Как с вами связаться?","acceptedAnswer":{"@type":"Answer","text":"Позвоните или напишите в WhatsApp по номеру 8 (964) 060-02-00, в Telegram @azaliya95 или на почту info@azaliya95.ru."}},
+        {"@type":"Question","name":"Выезд дизайнера действительно бесплатный?","acceptedAnswer":{"@type":"Answer","text":"Да. Выезд дизайнера на ваш участок бесплатный."}},
+        {"@type":"Question","name":"Откуда привозят растения?","acceptedAnswer":{"@type":"Answer","text":"Мы получаем свежие поставки напрямую из Италии."}},
+        {"@type":"Question","name":"Подойдут ли растения для нашего климата?","acceptedAnswer":{"@type":"Answer","text":"Да. Мы подбираем растения с учётом местного климата, чтобы они прижились на вашем участке."}},
+        {"@type":"Question","name":"Можно ли заказать растения через сайт?","acceptedAnswer":{"@type":"Answer","text":"На сайте нет корзины и онлайн-оплаты. Выбрать растения и договориться о покупке можно по телефону или в мессенджерах."}}
+      ]}
+      </script>
+    </section>
+    <div data-component="cta"></div>
+    <div data-component="footer"></div>
+  </div>
+
+</body>
+</html>

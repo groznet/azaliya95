@@ -1,0 +1,149 @@
+{{ define "css" }}{{ partial "css.html" (slice "catalog" "detail" "faq" "gallery") }}{{ end }}
+{{ define "js" }}
+  <script defer src="{{ "assets/js/catalog.js" | relURL }}"></script>
+{{- end }}
+{{ define "main" }}
+{{- $s := hugo.Data.settings -}}
+{{- $cat := .Params.category -}}
+{{- $catPage := site.GetPage (printf "/catalog/%s" $cat) -}}
+{{- $catTitle := $cat }}{{ with $catPage }}{{ $catTitle = .Title }}{{ end -}}
+{{- $catUrl := printf "/catalog/%s/" $cat -}}
+{{- $media := partial "product-media.html" . -}}
+{{- $sizes := slice }}{{ range .Params.price_variants }}{{ $sizes = $sizes | append (dict "label" .size "price" .price) }}{{ end -}}
+{{- $cfg := dict "images" $media.all "name" .Title "wa" $s.whatsapp "sizes" $sizes "priceLabel" (.Params.price_label | default "Цена по запросу") -}}
+{{- $specs := slice -}}
+{{- range slice (dict "k" "Латинское название" "v" .Params.latin_name) (dict "k" "Высота" "v" .Params.height) (dict "k" "Ширина" "v" .Params.width) (dict "k" "Зимостойкость" "v" .Params.frost_zone) (dict "k" "Освещённость" "v" .Params.light) (dict "k" "Форма кроны" "v" .Params.crown_shape) (dict "k" "Осенняя окраска листа" "v" .Params.autumn_color) }}{{ if .v }}{{ $specs = $specs | append . }}{{ end }}{{ end -}}
+
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Каталог" "url" "/catalog/") (dict "title" $catTitle "url" $catUrl) (dict "title" .Title)) "eyebrow" $catTitle "h1b" .Title "lead" .Params.latin_name "big" false "minh" 74 "cue" "#plant"
+  "buttons" (slice (dict "t" "Узнать о наличии" "u" "#plant") (dict "t" "В каталог" "u" ($catUrl | relURL)))
+  "chip" (dict "i" "fa-tag" "t" (.Params.price_label | default "Цена по запросу"))
+  "arch" (dict "src" $media.featured "alt" .Title)) }}
+
+  <!-- =================== PLANT =================== -->
+  <section id="plant" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="plant-title"
+           x-data="plantPage({{ $cfg | jsonify }})" @keydown.escape.window="close()" @keydown.arrow-right.window="lb && next()" @keydown.arrow-left.window="lb && prev()">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto grid w-full max-w-[90rem] items-start gap-16 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:px-14">
+
+      <!-- Photos -->
+      <div class="relative mx-auto w-full max-w-md lg:sticky lg:top-32 lg:max-w-none" data-par="0.03">
+        <div class="rv rv-l relative">
+          <span class="ab-ring" aria-hidden="true"></span>
+          <span class="ab-ring r2" aria-hidden="true"></span>
+          <button type="button" class="block w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 [border-radius:inherit]" @click="open($event)" aria-label="Открыть фото на весь экран">
+            <figure class="ab-main aspect-[4/5] w-full">
+              <img src="{{ index $media.all 0 }}" alt="{{ .Title }}" class="relative z-0 h-full w-full object-cover" x-show="i === 0">
+              <template x-for="(src, idx) in images.slice(1)" :key="idx">
+                <img :src="src" alt="{{ .Title }}" class="relative z-0 h-full w-full object-cover" x-show="i === idx + 1" x-cloak>
+              </template>
+            </figure>
+          </button>
+          <p class="chip-gold floaty absolute -right-3 top-[8%] sm:-right-8" style="animation-duration:9s"><b><i class="fa-solid {{ partial "cat-icon.html" $cat }}" aria-hidden="true"></i></b>{{ $catTitle }}</p>
+        </div>
+        {{- if gt (len $media.images) 1 }}
+        <ul class="rv mt-8 flex flex-wrap gap-3" aria-label="Фотографии растения" style="transition-delay:.2s">
+          {{- range $k, $src := $media.images }}
+          <li><button type="button" class="block h-20 w-20 overflow-hidden ring-2 ring-offset-2 ring-offset-linen transition duration-700 hover:-translate-y-1 [border-radius:1.6rem_.4rem_1.6rem_.4rem] focus-visible:outline-none focus-visible:ring-gold" :class="i === {{ $k }} ? 'ring-gold' : 'ring-transparent opacity-75'" @click="i = {{ $k }}" aria-label="Фото {{ add $k 1 }}" :aria-current="(i === {{ $k }}).toString()"><img src="{{ $src }}" alt="" class="h-full w-full object-cover" loading="lazy"></button></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+
+      <!-- About + order -->
+      <div class="text-left">
+        {{ partial "eyebrow.html" "О растении" }}
+        <h2 id="plant-title" class="rv font-head text-3xl font-bold leading-[1.1] tracking-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.1s">{{ .Title }}</h2>
+        <p class="rv mt-4 flex flex-wrap gap-2" style="transition-delay:.15s"><a href="{{ $catUrl | relURL }}" class="tag-chip">{{ $catTitle }}</a>{{ with .Params.latin_name }}<span class="tag-chip !normal-case !tracking-normal italic">{{ . }}</span>{{ end }}</p>
+        <div class="az-prose rv mt-6 max-w-xl" style="transition-delay:.2s">
+          {{- with .Content }}{{ . }}{{ else }}<p>Подробное описание растения уточняйте у менеджеров питомника — подскажем по размерам, посадке и уходу.</p>{{ end }}
+        </div>
+
+        {{- if $sizes }}
+        <h3 class="rv mt-10 font-serif text-3xl font-semibold italic text-moss" style="transition-delay:.25s">Размер и цена</h3>
+        <ul class="rv mt-5 flex max-w-xl flex-col gap-3" role="radiogroup" aria-label="Выберите размер" style="transition-delay:.3s">
+          {{- range $k, $v := $sizes }}
+          <li><button type="button" role="radio" class="fq-chip w-full justify-between !pr-5" :aria-checked="(size === {{ $k }}).toString()" :aria-pressed="(size === {{ $k }}).toString()" @click="size = {{ $k }}">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-seedling" aria-hidden="true"></i>{{ $v.label }}</span>
+            <span class="font-head text-sm font-semibold">{{ if $v.price }}{{ lang.FormatNumber 0 $v.price }} ₽{{ else }}по запросу{{ end }}</span>
+          </button></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+
+        <div class="rv mt-8 flex max-w-xl flex-wrap items-baseline justify-between gap-4" style="transition-delay:.35s">
+          <span class="font-head text-xs font-medium uppercase tracking-[.2em] text-moss">{{ if $sizes }}Стоимость выбранного размера{{ else }}Стоимость{{ end }}</span>
+          <span class="font-serif text-4xl font-semibold italic text-forest" x-text="price">{{ .Params.price_label | default "Цена по запросу" }}</span>
+        </div>
+
+        <div class="rv mt-8 flex flex-wrap items-center gap-4" style="transition-delay:.4s">
+          <a :href="href" href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="btn-forest"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Заказать в WhatsApp</a>
+          <a href="tel:{{ $s.phone_href }}" class="dt-link"><i class="fa-solid fa-phone" aria-hidden="true"></i>{{ $s.phone }}</a>
+        </div>
+        <p class="rv mt-4 max-w-xl text-sm font-light text-forest/75" style="transition-delay:.42s">Окончательную стоимость, наличие и сорта подтвердит менеджер. Оплата — при получении, онлайн-оплаты на сайте нет.</p>
+
+        <ul class="mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
+          <li class="rv dt-panel a !p-5" style="transition-delay:.45s"><span class="dt-ico"><i class="fa-solid fa-truck" aria-hidden="true"></i></span><p class="mt-3 font-head text-sm font-semibold">Доставка по республике</p></li>
+          <li class="rv dt-panel b !p-5" style="transition-delay:.5s"><span class="dt-ico"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><p class="mt-3 font-head text-sm font-semibold">Самовывоз из питомника</p></li>
+          <li class="rv dt-panel a !p-5" style="transition-delay:.55s"><span class="dt-ico"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></span><p class="mt-3 font-head text-sm font-semibold">Бесплатный выезд дизайнера</p></li>
+        </ul>
+
+        <div class="rv dt-panel b mt-10 max-w-xl" style="transition-delay:.2s">
+          <span class="dt-ico"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-head text-xl font-semibold">Характеристики</h3>
+          <dl class="mt-4 flex flex-col gap-3 text-sm sm:text-base">
+            <div class="flex flex-wrap justify-between gap-x-6 gap-y-1"><dt class="font-light text-forest/70">Категория</dt><dd class="font-head font-semibold">{{ $catTitle }}</dd></div>
+            {{- range $specs }}
+            <div class="flex flex-wrap justify-between gap-x-6 gap-y-1"><dt class="font-light text-forest/70">{{ .k }}</dt><dd class="text-right font-head font-semibold">{{ .v }}</dd></div>
+            {{- end }}
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox (gallery template) -->
+    <div x-cloak x-show="lb" x-transition.opacity.duration.400ms class="gl-modal fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="{{ .Title }} — фото" @click.self="close()">
+      <button type="button" class="gl-nav absolute right-4 top-4 z-10 sm:right-8 sm:top-8" x-ref="closeBtn" @click="close()" aria-label="Закрыть"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute left-3 top-1/2 z-10 -translate-y-1/2 sm:left-8" x-show="images.length > 1" @click="prev()" aria-label="Предыдущее фото"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="gl-nav absolute right-3 top-1/2 z-10 -translate-y-1/2 sm:right-8" x-show="images.length > 1" @click="next()" aria-label="Следующее фото"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <div class="w-full max-w-5xl">
+        <div class="gl-frame mx-auto w-fit"><img :src="images[i]" alt="{{ .Title }}" class="block max-h-[80vh] w-auto max-w-full object-contain"></div>
+        <p class="mt-5 text-center font-head text-lg font-semibold text-linen">{{ .Title }}</p>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+
+  {{- $sibs := where .CurrentSection.RegularPages.ByTitle "Permalink" "ne" .Permalink }}
+  {{- $related := slice }}
+  {{- if $sibs }}{{ $start := mod (len .Title) (math.Max 1 (sub (len $sibs) 2)) }}{{ $related = first 3 (after (int $start) $sibs) }}{{ end }}
+  {{- with $related }}
+  <section id="related" class="dt-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="related-title">
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Из той же категории" }}
+        <h2 id="related-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl" style="transition-delay:.1s">Смотрите также</h2>
+      </div>
+      <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+        {{- range $k, $r := . }}
+        {{- $m := partial "product-media.html" $r }}
+        <div class="rv" style="transition-delay:.{{ printf "%02d" (mul $k 8) }}s">
+          {{ partial "sv-card.html" (dict "href" $r.RelPermalink "name" $r.Title "sub" ($r.Params.price_label | default "Цена по запросу") "img" (cond $m.has_photo $m.featured "") "i" $k "eyebrow" $r.Params.latin_name) }}
+        </div>
+        {{- end }}
+      </div>
+      <div class="rv mt-12"><a href="{{ $catUrl | relURL }}" class="btn-forest">Вся категория <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+  {{- end }}
+{{ end }}
+
+{{ define "ld" }}
+{{- $cat := .Params.category -}}
+{{- $catTitle := $cat }}{{ with site.GetPage (printf "/catalog/%s" $cat) }}{{ $catTitle = .Title }}{{ end -}}
+{{- $media := partial "product-media.html" . -}}
+{{- $ld := dict "@type" "Product" "name" .Title "category" $catTitle "image" ($media.featured | absURL) "brand" (dict "@type" "Brand" "name" hugo.Data.settings.name) -}}
+{{- with .Plain }}{{ $ld = merge $ld (dict "description" (. | truncate 300)) }}{{ end -}}
+{{- with .Params.price }}{{ $ld = merge $ld (dict "offers" (dict "@type" "Offer" "priceCurrency" "RUB" "price" . "availability" "https://schema.org/InStock" "url" $.Permalink)) }}{{ end -}}
+{{- $crumbs := slice (dict "title" "Каталог" "url" "/catalog/") (dict "title" $catTitle "url" (printf "/catalog/%s/" $cat)) (dict "title" .Title "url" .RelPermalink) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" $crumbs) $ld) | jsonify | safeJS }}</script>
+{{ end }}

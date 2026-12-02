@@ -1,0 +1,23 @@
+{{ define "css" }}{{ partial "css.html" (slice "detail") }}{{ end }}
+{{ define "main" }}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" .Title)) "eyebrow" "Документы" "h1b" .Title "lead" .Params.lead "big" false "minh" 56 "cue" "#doc" "noarch" true
+  "buttons" (slice (dict "t" "Читать" "u" "#doc"))) }}
+
+  <section id="doc" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="doc-title">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-4xl px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ with .Params.updated }}{{ partial "eyebrow.html" (printf "Редакция от %s" .) }}{{ end }}
+        <h2 id="doc-title" class="rv font-head text-3xl font-bold leading-[1.1] tracking-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.1s">{{ .Title }}</h2>
+        <div class="az-prose rv mt-8" style="transition-delay:.2s">
+          {{ .Content }}
+        </div>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+{{ end }}
+
+{{ define "ld" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" .Title "url" .RelPermalink)))) | jsonify | safeJS }}</script>
+{{ end }}

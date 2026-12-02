@@ -1,0 +1,15 @@
+/* Catalog page — search field and states (filter chips come from faq.css) */
+.cg-bg { background:
+    radial-gradient(ellipse 45% 35% at 100% 6%, rgba(234,182,86,.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 50%, rgba(143,160,90,.22), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 88%, rgba(143,160,90,.18), transparent 70%),
+    linear-gradient(180deg, #f6f0e3 0%, #f0e6d0 100%); }
+.cg-search { position: relative; display: block; width: 100%; max-width: 22rem; }
+.cg-search input { width: 100%; padding: .85rem 1.4rem .85rem 3rem; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: .95rem; color: #17382a; background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(246,240,227,.7));
+  border: 1px solid rgba(63,90,55,.28); border-radius: 2.2rem .9rem 2.2rem .9rem; box-shadow: 0 16px 26px -20px rgba(14,36,24,.55); transition: border-radius .9s, border-color .8s, box-shadow .8s; }
+.cg-search input::placeholder { color: rgba(23,56,42,.55); }
+.cg-search input:focus { outline: none; border-radius: .9rem 2.2rem .9rem 2.2rem; border-color: #3f5a37; box-shadow: 0 0 0 4px rgba(63,90,55,.3); }
+.cg-search i { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: #6b7a3f; pointer-events: none; }
+.cg-empty { position: relative; overflow: hidden; color: #f6f0e3; border-radius: 4rem 1.3rem 4rem 1.3rem;
+  background: radial-gradient(ellipse 60% 50% at 85% 0%, rgba(234,182,86,.28), transparent 70%), linear-gradient(145deg, #2b5232, #12301f 75%, #0b2016);
+  box-shadow: 0 40px 70px -32px rgba(14,36,24,.8), 0 0 0 1px rgba(234,182,86,.3); }

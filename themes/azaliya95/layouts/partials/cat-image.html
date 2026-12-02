@@ -1,0 +1,4 @@
+{{- /* Category card image: the first product photo in the category (product media.json). Param: category page. Returns URL or "" */ -}}
+{{- $src := "" -}}
+{{- range .RegularPages.ByTitle }}{{ if not $src }}{{ $m := partial "product-media.html" . }}{{ if $m.has_photo }}{{ $src = $m.featured }}{{ end }}{{ end }}{{ end -}}
+{{- return $src -}}

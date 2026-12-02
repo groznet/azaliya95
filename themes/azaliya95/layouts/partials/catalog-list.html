@@ -1,0 +1,87 @@
+{{- /* Plant list with search, filters and "show more" (template catalog #plants). Params: pages, root (bool: category chips), title (h2 dict a/b) */ -}}
+{{- $s := hugo.Data.settings -}}
+{{- $root := .root -}}
+      <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "Растения" }}
+          <h2 class="rv font-head text-3xl font-bold leading-[1.05] tracking-tight text-forest sm:text-4xl lg:text-5xl" style="transition-delay:.1s">
+            {{ .title.a }}
+            <span class="font-serif text-[2.8rem] font-semibold italic text-moss sm:text-5xl lg:text-[4rem]">{{ .title.b }}</span>
+          </h2>
+        </div>
+        <label class="cg-search rv" style="transition-delay:.15s">
+          <span class="sr-only">Поиск по каталогу</span>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" x-model.debounce.250ms="q" placeholder="Найти растение" autocomplete="off">
+        </label>
+      </div>
+
+      {{- if $root }}
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Категории" style="transition-delay:.2s">
+        <button type="button" class="fq-chip" :aria-pressed="(cat === 'all').toString()" @click="cat = 'all'"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все</button>
+        {{- range hugo.Data.nav.categories }}
+        <button type="button" class="fq-chip" :aria-pressed="(cat === '{{ .slug }}').toString()" @click="cat = '{{ .slug }}'"><i class="fa-solid {{ partial "cat-icon.html" .slug }}" aria-hidden="true"></i>{{ .short }}</button>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <!-- Extra filters: height, light, frost zone -->
+      {{- $groups := slice
+        (dict "key" "heights" "title" "Высота" "opts" (slice "до 0.5 м" "0.5–1 м" "1–3 м" "3–10 м" "выше 10 м") "idx" true "icon" "fa-ruler-vertical")
+        (dict "key" "lights" "title" "Освещение" "opts" (slice "Солнце" "Полутень" "Тень") "idx" false "icon" "fa-sun")
+        (dict "key" "zones" "title" "Зимостойкость" "opts" (slice "Зона 3–4" "Зона 5" "Зона 6–7") "idx" true "icon" "fa-snowflake") }}
+      <div class="rv mt-6" style="transition-delay:.25s" x-data="{ f: false }">
+        <button type="button" class="font-head text-sm font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 transition hover:text-moss focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold/60 rounded" @click="f = !f" :aria-expanded="f.toString()" aria-controls="cg-filters">
+          <i class="fa-solid fa-sliders mr-1" aria-hidden="true"></i> Фильтры<span x-show="active" x-cloak x-text="' (' + active + ')'"></span>
+        </button>
+        <div id="cg-filters" x-show="f" x-cloak x-transition.opacity.duration.500ms class="mt-6 grid gap-6 lg:grid-cols-3">
+          {{- range $groups }}
+          {{- $key := .key }}{{ $idx := .idx }}{{ $icon := .icon }}
+          <fieldset>
+            <legend class="font-head text-xs font-medium uppercase tracking-[.2em] text-moss">{{ .title }}</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {{- range $i, $o := .opts }}
+              {{- $v := cond $idx (printf "%d" $i) $o }}
+              <button type="button" class="fq-chip !py-1.5 !text-xs" :aria-pressed="on('{{ $key }}', {{ cond $idx $i (printf "'%s'" $o | safeJS) }}).toString()" @click="toggle('{{ $key }}', {{ cond $idx $i (printf "'%s'" $o | safeJS) }})"><i class="fa-solid {{ $icon }}" aria-hidden="true"></i>{{ $o }}</button>
+              {{- end }}
+            </div>
+          </fieldset>
+          {{- end }}
+        </div>
+      </div>
+
+      <p class="sr-only" aria-live="polite" x-text="'Найдено растений: ' + shown"></p>
+
+      {{- $data := slice }}
+      {{- range .pages }}{{ $data = $data | append (partial "plant-card.html" .) }}{{ end }}
+      <script type="application/json" data-plants>{{ $data | jsonify | safeJS }}</script>
+      <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <template x-for="(d, n) in page" :key="d.u">
+          <div>
+            <a :href="d.u" class="sv-card aspect-[4/5]" :class="n % 3 === 1 ? 'r2' : 'r1'" :style="n % 2 ? 'background:radial-gradient(ellipse 70% 45% at 30% 25%,#d9c79b,transparent 70%),linear-gradient(160deg,#6b7a3f,#12301f)' : 'background:radial-gradient(ellipse 70% 45% at 30% 25%,#b4bf6b,transparent 70%),linear-gradient(160deg,#4c6a3a,#17382a)'">
+              <template x-if="d.img"><img :src="d.img" :alt="d.t + (d.l ? ' (' + d.l + ')' : '')" loading="lazy" decoding="async" @error="$el.remove()"></template>
+              <span class="sv-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="sv-body"><span class="font-head text-xs font-medium uppercase tracking-[.18em] text-amber" x-text="d.cs"></span><h3 class="mt-1 font-head text-lg font-semibold leading-snug" x-text="d.t"></h3><p class="mt-1 text-sm font-light italic text-linen/85" x-show="d.l" x-text="d.l"></p><p class="mt-2 font-head text-sm font-semibold text-amber" x-text="d.pr"></p></span>
+            </a>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center gap-4" x-show="shown > visible" x-cloak>
+        <button type="button" class="btn-forest" @click="visible += step0">Показать ещё <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i></button>
+        <p class="text-sm font-light text-forest/75" x-text="'Показано ' + Math.min(visible, shown) + ' из ' + shown"></p>
+      </div>
+
+      <div class="cg-empty mt-12 p-8 sm:p-12" x-show="shown === 0" x-cloak>
+        <span class="hl gold" style="--r:-40deg;right:1.5rem;top:1rem;width:4.5rem;height:2rem;opacity:.8" aria-hidden="true"></span>
+        <span class="hl" style="--r:-75deg;right:3.5rem;top:.5rem;width:5.5rem;height:2.4rem;animation-delay:-3s;opacity:.7" aria-hidden="true"></span>
+        <p class="font-serif text-2xl italic text-amber">Ничего не нашлось</p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85">Попробуйте другой запрос или фильтр. Либо спросите у нас — подскажем, что есть в питомнике.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-4">
+          <a href="tel:{{ $s.phone_href }}" class="btn-gold"><i class="fa-solid fa-phone text-sm" aria-hidden="true"></i> {{ $s.phone }}</a>
+          <a href="{{ $s.whatsapp }}" target="_blank" rel="noopener" class="btn-glass"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> WhatsApp</a>
+          <button type="button" class="btn-glass" @click="reset()">Сбросить фильтры</button>
+        </div>
+      </div>
+
+      <p class="mt-10 text-sm font-light text-forest/75">Актуальное наличие, размеры и цены уточняйте у менеджеров — <a class="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4" href="tel:{{ $s.phone_href }}">{{ $s.phone }}</a>.</p>

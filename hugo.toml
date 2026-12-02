@@ -1,7 +1,8 @@
-baseURL = "https://pitomnik95.ru/"
+baseURL = "https://azaliya95.ru/"
 locale = "ru-RU"
 defaultContentLanguage = "ru"
-title = "Pitomnik95 — садовый питомник и центр в Чеченской Республике"
+title = "Азалия — садовый центр и питомник растений в Чеченской Республике"
+theme = "azaliya95"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
 
@@ -21,13 +22,12 @@ disableKinds = ["taxonomy", "term", "RSS"]
   home = ["HTML"]
 
 [params]
-  description = "Садовый питомник Pitomnik95: более 1400 наименований декоративных и плодовых растений, хвойные, газоны, садовая техника STIHL. Ландшафтный дизайн, доставка по Чеченской Республике."
-  since = 2012
-  # <meta name="theme-color"> requires a literal colour (cannot use CSS variables); keep equal to --primary-dark
-  theme_color = "#123023"
+  description = "Садовый центр «Азалия» (Azaliya95): декоративные растения, деревья, кустарники, газоны, свежие поставки из Италии. Ландшафтный дизайн, доставка по Чеченской Республике."
+  # <meta name="theme-color">: the template's canopy colour
+  theme_color = "#0e2418"
   # Yandex Metrika: replace with the real counter ID; the script is rendered only in production builds.
   ym_id = "XXXXXXXX"
-  # Production media: set to "https://files.groznet.com/pitomnik95/" once media is uploaded (see README).
+  # Production media: set to "https://files.groznet.com/azaliya95/" once media is uploaded (see README).
   media_base = ""   # site-wide imagery only (heroes, services, blog); product images use each bundle's media.json
   # Product images: "local" (bundle files) or "remote" (media.json base URL, files.groznet.com).
   # Default: local in `hugo server`/dev builds, remote in production builds. Uncomment to force:

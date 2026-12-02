@@ -1,0 +1,97 @@
+<!-- Component: header. Loaded into <div data-component="header"></div> by assets/js/main.js -->
+<!-- =================== HEADER v2: info strip + three floating islands (leafy edges, no straight lines) =================== -->
+<header id="siteHeader" x-data="{ menu: false }" @keydown.escape.window="menu = false" class="site-header fixed inset-x-0 top-0 z-50 text-linen">
+
+  <!-- Info strip -->
+  <div class="topstrip leafy-b overflow-hidden bg-gradient-to-r from-canopy/90 via-forest/75 to-canopy/90 backdrop-blur">
+    <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-1.5 text-xs sm:px-8 lg:px-14">
+      <p class="flex min-w-0 items-center gap-2 text-sand/90">
+        <i class="fa-solid fa-location-dot text-amber" aria-hidden="true"></i>
+        <span class="truncate">с. Чечен-Аул, трасса Ростов-Баку</span>
+      </p>
+      <p class="hidden items-center gap-6 text-sand/90 md:flex">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-leaf text-amber" aria-hidden="true"></i>Свежие поставки из Италии</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-compass-drafting text-amber" aria-hidden="true"></i>Бесплатный выезд дизайнера</span>
+      </p>
+      <p class="flex items-center gap-1">
+        <a class="social" href="https://t.me/azaliya95" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+        <a class="social" href="https://wa.me/79640600200" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social" href="https://vk.com/azaliya95" target="_blank" rel="noopener" aria-label="ВКонтакте"><i class="fa-brands fa-vk" aria-hidden="true"></i></a>
+        <a class="social" href="https://instagram.com/ozelenenie__95" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Islands -->
+  <div class="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-3 pt-3 sm:px-6 lg:px-12">
+
+    <a href="/" class="island island-logo group flex items-center gap-3 py-2 pl-3 pr-6 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60" aria-label="Азалия — на главную">
+      <span class="garden" aria-hidden="true">
+        <span class="hl" style="--r:-78deg;left:1rem;top:-.1rem;width:3rem;height:1.3rem"></span>
+        <span class="hl" style="--r:-42deg;left:1.8rem;top:-.2rem;width:2.5rem;height:1.1rem;animation-delay:-2s"></span>
+        <span class="hl gold" style="--r:-112deg;left:.5rem;top:.1rem;width:2rem;height:.9rem;animation-delay:-4s"></span>
+        <span class="hl" style="--r:-150deg;left:-.2rem;top:1.7rem;width:2.4rem;height:1rem;animation-delay:-3s"></span>
+        <span class="flower-wrap" style="left:-.9rem;top:.6rem"><span class="flower rose"></span></span>
+        <span class="vine" style="left:72%;height:2.4rem"><i style="top:.5rem"></i><i style="top:1.3rem"></i><b></b></span>
+      </span>
+      <span class="block h-10 w-10 bg-gradient-to-br from-amber to-gold shadow-[0_8px_20px_-8px_rgba(234,182,86,.9)] transition-all duration-[1200ms] [border-radius:100%_0_100%_0] group-hover:[border-radius:0_100%_0_100%] group-hover:rotate-12" aria-hidden="true"></span>
+      <span class="leading-none">
+        <span class="block font-head text-xl font-bold tracking-wide">Азалия<span class="text-amber">95</span></span>
+        <span class="mt-0.5 block font-serif text-sm italic text-sand/90">садовый центр</span>
+      </span>
+    </a>
+
+    <nav id="mainNav" class="island island-nav hidden items-center p-1.5 lg:flex" aria-label="Основная навигация">
+      <span id="navBlob" aria-hidden="true"></span>
+      <span class="garden" aria-hidden="true">
+        <span class="hl" style="--r:-70deg;left:1.2rem;top:-.1rem;width:2.6rem;height:1.1rem"></span>
+        <span class="hl gold" style="--r:-35deg;left:2rem;top:-.1rem;width:2rem;height:.9rem;animation-delay:-3s"></span>
+        <span class="hl" style="--r:-105deg;right:1.4rem;top:-.1rem;width:2.8rem;height:1.2rem;animation-delay:-2s;transform-origin:100% 100%"></span>
+        <span class="hl" style="--r:-140deg;right:2.4rem;top:-.1rem;width:2.2rem;height:1rem;animation-delay:-5s"></span>
+        <span class="flower-wrap" style="left:36%;top:-1.05rem"><span class="flower"></span></span>
+        <span class="flower-wrap" style="left:68%;top:-.95rem"><span class="flower rose" style="width:20px;height:20px"></span></span>
+        <span class="bug"></span>
+        <span class="vine" style="left:20%;height:3rem"><i style="top:.5rem"></i><i style="top:1.3rem"></i><i style="top:2rem"></i><b></b></span>
+        <span class="vine" style="left:52%;height:4.2rem;animation-delay:-2.5s;animation-duration:8.5s"><i style="top:.6rem"></i><i style="top:1.5rem"></i><i style="top:2.4rem"></i><i style="top:3.2rem"></i><b></b></span>
+        <span class="vine" style="left:83%;height:2.6rem;animation-delay:-4s"><i style="top:.5rem"></i><i style="top:1.4rem"></i><b></b></span>
+      </span>
+      <a class="nav-link" href="/catalog">Каталог</a>
+      <a class="nav-link" href="/services">Услуги</a>
+      <a class="nav-link" href="/projects">Проекты</a>
+      <a class="nav-link" href="/gallery">Галерея</a>
+      <a class="nav-link" href="/about">О центре</a>
+      <a class="nav-link" href="/contact">Контакты</a>
+    </nav>
+
+    <div class="island island-act flex items-center gap-3 py-2 pl-5 pr-3 sm:pl-6">
+      <span class="garden" aria-hidden="true">
+        <span class="hl" style="--r:-100deg;right:1.2rem;top:-.1rem;width:2.8rem;height:1.2rem;transform-origin:100% 100%"></span>
+        <span class="hl gold" style="--r:-142deg;right:2.4rem;top:-.1rem;width:2.2rem;height:.95rem;animation-delay:-3s"></span>
+        <span class="hl" style="--r:-38deg;right:-.2rem;top:1.4rem;width:2.3rem;height:1rem;animation-delay:-2s"></span>
+        <span class="flower-wrap" style="right:-1rem;top:-.4rem"><span class="flower"></span></span>
+        <span class="vine" style="left:24%;height:2.8rem;animation-delay:-1.5s"><i style="top:.5rem"></i><i style="top:1.4rem"></i><b></b></span>
+        <span class="vine" style="left:62%;height:2rem;animation-delay:-5s"><i style="top:.5rem"></i><i style="top:1.2rem"></i><b></b></span>
+      </span>
+      <a href="tel:+79640600200" class="btn-phone phone-pulse hidden sm:inline-flex"><i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>8 (964) 060-02-00</a>
+      <a href="tel:+79640600200" class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber to-gold text-canopy sm:hidden" aria-label="Позвонить"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-[60%_40%_62%_38%/50%_60%_40%_50%] bg-white/10 text-linen ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber/60 lg:hidden"
+              @click="menu = !menu" :aria-expanded="menu.toString()" aria-controls="mobileNav">
+        <span class="sr-only" x-text="menu ? 'Закрыть меню' : 'Открыть меню'">Открыть меню</span>
+        <i class="fa-solid" :class="menu ? 'fa-xmark' : 'fa-bars'" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <nav id="mobileNav" x-cloak x-show="menu" x-transition:enter="transition duration-700" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition duration-400" x-transition:leave-end="opacity-0 -translate-y-4"
+       class="leafy-b mx-3 mt-2 overflow-hidden bg-gradient-to-b from-canopy/95 to-forest/95 px-7 pb-10 pt-6 backdrop-blur [border-radius:2.6rem_1.2rem_3rem_1.6rem/2rem_1.2rem_2.4rem_1.4rem] lg:hidden" aria-label="Мобильная навигация">
+    <ul class="flex flex-col gap-1 font-head text-lg font-medium">
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/catalog">Каталог</a></li>
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/services">Услуги</a></li>
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/projects">Проекты</a></li>
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/gallery">Галерея</a></li>
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/about">О центре</a></li>
+      <li><a @click="menu=false" class="block py-2 hover:text-amber" href="/contact">Контакты</a></li>
+    </ul>
+  </nav>
+</header>

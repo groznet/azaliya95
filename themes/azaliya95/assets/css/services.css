@@ -1,0 +1,46 @@
+/* Services page — styles used only by /services */
+
+/* List section */
+.sl-bg { background:
+    radial-gradient(ellipse 45% 35% at 100% 6%, rgba(234,182,86,.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 45%, rgba(143,160,90,.2), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 82%, rgba(143,160,90,.18), transparent 70%),
+    linear-gradient(180deg, #f6f0e3 0%, #f0e6d0 100%); }
+
+.svc-num { position: absolute; z-index: -1; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; line-height: .8; color: rgba(63,90,55,.09); font-size: 9rem; pointer-events: none; user-select: none; }
+@media (min-width: 1024px) { .svc-num { font-size: 14rem; } }
+
+.svc-leaf { position: relative; overflow: hidden; border-radius: 8rem 1rem 8rem 1rem; box-shadow: 0 0 0 8px #f6f0e3, 0 40px 70px -30px rgba(14,36,24,.65);
+  background: radial-gradient(ellipse 60% 40% at 30% 22%, #b4bf6b, transparent 70%), linear-gradient(160deg, #6b7a3f, #17382a); transition: border-radius 1.4s cubic-bezier(.2,.7,.2,1); }
+.svc-leaf.flip { border-radius: 1rem 8rem 1rem 8rem; }
+.svc-leaf:hover { border-radius: 1rem 8rem 1rem 8rem; }
+.svc-leaf.flip:hover { border-radius: 8rem 1rem 8rem 1rem; }
+.svc-leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,226,150,.14), rgba(14,36,24,.28)); pointer-events: none; }
+.svc-leaf img, .svc-media img { transition: transform 2s cubic-bezier(.2,.7,.2,1); }
+.svc-leaf:hover img, .svc-media:hover img { transform: scale(1.05); }
+
+.svc-tag { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 1rem .4rem .55rem; font-family: Montserrat, system-ui, sans-serif; font-size: .75rem; font-weight: 600; color: #17382a;
+  border-radius: 1.6rem .75rem 1.6rem .75rem; background: linear-gradient(135deg, rgba(247,227,166,.9), rgba(217,164,65,.55)); }
+.svc-tag i { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 60% 40% 62% 38%; background: #17382a; color: #f1cf7e; font-size: .6rem; }
+
+.svc-link { display: inline-flex; align-items: center; gap: .6rem; font-family: Montserrat, system-ui, sans-serif; font-size: .9rem; font-weight: 600; color: #17382a; border-radius: .4rem; transition: color .7s; }
+.svc-link i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 60% 40% 62% 38%; background: linear-gradient(135deg, #f7e3a6, #d9a441); color: #0e2418; font-size: .75rem; transition: transform .9s cubic-bezier(.2,.7,.2,1), border-radius .9s; }
+.svc-link:hover, .svc-link:focus-visible { color: #3f5a37; outline: none; }
+.svc-link:hover i, .svc-link:focus-visible i { transform: translateX(6px) rotate(-12deg); border-radius: 40% 60% 38% 62%; }
+.svc-link:focus-visible { box-shadow: 0 0 0 3px rgba(217,164,65,.6); }
+
+/* Process */
+.pr-bg { background:
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(143,160,90,.2), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 100% 20%, rgba(234,182,86,.16), transparent 70%),
+    linear-gradient(180deg, #f0e6d0 0%, #f6f0e3 100%); }
+.pr-step { position: relative; }
+.pr-mark { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 100% 24% 100% 24%; color: #f7e3a6; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5rem;
+  background: linear-gradient(135deg, #5b7a3f, #17382a); box-shadow: 0 14px 22px -10px rgba(14,36,24,.7), inset 0 1px 0 rgba(255,255,255,.2);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1), border-radius 1s, background 1s, color 1s; }
+.pr-step:hover .pr-mark { border-radius: 24% 100% 24% 100%; transform: rotate(8deg) scale(1.06); background: linear-gradient(135deg, #f7e3a6, #d9a441); color: #0e2418; }
+@media (min-width: 1024px) {
+  .pr-step:not(:last-child)::after { content: ""; position: absolute; left: 3.9rem; width: calc(100% - 2.3rem); height: 1.7rem; pointer-events: none; border: 0 dashed rgba(63,90,55,.4); }
+  .pr-step:nth-child(odd):not(:last-child)::after  { top: 0; border-top-width: 2px;  border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .pr-step:nth-child(even):not(:last-child)::after { top: 1.7rem; border-bottom-width: 2px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+}

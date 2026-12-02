@@ -1,0 +1,111 @@
+{{ define "css" }}{{ partial "css.html" (slice "detail") }}{{ end }}
+{{ define "main" }}
+{{- $after := partial "img-url.html" (dict "key" .Params.after_image "w" 1600) -}}
+{{- $before := partial "img-url.html" (dict "key" .Params.before_image "w" 1600) -}}
+{{- $meta := slice }}{{ range slice .Params.location (.Date.Format "2006") .Params.area }}{{ if . }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Проекты" "url" "/projects/") (dict "title" .Title)) "eyebrow" "Проект" "h1b" .Title "lead" .Params.summary "big" false "minh" 74 "cue" "#compare"
+  "buttons" (slice (dict "t" "Смотреть до и после" "u" "#compare") (dict "t" "Обсудить ваш участок" "u" ("/contact/" | relURL)))
+  "chip" (dict "i" "fa-camera" "t" "Фото до и после")
+  "arch" (dict "src" $after "alt" .Title)) }}
+
+  <!-- =================== BEFORE / AFTER + STORY =================== -->
+  <section id="compare" class="dt-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="compare-title">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div class="text-left">
+          {{ partial "eyebrow.html" "До и после" }}
+          <h2 id="compare-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+            Было
+            <span class="font-serif text-[3rem] font-semibold italic text-moss sm:text-6xl lg:text-[4.6rem]">и стало</span>
+          </h2>
+        </div>
+        <p class="rv text-base font-light leading-relaxed text-forest/90 sm:text-lg lg:pb-3" style="transition-delay:.2s">{{ with $meta }}{{ delimit . " · " }}{{ else }}Проведите по фото, чтобы сравнить участок до и после.{{ end }}</p>
+      </div>
+      {{- if .Params.demo }}
+      <p class="demo-note mt-8">Демонстрационная страница: это образец оформления. Настоящие материалы заменят эту запись.</p>
+      {{- end }}
+
+      <!-- Slider: the range input covers the picture, so mouse, touch and keyboard all work -->
+      <div class="rv mt-12" style="transition-delay:.1s" x-data="{ pos: 50 }">
+        <div class="ba aspect-[4/3] w-full sm:aspect-[16/10]">
+          <div class="layer" style="background:radial-gradient(ellipse 70% 50% at 50% 30%,#f1cf7e,transparent 70%),linear-gradient(180deg,#8a8a45,#3f5a37 70%,#17382a)"><img src="{{ $after }}" alt="{{ .Title }} — после" onerror="this.remove()"></div>
+          <div class="layer" :style="'clip-path:inset(0 ' + (100 - pos) + '% 0 0)'" style="background:radial-gradient(ellipse 70% 50% at 50% 30%,#d9c79b,transparent 70%),linear-gradient(180deg,#a88a5a,#6e5a3a 70%,#3a2e1f);clip-path:inset(0 50% 0 0)"><img src="{{ $before }}" alt="{{ .Title }} — до" onerror="this.remove()"></div>
+          <span class="ba-label left-6">До</span>
+          <span class="ba-label right-6">После</span>
+          <div class="ba-handle" :style="'left:' + pos + '%'" style="left:50%"><span><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i></span></div>
+          <input type="range" min="0" max="100" step="1" x-model.number="pos" aria-label="Сравнение: до и после">
+        </div>
+      </div>
+
+      <!-- Story: one panel per "##" section of the content -->
+      {{- $chunks := split (string .Content) "<h2" }}
+      {{- $intro := index $chunks 0 }}
+      {{- with trim $intro " \n" }}<div class="az-prose rv mt-16 max-w-3xl">{{ . | safeHTML }}</div>{{ end }}
+      {{- $icons := slice "fa-comments" "fa-trowel" "fa-seedling" "fa-leaf" }}
+      {{- with after 1 $chunks }}
+      <div class="mt-24 grid gap-8 lg:grid-cols-3">
+        {{- range $i, $c := . }}
+        <div class="rv dt-panel {{ cond (eq (mod $i 2) 1) "b lg:mt-10" "a" }}" style="transition-delay:.{{ printf "%02d" (add 5 (mul $i 10)) }}s">
+          <span class="dt-ico"><i class="fa-solid {{ index $icons (mod $i 4) }}" aria-hidden="true"></i></span>
+          <h3 class="mt-4 font-head text-xl font-semibold">{{ replaceRE `(?s)^[^>]*>(.*?)</h2>.*$` "$1" $c | safeHTML }}</h3>
+          <div class="az-prose mt-3 !text-base">{{ replaceRE `(?s)^[^>]*>.*?</h2>` "" $c | safeHTML }}</div>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      {{- with .Params.gallery }}
+      <div class="mt-24 text-left">
+        <h2 class="rv font-serif text-3xl font-semibold italic text-moss sm:text-4xl">Фотографии</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {{- range $j, $g := . }}
+          <figure class="pj-shot rv" style="transition-delay:.{{ printf "%02d" (mul (math.Min $j 6) 7) }}s"><img src="{{ partial "img-url.html" (dict "key" $g "w" 1000) }}" alt="{{ $.Title }} — фото {{ add $j 1 }}" loading="lazy" onerror="this.remove()"></figure>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+
+      {{- with .Params.video }}
+      <div class="mt-24 text-left">
+        <h2 class="rv font-serif text-3xl font-semibold italic text-moss sm:text-4xl">Видео</h2>
+        <div class="rv mt-8 aspect-video max-w-4xl overflow-hidden rounded-[3rem_.8rem_3rem_.8rem] shadow-2xl">
+          <iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/{{ . }}" title="Видео: {{ $.Title }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+      {{- end }}
+
+      <div class="mt-24 text-left">
+        <h2 class="rv font-serif text-3xl font-semibold italic text-moss sm:text-4xl">Услуги в проекте</h2>
+        <div class="rv mt-6 flex flex-wrap gap-2">
+          {{- range .Params.services }}{{ with site.GetPage (printf "/services/%s" .) }}<a href="{{ .RelPermalink }}" class="dt-link">{{ .Title }}</a>{{ end }}{{ else }}<a href="{{ "/services/" | relURL }}" class="dt-link">Все услуги</a>{{ end }}
+        </div>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+
+  {{- $related := first 2 (where .CurrentSection.RegularPages.ByDate.Reverse "Permalink" "ne" .Permalink) }}
+  {{- with $related }}
+  <section id="related" class="dt-bg2 relative isolate overflow-hidden pb-44 pt-16 sm:pb-52 lg:pt-24" aria-labelledby="related-title">
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Другие работы" }}
+        <h2 id="related-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl" style="transition-delay:.1s">Похожие проекты</h2>
+      </div>
+      <div class="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2 lg:gap-12">
+        {{- range $j, $x := . }}
+        <div class="rv" style="transition-delay:.{{ printf "%02d" (mul $j 8) }}s">
+          {{ partial "sv-card.html" (dict "href" $x.RelPermalink "name" $x.Title "sub" $x.Params.summary "img" (partial "img-url.html" (dict "key" $x.Params.after_image "w" 900)) "i" $j "demo" $x.Params.demo) }}
+        </div>
+        {{- end }}
+      </div>
+      <div class="rv mt-12"><a href="{{ "/projects/" | relURL }}" class="btn-forest">Все проекты <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+  {{- end }}
+{{ end }}
+
+{{ define "ld" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Проекты" "url" "/projects/") (dict "title" .Title "url" .RelPermalink))) (dict "@type" "WebPage" "name" .Title "url" .Permalink "description" .Description)) | jsonify | safeJS }}</script>
+{{ end }}

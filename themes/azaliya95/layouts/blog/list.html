@@ -1,0 +1,78 @@
+{{ define "css" }}{{ partial "css.html" (slice "catalog" "faq" "detail") }}{{ end }}
+{{ define "main" }}
+{{- $items := slice }}
+{{- range .Pages.ByDate.Reverse }}
+{{- $items = $items | append (dict "slug" .File.ContentBaseName "url" .RelPermalink "title" .Title "summary" (.Description | default (.Summary | plainify | truncate 160)) "tag" (.Params.category | default "") "date" (.Date.Format "2006-01-02") "dateText" (partial "ru-date.html" .Date) "demo" (.Params.demo | default false) "image" (cond (isset .Params "hero") (partial "img-url.html" (dict "key" .Params.hero "w" 900)) "")) }}
+{{- end }}
+{{ partial "hero.html" (dict "crumbs" (slice (dict "title" "Блог")) "eyebrow" "Читайте" "h1a" "Блог" "h1b" "о саде" "lead" .Params.lead "minh" 74 "cue" "#items"
+  "buttons" (slice (dict "t" "Смотреть" "u" "#items") (dict "t" "Связаться с нами" "u" ("/contact/" | relURL)))
+  "chip" (dict "i" "fa-pen-nib" "t" "Советы садовода")) }}
+
+  <!-- =================== LIST =================== -->
+  <section id="items" class="cg-bg relative isolate overflow-hidden pb-48 pt-20 sm:pb-56 lg:pt-28" aria-labelledby="items-title" x-data="blogPage({{ $items | jsonify }})">
+{{ partial "decor-light.html" . }}
+    <div class="relative mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14">
+      <div class="text-left">
+        {{ partial "eyebrow.html" "Блог" }}
+        <h2 id="items-title" class="rv font-head text-4xl font-bold leading-[1.05] tracking-tight text-forest sm:text-5xl lg:text-6xl" style="transition-delay:.1s">
+          Новости и
+          <span class="block font-serif text-[3.2rem] font-semibold italic text-moss sm:text-6xl lg:text-[5rem]">советы</span>
+        </h2>
+      </div>
+
+      <div class="rv mt-8 flex flex-wrap gap-3" role="group" aria-label="Темы" style="transition-delay:.2s" x-show="tags.length > 1" x-cloak>
+        <button type="button" class="fq-chip" :aria-pressed="(tag === 'all').toString()" @click="tag = 'all'"><i class="fa-solid fa-seedling" aria-hidden="true"></i>Все</button>
+        <template x-for="t in tags" :key="t"><button type="button" class="fq-chip" :aria-pressed="(tag === t).toString()" @click="tag = t"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span x-text="t"></span></button></template>
+      </div>
+
+      <p class="demo-note rv mt-8" x-show="items.some(function (p) { return p.demo; })" x-cloak><strong class="font-semibold">Демонстрационные примеры.</strong> Часть статей — образцы общего характера: материалы питомника появятся здесь вместо них.</p>
+      <p class="sr-only" aria-live="polite" x-text="'Найдено: ' + list.length"></p>
+
+      <div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" x-show="list.length" x-cloak>
+        <template x-for="(p, i) in list" :key="p.slug">
+          <a :href="p.url" class="bl-card" :class="i % 2 ? 'r2' : 'r1'">
+            <span class="bl-img" :style="fallback(i)"><img :src="p.image" :alt="p.title" loading="lazy" onerror="this.remove()" x-show="p.image"><span class="demo-badge" x-show="p.demo">Демо</span></span>
+            <span class="block p-6 sm:p-7">
+              <span class="tag-chip" x-show="p.tag" x-text="p.tag"></span>
+              <span class="mt-3 block font-head text-xl font-semibold leading-snug" x-text="p.title"></span>
+              <span class="mt-2 block text-sm font-light leading-relaxed text-forest/80" x-text="p.summary || ''"></span>
+              <span class="mt-4 block font-head text-xs font-medium text-moss" x-text="p.dateText"></span>
+            </span>
+          </a>
+        </template>
+      </div>
+
+      <noscript>
+        <ul class="mt-12 flex flex-col gap-3">
+          {{- range .Pages.ByDate.Reverse }}<li><a class="font-head text-lg font-semibold text-forest underline decoration-gold" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+        </ul>
+      </noscript>
+
+      <div class="relative mt-12 overflow-hidden p-8 text-linen sm:p-12" style="border-radius:4rem .8rem 4rem .8rem;background:radial-gradient(ellipse 60% 50% at 85% 0%,rgba(234,182,86,.28),transparent 70%),linear-gradient(145deg,#2b5232,#12301f 75%,#0b2016);box-shadow:0 40px 70px -32px rgba(14,36,24,.8),0 0 0 1px rgba(234,182,86,.3)" x-show="!list.length" x-cloak>
+        <p class="font-serif text-2xl italic text-amber">Статьи скоро появятся</p>
+        <p class="mt-3 max-w-xl text-base font-light leading-relaxed text-linen/85">Мы готовим материалы. А пока посмотрите наши услуги или напишите нам.</p>
+        <div class="mt-7 flex flex-wrap gap-4"><a href="{{ "/services/" | relURL }}" class="btn-gold">Наши услуги <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a></div>
+      </div>
+    </div>
+{{ partial "hills-light.html" . }}
+  </section>
+
+  <script>
+    /* Blog list (template blogPage): items come from Hugo content, newest first, filtered by topic. */
+    function blogPage(items) {
+      return {
+        items: items || [], tag: 'all',
+        fallback: function (i) {
+          var g = [['#b4bf6b', '#4c6a3a', '#17382a'], ['#d9c79b', '#6b7a3f', '#12301f'], ['#f1cf7e', '#5b7a3f', '#0e2418'], ['#9ab05f', '#3f5a37', '#17382a']][i % 4];
+          return 'background:radial-gradient(ellipse 70% 45% at 30% 25%,' + g[0] + ',transparent 70%),linear-gradient(160deg,' + g[1] + ',' + g[2] + ')';
+        },
+        get tags() { var seen = {}; return this.items.map(function (p) { return p.tag; }).filter(function (t) { if (!t || seen[t]) return false; seen[t] = 1; return true; }); },
+        get list() { var tag = this.tag; return this.items.filter(function (p) { return tag === 'all' || p.tag === tag; }); }
+      };
+    }
+  </script>
+{{ end }}
+
+{{ define "ld" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice (partial "ld-crumbs.html" (slice (dict "title" "Блог" "url" .RelPermalink))) (dict "@type" "CollectionPage" "name" .Title "url" .Permalink "description" .Description)) | jsonify | safeJS }}</script>
+{{ end }}

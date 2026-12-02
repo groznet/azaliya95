@@ -1,0 +1,15 @@
+{{- /* Splits a title for the template's two-line headings (plain line + serif italic line).
+       Splits at ":" or " — " if present, otherwise after the first half of the words. Returns dict a, b. */ -}}
+{{- $t := . -}}
+{{- $a := "" }}{{ $b := $t -}}
+{{- if in $t ": " -}}
+  {{- $p := split $t ": " }}{{ $a = printf "%s:" (index $p 0) }}{{ $b = delimit (after 1 $p) ": " -}}
+{{- else if in $t " — " -}}
+  {{- $p := split $t " — " }}{{ $a = index $p 0 }}{{ $b = delimit (after 1 $p) " — " -}}
+{{- else -}}
+  {{- $w := split $t " " -}}
+  {{- if gt (len $w) 1 -}}
+    {{- $n := div (len $w) 2 }}{{ $a = delimit (first $n $w) " " }}{{ $b = delimit (after $n $w) " " -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "a" $a "b" $b) -}}

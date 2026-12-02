@@ -1,0 +1,8 @@
+[
+  { "demo": true, "id": "demo-1", "title": "Демо: свежая поставка растений", "date": "2026-10-20", "tag": "Питомник", "orientation": "portrait", "poster": "/assets/images/gallery/demo-1.jpg", "duration": "0:45" },
+  { "demo": true, "id": "demo-2", "title": "Демо: посадка деревьев", "date": "2026-10-02", "tag": "Работы", "orientation": "landscape", "poster": "/assets/images/gallery/demo-2.jpg", "duration": "1:20" },
+  { "demo": true, "id": "demo-3", "title": "Демо: обзор декоративных растений", "date": "2026-09-15", "tag": "Растения", "orientation": "portrait", "poster": "/assets/images/gallery/demo-3.jpg", "duration": "0:58" },
+  { "demo": true, "id": "demo-4", "title": "Демо: газон после укладки", "date": "2026-08-28", "tag": "Работы", "orientation": "square", "poster": "/assets/images/gallery/demo-4.jpg", "duration": "0:30" },
+  { "demo": true, "id": "demo-5", "title": "Демо: прогулка по питомнику", "date": "2026-08-03", "tag": "Питомник", "orientation": "landscape", "poster": "/assets/images/gallery/demo-5.jpg", "duration": "2:10" },
+  { "demo": true, "id": "demo-6", "title": "Демо: кустарники в цвету", "date": "2026-06-11", "tag": "Растения", "orientation": "portrait", "poster": "/assets/images/gallery/demo-6.jpg", "duration": "0:40" }
+]

@@ -1,17 +1,21 @@
 {
-  "name": "Pitomnik95",
-  "legal_name": "Садовый питомник Pitomnik95",
-  "phone": "8 (928) 393-33-33",
-  "phone_href": "+79283933333",
-  "whatsapp": "https://wa.me/79283933333",
-  "telegram": "https://t.me/ozelenenie_95",
-  "instagram": "https://instagram.com/pitomnik95",
-  "email": "pitomnik95@mail.ru",
-  "hours": "9:00–17:00, без выходных",
-  "since": 2012,
-  "items": 1400,
+  "name": "Azaliya95",
+  "legal_name": "Садовый центр «Азалия»",
+  "phone": "8 (964) 060-02-00",
+  "phone_href": "+79640600200",
+  "whatsapp": "https://wa.me/79640600200",
+  "telegram": "https://t.me/azaliya95",
+  "instagram": "https://instagram.com/ozelenenie__95",
+  "vk": "https://vk.com/azaliya95",
+  "email": "info@azaliya95.ru",
   "addresses": [
-    { "label": "Питомник", "text": "Чеченская Республика, трасса Грозный–Аргун, 7 км" },
-    { "label": "Магазин", "text": "Чеченская Республика, ул. Патриса Лумумбы, 56" }
-  ]
+    {
+      "label": "Садовый центр",
+      "text": "Чеченская Республика, с. Чечен-Аул, трасса Ростов-Баку"
+    }
+  ],
+  "tagline": "садовый центр",
+  "telegram_handle": "@azaliya95",
+  "instagram_handle": "@ozelenenie__95",
+  "map_query": "Чеченская Республика, с. Чечен-Аул, трасса Ростов-Баку"
 }
